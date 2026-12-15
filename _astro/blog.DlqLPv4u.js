@@ -3,7 +3,7 @@ import { Traverse } from 'neotraverse/modern';
 import pLimit from 'p-limit';
 import { z } from 'zod';
 import { removeBase, isRemotePath, prependForwardSlash } from '@astrojs/internal-helpers/path';
-import { V as VALID_INPUT_FORMATS } from './Layout.BrcqcYue.js';
+import { V as VALID_INPUT_FORMATS } from './Layout.80PSigsc.js';
 import { A as AstroError, q as RenderUndefinedEntryError, a as createComponent, u as unescapeHTML, r as renderTemplate, v as UnknownContentCollectionError, w as renderUniqueStylesheet, x as renderScriptElement, y as createHeadAndContent, d as renderComponent } from './astro/server.Hl4IDBo7.js';
 import 'piccolore';
 import * as devalue from 'devalue';
@@ -66,7 +66,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.BqWjnUZE.js');
+      const data = await import('./_astro_data-layer-content.KLHl2Rpw.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -98,7 +98,7 @@ function dataStoreSingleton() {
 }
 const globalDataStore = dataStoreSingleton();
 
-const __vite_import_meta_env__ = {"ASSETS_PREFIX": undefined, "BASE_URL": "/", "DEV": true, "MODE": "production", "PROD": false, "SITE": "https://slitio.vercel.app", "SSR": true};
+const __vite_import_meta_env__ = {"ASSETS_PREFIX": undefined, "BASE_URL": "/webutilio", "DEV": true, "MODE": "production", "PROD": false, "SITE": "https://p3dr-dev.github.io", "SSR": true};
 function createCollectionToGlobResultMap({
   globResult,
   contentDir
@@ -224,7 +224,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./Layout.BrcqcYue.js').then(n => n._);
+  const { getImage } = await import('./Layout.80PSigsc.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));

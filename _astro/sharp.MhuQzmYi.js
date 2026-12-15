@@ -1,5 +1,5 @@
 import { A as AstroError, C as MissingSharp } from './astro/server.Hl4IDBo7.js';
-import { h as baseService, i as parseQuality } from './Layout.BrcqcYue.js';
+import { h as baseService, i as parseQuality } from './Layout.80PSigsc.js';
 
 let sharp;
 const qualityTable = {

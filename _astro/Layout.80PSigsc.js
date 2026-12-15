@@ -349,7 +349,7 @@ function useTranslations(lang) {
   };
 }
 
-const $$Astro$a = createAstro("https://slitio.vercel.app");
+const $$Astro$a = createAstro("https://p3dr-dev.github.io");
 const $$ThemeToggle = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$a, $$props, $$slots);
   Astro2.self = $$ThemeToggle;
@@ -715,7 +715,7 @@ const ogLocale = {
 };
 const allLangs = ["en", "pt", "es", "fr", "de", "ru"];
 
-const $$Astro$9 = createAstro("https://slitio.vercel.app");
+const $$Astro$9 = createAstro("https://p3dr-dev.github.io");
 const $$LanguageSwitcher = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$9, $$props, $$slots);
   Astro2.self = $$LanguageSwitcher;
@@ -1087,7 +1087,7 @@ const baseService = {
     Object.entries(params).forEach(([param, key]) => {
       options[key] && searchParams.append(param, options[key].toString());
     });
-    const imageEndpoint = joinPaths("/", imageConfig.endpoint.route);
+    const imageEndpoint = joinPaths("/webutilio", imageConfig.endpoint.route);
     let url = `${imageEndpoint}?${searchParams}`;
     if (imageConfig.assetQueryParams) {
       const assetQueryString = imageConfig.assetQueryParams.toString();
@@ -2220,7 +2220,7 @@ async function getConfiguredImageService() {
   if (!globalThis?.astroAsset?.imageService) {
     const { default: service } = await import(
       // @ts-expect-error
-      './sharp.DfMjgDY9.js'
+      './sharp.MhuQzmYi.js'
     ).catch((e) => {
       const error = new AstroError(InvalidImageService);
       error.cause = e;
@@ -2383,7 +2383,7 @@ async function getImage$1(options, imageConfig) {
   };
 }
 
-const $$Astro$8 = createAstro("https://slitio.vercel.app");
+const $$Astro$8 = createAstro("https://p3dr-dev.github.io");
 const $$Image = createComponent(async ($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$8, $$props, $$slots);
   Astro2.self = $$Image;
@@ -2415,7 +2415,7 @@ const $$Image = createComponent(async ($$result, $$props, $$slots) => {
   return renderTemplate`${maybeRenderHead()}<img${addAttribute(image.src, "src")}${spreadAttributes(attributes)}${addAttribute(className, "class")}>`;
 }, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/node_modules/astro/components/Image.astro", void 0);
 
-const $$Astro$7 = createAstro("https://slitio.vercel.app");
+const $$Astro$7 = createAstro("https://p3dr-dev.github.io");
 const $$Picture = createComponent(async ($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$7, $$props, $$slots);
   Astro2.self = $$Picture;
@@ -2528,7 +2528,7 @@ function checkWeight(input, target) {
   return input === target;
 }
 
-const $$Astro$6 = createAstro("https://slitio.vercel.app");
+const $$Astro$6 = createAstro("https://p3dr-dev.github.io");
 const $$Font = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$6, $$props, $$slots);
   Astro2.self = $$Font;
@@ -2566,7 +2566,7 @@ const _astro_assets = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.definePrope
   isLocalService
 }, Symbol.toStringTag, { value: 'Module' }));
 
-const logoBlack = new Proxy({"src":"/_astro/slit_preto.CcCoTq36.png","width":1024,"height":1024,"format":"png"}, {
+const logoBlack = new Proxy({"src":"/webutilio/_astro/slit_preto.CcCoTq36.png","width":1024,"height":1024,"format":"png"}, {
 						get(target, name, receiver) {
 							if (name === 'clone') {
 								return structuredClone(target);
@@ -2579,7 +2579,7 @@ const logoBlack = new Proxy({"src":"/_astro/slit_preto.CcCoTq36.png","width":102
 						}
 					});
 
-const logoWhite = new Proxy({"src":"/_astro/slit_branco.BpuWkk9G.png","width":1024,"height":1024,"format":"png"}, {
+const logoWhite = new Proxy({"src":"/webutilio/_astro/slit_branco.BpuWkk9G.png","width":1024,"height":1024,"format":"png"}, {
 						get(target, name, receiver) {
 							if (name === 'clone') {
 								return structuredClone(target);
@@ -2596,7 +2596,7 @@ var __freeze$2 = Object.freeze;
 var __defProp$2 = Object.defineProperty;
 var __template$2 = (cooked, raw) => __freeze$2(__defProp$2(cooked, "raw", { value: __freeze$2(cooked.slice()) }));
 var _a$2;
-const $$Astro$5 = createAstro("https://slitio.vercel.app");
+const $$Astro$5 = createAstro("https://p3dr-dev.github.io");
 const $$Header = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$5, $$props, $$slots);
   Astro2.self = $$Header;
@@ -2605,7 +2605,7 @@ const $$Header = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate(_a$2 || (_a$2 = __template$2(["", '<header class="bg-white shadow-md dark:bg-gray-800 dark:border-b dark:border-gray-700 relative"> <div class="container mx-auto px-6 py-3 flex justify-between items-center"> <a', ' class="flex items-center space-x-1 text-2xl font-bold text-gray-800 dark:text-gray-100"> ', " ", ' <span>SLIT<span class="text-purple-500">.IO</span></span> </a> <!-- Desktop Nav --> <nav class="hidden md:flex items-center space-x-4 text-sm font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " ", ' </nav> <!-- Mobile Nav Button --> <div class="md:hidden flex items-center space-x-2"> ', ' <button type="button" id="mobile-menu-button" class="text-gray-800 dark:text-gray-200 focus:outline-none"', '> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path> </svg> </button> </div> </div> <!-- Mobile Nav --> <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t dark:border-gray-700"> <nav class="flex flex-col items-center space-y-4 py-4 text-base font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " </nav> </div> </header> <script>\n  document.addEventListener('DOMContentLoaded', () => {\n    const mobileMenuButton = document.getElementById('mobile-menu-button');\n    const mobileMenu = document.getElementById('mobile-menu');\n\n    mobileMenuButton?.addEventListener('click', () => {\n      mobileMenu.classList.toggle('hidden');\n    });\n  });\n<\/script>"])), maybeRenderHead(), addAttribute(`/${lang}/`, "href"), renderComponent($$result, "Image", $$Image, { "src": logoBlack, "alt": "SLIT.IO Logo", "class": "h-8 w-auto dark:hidden", "width": 32, "height": 32, "loading": "eager" }), renderComponent($$result, "Image", $$Image, { "src": logoWhite, "alt": "SLIT.IO Logo", "class": "h-8 w-auto hidden dark:block", "width": 32, "height": 32, "loading": "eager" }), addAttribute(`/${lang}/blog`, "href"), t("nav.blog") || "Blog", addAttribute(`/${lang}/${pageSlugs.feedback[lang]}`, "href"), t("nav.feedback"), addAttribute(`/${lang}/${pageSlugs.support[lang]}`, "href"), t("nav.support"), addAttribute(`/${lang}/${pageSlugs.about[lang]}`, "href"), t("nav.about"), addAttribute(`/${lang}/${pageSlugs.privacy[lang]}`, "href"), t("nav.privacy"), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), addAttribute(t("nav.openMenu"), "aria-label"), addAttribute(`/${lang}/blog`, "href"), t("nav.blog") || "Blog", addAttribute(`/${lang}/${pageSlugs.feedback[lang]}`, "href"), t("nav.feedback"), addAttribute(`/${lang}/${pageSlugs.support[lang]}`, "href"), t("nav.support"), addAttribute(`/${lang}/${pageSlugs.about[lang]}`, "href"), t("nav.about"), addAttribute(`/${lang}/${pageSlugs.privacy[lang]}`, "href"), t("nav.privacy"), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }));
 }, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/Header.astro", void 0);
 
-const $$Astro$4 = createAstro("https://slitio.vercel.app");
+const $$Astro$4 = createAstro("https://p3dr-dev.github.io");
 const $$Footer = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$4, $$props, $$slots);
   Astro2.self = $$Footer;
@@ -2643,7 +2643,7 @@ var __freeze$1 = Object.freeze;
 var __defProp$1 = Object.defineProperty;
 var __template$1 = (cooked, raw) => __freeze$1(__defProp$1(cooked, "raw", { value: __freeze$1(cooked.slice()) }));
 var _a$1;
-const $$Astro$3 = createAstro("https://slitio.vercel.app");
+const $$Astro$3 = createAstro("https://p3dr-dev.github.io");
 const $$SupportFab = createComponent(async ($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$3, $$props, $$slots);
   Astro2.self = $$SupportFab;
@@ -2653,7 +2653,7 @@ const $$SupportFab = createComponent(async ($$result, $$props, $$slots) => {
   return renderTemplate(_a$1 || (_a$1 = __template$1(["", '<div id="support-fab-container" class="fixed bottom-6 right-6 z-50">  <div id="support-fab-popover" class="hidden absolute bottom-20 right-0 w-72 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 p-5 transition-all duration-200" role="dialog"', '> <button id="support-fab-close" type="button" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"', '> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> <div class="text-center mb-4"> <div class="inline-flex items-center justify-center w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full mb-2"> <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20"> <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path> </svg> </div> <h3 class="font-bold text-gray-800 dark:text-white text-sm">', '</h3> <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">', '</p> </div> <div class="space-y-2">  <a', ' target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-lg bg-[#FF5E5B]/5 hover:bg-[#FF5E5B]/10 border border-transparent hover:border-[#FF5E5B]/30 transition-all group"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-[#FF5E5B] font-bold text-sm shadow-sm">\u2615</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#FF5E5B] transition-colors">', '</span> </a>  <button type="button" id="support-fab-pix"', ' class="flex items-center gap-3 p-2.5 rounded-lg bg-green-50 dark:bg-green-900/10 hover:bg-green-100 dark:hover:bg-green-900/20 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition-all group w-full text-left"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 text-white font-bold text-sm shadow-sm">R$</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">', "</span> </button>  <a", ' target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-lg bg-[#0070BA]/5 hover:bg-[#0070BA]/10 border border-transparent hover:border-[#0070BA]/30 transition-all group"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-[#0070BA] font-bold text-sm shadow-sm">P</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#0070BA] transition-colors">', '</span> </a> </div>  <div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700 text-center"> <a', ' class="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"> ', ' \u2192\n</a> </div> </div>  <button type="button" id="support-fab-btn" class="bg-purple-600 text-white rounded-full w-14 h-14 shadow-lg hover:bg-purple-700 transition-all hover:scale-110 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"', '> <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"> <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path> </svg> </button> </div> <script>(function(){', "\n  document.addEventListener('DOMContentLoaded', () => {\n    const btn = document.getElementById('support-fab-btn');\n    const popover = document.getElementById('support-fab-popover');\n    const closeBtn = document.getElementById('support-fab-close');\n    const pixBtn = document.getElementById('support-fab-pix');\n\n    if (!btn || !popover) return;\n\n    btn.addEventListener('click', (e) => {\n      e.stopPropagation();\n      popover.classList.toggle('hidden');\n    });\n\n    closeBtn?.addEventListener('click', (e) => {\n      e.stopPropagation();\n      popover.classList.add('hidden');\n    });\n\n    document.addEventListener('click', (e) => {\n      if (!popover.contains(e.target) && e.target !== btn) {\n        popover.classList.add('hidden');\n      }\n    });\n\n    pixBtn?.addEventListener('click', async () => {\n      try {\n        await navigator.clipboard.writeText(pixKey);\n        const span = pixBtn.querySelector('span:last-child');\n        if (span) {\n          const original = span.textContent;\n          span.textContent = copiedText;\n          span.classList.add('text-green-600');\n          setTimeout(() => {\n            span.textContent = original;\n            span.classList.remove('text-green-600');\n          }, 2000);\n        }\n      } catch {\n        // clipboard not available\n      }\n    });\n  });\n})();<\/script>"])), maybeRenderHead(), addAttribute(t("supportFab.title"), "aria-label"), addAttribute(t("a11y.close"), "aria-label"), t("supportFab.title"), t("supportFab.description"), addAttribute(DONATION_LINKS.kofi, "href"), t("supportFab.kofi"), addAttribute(DONATION_LINKS.pixKey, "data-pix"), t("supportFab.pix"), addAttribute(DONATION_LINKS.paypal, "href"), t("supportFab.paypal"), addAttribute(supportPageUrl, "href"), t("supportFab.viewAll"), addAttribute(t("supportFab.openLabel"), "aria-label"), defineScriptVars({ pixKey: DONATION_LINKS.pixKey, copiedText: t("supportFab.copied") }));
 }, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/SupportFab.astro", void 0);
 
-const $$Astro$2 = createAstro("https://slitio.vercel.app");
+const $$Astro$2 = createAstro("https://p3dr-dev.github.io");
 const $$VercelAnalytics = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$2, $$props, $$slots);
   Astro2.self = $$VercelAnalytics;
@@ -2662,7 +2662,7 @@ const $$VercelAnalytics = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate`${renderComponent($$result, "vercel-analytics", "vercel-analytics", { "data-props": propsStr, "data-params": paramsStr, "data-pathname": Astro2.url.pathname })} ${renderScript($$result, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelAnalytics.astro?astro&type=script&index=0&lang.ts")}`;
 }, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelAnalytics.astro", void 0);
 
-const $$Astro$1 = createAstro("https://slitio.vercel.app");
+const $$Astro$1 = createAstro("https://p3dr-dev.github.io");
 const $$VercelSpeedInsights = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$1, $$props, $$slots);
   Astro2.self = $$VercelSpeedInsights;
@@ -2675,7 +2675,7 @@ var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
 var __template = (cooked, raw) => __freeze(__defProp(cooked, "raw", { value: __freeze(cooked.slice()) }));
 var _a;
-const $$Astro = createAstro("https://slitio.vercel.app");
+const $$Astro = createAstro("https://p3dr-dev.github.io");
 const $$Layout = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
   Astro2.self = $$Layout;

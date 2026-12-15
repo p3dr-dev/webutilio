@@ -1,13 +1,13 @@
 import { c as createAstro, a as createComponent, r as renderTemplate, m as maybeRenderHead, b as addAttribute } from './astro/server.Hl4IDBo7.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './Layout.BrcqcYue.js';
+import { u as useTranslations } from './Layout.80PSigsc.js';
 
 var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
 var __template = (cooked, raw) => __freeze(__defProp(cooked, "raw", { value: __freeze(cooked.slice()) }));
 var _a;
-const $$Astro = createAstro("https://slitio.vercel.app");
+const $$Astro = createAstro("https://p3dr-dev.github.io");
 const $$BlogTableOfContents = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
   Astro2.self = $$BlogTableOfContents;

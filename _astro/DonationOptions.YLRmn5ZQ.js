@@ -1,6 +1,6 @@
 import { jsxDEV } from 'react/jsx-dev-runtime';
 import { useState, useRef, useEffect } from 'react';
-import { D as DONATION_LINKS, u as useTranslations } from './Layout.BrcqcYue.js';
+import { D as DONATION_LINKS, u as useTranslations } from './Layout.80PSigsc.js';
 
 const DonationOptions = ({ lang }) => {
   const t = useTranslations(lang);
