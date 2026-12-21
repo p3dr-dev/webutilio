@@ -441,7 +441,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.W__AJCNm.js');
+      const data = await import('./_astro_data-layer-content.DbV8deEN.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -599,7 +599,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./_astro_assets.nfV9T_rA.js').then(n => n._);
+  const { getImage } = await import('./_astro_assets.DYc3kbVQ.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
@@ -827,9 +827,46 @@ function extractHeadings(body) {
   }
   return headings;
 }
+const FAQ_HEADING = /^##\s+(FAQ|Perguntas frequentes|Preguntas frecuentes|Questions fréquentes|Häufige Fragen|Частые вопросы)\s*$/i;
+const cleanMarkdown = (text) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
+function extractFaq(body) {
+  const lines = body.split(/\r?\n/);
+  const items = [];
+  let inFaq = false;
+  let question = null;
+  let answer = [];
+  const flush = () => {
+    if (question) {
+      const a = cleanMarkdown(answer.join(" "));
+      if (a) items.push({ q: cleanMarkdown(question), a });
+    }
+    question = null;
+    answer = [];
+  };
+  for (const line of lines) {
+    if (/^##\s+/.test(line)) {
+      if (inFaq) flush();
+      inFaq = FAQ_HEADING.test(line);
+      continue;
+    }
+    if (!inFaq) continue;
+    const q = line.match(/^###\s+(.+)$/);
+    if (q) {
+      flush();
+      question = q[1].trim();
+      continue;
+    }
+    if (question && line.trim()) answer.push(line.trim());
+  }
+  flush();
+  return items;
+}
 
 function getReadingTime(body) {
   return estimateReadingTime(body);
+}
+function getFaq(body) {
+  return extractFaq(body);
 }
 function getHeadings(body) {
   return extractHeadings(body);
@@ -866,4 +903,4 @@ function getPostSlug(post) {
   return parts.length > 1 ? parts.slice(1).join("/") : post.id;
 }
 
-export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getBlogPosts as a, getPostSlug as b, getReadingTime as c, de as d, getHeadings as e, getPostAlternates as f, getStaticPaths as g, en as h, es as i, fr as j, DEFAULT_HASH_PROPS as k, getRelatedPosts as l, ru as m, pt as p, renderBlogPost as r, useTranslations as u };
+export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getBlogPosts as a, getPostSlug as b, getReadingTime as c, de as d, getHeadings as e, getFaq as f, getStaticPaths as g, getPostAlternates as h, en as i, es as j, fr as k, DEFAULT_HASH_PROPS as l, getRelatedPosts as m, ru as n, pt as p, renderBlogPost as r, useTranslations as u };
