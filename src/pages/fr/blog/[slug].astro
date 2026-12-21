@@ -35,6 +35,8 @@ const alternates = await getPostAlternates(post);
   lang={lang}
   alternates={alternates}
   keywords={post.data.tags}
+  type="article"
+  publishedTime={post.data.pubDate.toISOString()}
 >
   <article class="max-w-5xl mx-auto">
     <header class="mb-8 text-center border-b border-gray-200 dark:border-gray-700 pb-6">

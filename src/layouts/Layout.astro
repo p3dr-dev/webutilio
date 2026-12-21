@@ -15,9 +15,11 @@ interface Props {
 	alternates?: Partial<Record<Language, string>>;
 	keywords?: string[];
 	noindex?: boolean;
+	type?: 'website' | 'article';
+	publishedTime?: string;
 }
 
-const { title, description, lang, alternates, keywords = [], noindex = false } = Astro.props;
+const { title, description, lang, alternates, keywords = [], noindex = false, type = 'website', publishedTime } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const defaultKeywords = [
@@ -140,7 +142,8 @@ const defaultAlternateUrl = () => {
 
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={type} />
+		{publishedTime && <meta property="article:published_time" content={publishedTime} />}
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:image" content={absoluteUrl('/og-image.png')} />
 		<meta property="og:image:width" content="1200" />
