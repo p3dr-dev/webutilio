@@ -12,6 +12,7 @@ export const getStaticPaths = getLangStaticPaths;
 
 const { lang } = Astro.params as { lang: 'en' | 'pt' | 'es' | 'fr' | 'de' | 'ru' };
 const t = useTranslations(lang);
+const initialQuery = Astro.url.searchParams.get('q') ?? '';
 ---
 
 <Layout title={t('site.plainTitle')} description={t('site.description')} lang={lang}>
@@ -20,7 +21,12 @@ const t = useTranslations(lang);
     "@type": "WebSite",
     "name": "SLIT.IO",
     "url": absoluteUrl(`/${lang}/`),
-    "description": t('site.description')
+    "description": t('site.description'),
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": absoluteUrl(`/${lang}/?q={search_term_string}`) },
+      "query-input": "required name=search_term_string"
+    }
   })} />
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -63,6 +69,7 @@ const t = useTranslations(lang);
 
   <HomeSearch 
     client:idle 
+    initialQuery={initialQuery}
     placeholder={t('home.searchPlaceholder')} 
     noResultsText={t('home.noResults')} 
     clearText={t('search.clear')} 

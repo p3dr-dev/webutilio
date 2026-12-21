@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { tools, type Language } from '../data/tools';
 
 interface Props {
+  initialQuery?: string;
   placeholder: string;
   noResultsText: string;
   clearText: string;
@@ -17,8 +18,8 @@ interface ToolCardInfo {
   keywords: string[];
 }
 
-export default function HomeSearch({ placeholder, noResultsText, clearText, lang, feedbackUrl, noResultsFeedbackText }: Props) {
-  const [searchTerm, setSearchTerm] = useState('');
+export default function HomeSearch({ initialQuery = '', placeholder, noResultsText, clearText, lang, feedbackUrl, noResultsFeedbackText }: Props) {
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
   const [matchCount, setMatchCount] = useState<number | null>(null);
 
   // Build searchable index from tools data
@@ -32,6 +33,16 @@ export default function HomeSearch({ placeholder, noResultsText, clearText, lang
   // Search and filter tool cards by querying the DOM directly
   const handleSearch = useCallback((term: string) => {
     const normalizedTerm = term.toLowerCase().trim();
+
+    // Keep the URL shareable: /pt/?q=json
+    try {
+      const url = new URL(window.location.href);
+      if (term) url.searchParams.set('q', term);
+      else url.searchParams.delete('q');
+      window.history.replaceState(null, '', url.toString());
+    } catch {
+      // history unavailable
+    }
 
     // Find all tool card elements rendered by Astro
     const cards = document.querySelectorAll<HTMLElement>('[data-tool-card]');
