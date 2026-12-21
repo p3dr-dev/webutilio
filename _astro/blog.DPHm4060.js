@@ -3,8 +3,8 @@ import { Traverse } from 'neotraverse/modern';
 import pLimit from 'p-limit';
 import { z } from 'zod';
 import { removeBase, isRemotePath, prependForwardSlash } from '@astrojs/internal-helpers/path';
-import { V as VALID_INPUT_FORMATS } from './Layout.Bk31Br1y.js';
-import { A as AstroError, q as RenderUndefinedEntryError, a as createComponent, u as unescapeHTML, b as renderTemplate, v as UnknownContentCollectionError, w as renderUniqueStylesheet, x as renderScriptElement, y as createHeadAndContent, r as renderComponent } from './astro/server.BXn2XaAJ.js';
+import { V as VALID_INPUT_FORMATS } from './Layout.CAfvGJxA.js';
+import { A as AstroError, q as RenderUndefinedEntryError, c as createComponent, u as unescapeHTML, b as renderTemplate, v as UnknownContentCollectionError, w as renderUniqueStylesheet, x as renderScriptElement, y as createHeadAndContent, e as renderComponent } from './astro/server.BSMNCcMa.js';
 import 'piccolore';
 import * as devalue from 'devalue';
 
@@ -66,7 +66,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.CILufU4I.js');
+      const data = await import('./_astro_data-layer-content.DZwI64Ek.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -224,7 +224,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./Layout.Bk31Br1y.js').then(n => n._);
+  const { getImage } = await import('./Layout.CAfvGJxA.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));

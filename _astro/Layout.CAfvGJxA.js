@@ -1,4 +1,4 @@
-import { c as createAstro, a as createComponent, m as maybeRenderHead, d as addAttribute, b as renderTemplate, A as AstroError, E as ExpectedImage, L as LocalImageUsedWrongly, M as MissingImageDimension, U as UnsupportedImageFormat, I as IncompatibleDescriptorOptions, f as UnsupportedImageConversion, t as toStyleString, N as NoImageMetadata, F as FailedToFetchRemoteImageDimensions, R as RemoteImageNotAllowed, g as ExpectedImageOptions, h as ExpectedNotESMImage, i as InvalidImageService, j as ImageMissingAlt, s as spreadAttributes, k as ExperimentalFontsNotEnabled, l as FontFamilyNotFound, u as unescapeHTML, r as renderComponent, e as defineScriptVars, n as renderScript, o as renderSlot, p as renderHead } from './astro/server.BXn2XaAJ.js';
+import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, A as AstroError, E as ExpectedImage, L as LocalImageUsedWrongly, M as MissingImageDimension, U as UnsupportedImageFormat, I as IncompatibleDescriptorOptions, g as UnsupportedImageConversion, t as toStyleString, N as NoImageMetadata, F as FailedToFetchRemoteImageDimensions, R as RemoteImageNotAllowed, h as ExpectedImageOptions, i as ExpectedNotESMImage, j as InvalidImageService, k as ImageMissingAlt, s as spreadAttributes, l as ExperimentalFontsNotEnabled, n as FontFamilyNotFound, u as unescapeHTML, e as renderComponent, f as defineScriptVars, o as renderScript, p as renderSlot, r as renderHead } from './astro/server.BSMNCcMa.js';
 import 'piccolore';
 import 'clsx';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
@@ -2232,7 +2232,7 @@ async function getConfiguredImageService() {
   if (!globalThis?.astroAsset?.imageService) {
     const { default: service } = await import(
       // @ts-expect-error
-      './sharp.B4wk4sOL.js'
+      './sharp.D8yY-n2X.js'
     ).catch((e) => {
       const error = new AstroError(InvalidImageService);
       error.cause = e;
