@@ -441,7 +441,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.DzKjIivx.js');
+      const data = await import('./_astro_data-layer-content.CAmftPaT.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -599,7 +599,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./_astro_assets.czpO0L0h.js').then(n => n._);
+  const { getImage } = await import('./_astro_assets.YYomtA6F.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
@@ -856,9 +856,14 @@ async function getPostAlternates(post) {
   }
   return alternates;
 }
+async function getRelatedPosts(post, limit = 3) {
+  const all = await getBlogPosts(post.data.lang);
+  const slug = getPostSlug(post);
+  return all.filter((p) => getPostSlug(p) !== slug).map((p) => ({ post: p, score: p.data.tags.filter((tag) => post.data.tags.includes(tag)).length })).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map((entry) => entry.post);
+}
 function getPostSlug(post) {
   const parts = post.id.split("/");
   return parts.length > 1 ? parts.slice(1).join("/") : post.id;
 }
 
-export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getBlogPosts as a, getPostSlug as b, getReadingTime as c, de as d, getHeadings as e, getPostAlternates as f, getStaticPaths as g, en as h, es as i, fr as j, DEFAULT_HASH_PROPS as k, ru as l, pt as p, renderBlogPost as r, useTranslations as u };
+export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getBlogPosts as a, getPostSlug as b, getReadingTime as c, de as d, getHeadings as e, getPostAlternates as f, getStaticPaths as g, en as h, es as i, fr as j, DEFAULT_HASH_PROPS as k, getRelatedPosts as l, ru as m, pt as p, renderBlogPost as r, useTranslations as u };

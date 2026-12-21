@@ -1,15 +1,16 @@
 import { d as createAstro, c as createComponent, b as renderTemplate, m as maybeRenderHead, a as addAttribute } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './blog.RDmlJbMy.js';
+import { u as useTranslations, l as getRelatedPosts, b as getPostSlug } from './blog.D4RYgoTv.js';
+import { w as withBase } from './urls.BL2V1Rhv.js';
 
 var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
 var __template = (cooked, raw) => __freeze(__defProp(cooked, "raw", { value: __freeze(cooked.slice()) }));
 var _a;
-const $$Astro = createAstro("https://p3dr-dev.github.io");
+const $$Astro$1 = createAstro("https://p3dr-dev.github.io");
 const $$BlogTableOfContents = createComponent(($$result, $$props, $$slots) => {
-  const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
+  const Astro2 = $$result.createAstro($$Astro$1, $$props, $$slots);
   Astro2.self = $$BlogTableOfContents;
   const { headings, lang = "en" } = Astro2.props;
   const t = useTranslations(lang);
@@ -22,4 +23,21 @@ const $$BlogTableOfContents = createComponent(($$result, $$props, $$slots) => {
   ], "class:list")}${addAttribute(h.slug, "data-heading")}>${h.text}</a></li>`)}</ul></nav>`);
 }, "/home/runner/work/webutilio/webutilio/src/components/BlogTableOfContents.astro", void 0);
 
-export { $$BlogTableOfContents as $ };
+const $$Astro = createAstro("https://p3dr-dev.github.io");
+const $$RelatedPosts = createComponent(async ($$result, $$props, $$slots) => {
+  const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
+  Astro2.self = $$RelatedPosts;
+  const { post, lang } = Astro2.props;
+  const related = await getRelatedPosts(post);
+  const heading = {
+    pt: "Leia tamb\xE9m",
+    en: "Read next",
+    es: "Lee tambi\xE9n",
+    fr: "\xC0 lire aussi",
+    de: "Auch lesen",
+    ru: "\u0427\u0438\u0442\u0430\u0439\u0442\u0435 \u0442\u0430\u043A\u0436\u0435"
+  };
+  return renderTemplate`${related.length > 0 && renderTemplate`${maybeRenderHead()}<section class="mt-12"><h2 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">${heading[lang]}</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${related.map((item) => renderTemplate`<a${addAttribute(withBase(`/${item.data.lang}/blog/${getPostSlug(item)}/`), "href")} class="block p-5 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl hover:shadow-md hover:border-purple-200 dark:hover:border-purple-900/50 transition-all"><div class="flex flex-wrap gap-1.5 mb-2">${item.data.tags.slice(0, 2).map((tag) => renderTemplate`<span class="text-[11px] px-2 py-0.5 bg-purple-50 text-purple-700 rounded-full dark:bg-purple-900/30 dark:text-purple-300">${tag}</span>`)}</div><h3 class="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-snug">${item.data.title}</h3></a>`)}</div></section>`}`;
+}, "/home/runner/work/webutilio/webutilio/src/components/RelatedPosts.astro", void 0);
+
+export { $$RelatedPosts as $, $$BlogTableOfContents as a };
