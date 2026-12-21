@@ -188,7 +188,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
           {qrUrl ? (
             <img src={qrUrl} alt="QR Code" className="w-64 h-64" />
           ) : (
-            <div className="text-gray-400">{t('components.qrGenerator.preview')}</div>
+            <div className="text-gray-600 dark:text-gray-300">{t('components.qrGenerator.preview')}</div>
           )}
         </div>
 
