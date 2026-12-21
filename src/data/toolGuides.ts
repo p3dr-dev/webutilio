@@ -20,6 +20,8 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'timestamp-converter': ['timestamp-converter-guide'],
   'file-encryptor': ['file-encryptor-guide'],
   'file-converter': ['convert-pdf-to-docx'],
+  'file-compressor': ['zip-compress-decompress-guide'],
+  'file-decompressor': ['zip-compress-decompress-guide'],
   'url-encoder': ['url-encoder-guide'],
   'html-entities': ['html-entities-guide'],
   'pdf-toolkit': ['pdf-toolkit-guide'],
