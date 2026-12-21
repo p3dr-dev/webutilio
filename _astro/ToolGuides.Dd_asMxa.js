@@ -1,7 +1,7 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { a as getBlogPosts, b as getPostSlug } from './blog.CK45uWHS.js';
+import { a as getBlogPosts, b as getPostSlug } from './blog.0DE36GuK.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 
 const TOOL_GUIDES = {
@@ -30,7 +30,8 @@ const TOOL_GUIDES = {
   "image-cropper": ["image-cropper-guide"],
   "unit-converter": ["unit-converter-guide"],
   "percentage-calculator": ["percentage-calculator-guide"],
-  "screen-recorder": ["screen-recorder-guide"]
+  "screen-recorder": ["screen-recorder-guide"],
+  "markdown-preview": ["markdown-preview-guide"]
 };
 
 const $$Astro = createAstro("https://p3dr-dev.github.io");
