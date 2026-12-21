@@ -221,6 +221,11 @@
           "q": "Qual o limite de tamanho de imagem?",
           "a": "Não impomos limites rígidos, mas o desempenho depende do seu hardware, já que o processamento é local."
         }
+      ],
+      "howToUse": [
+        "Envie uma foto (JPG, PNG ou WebP).",
+        "Aguarde a remoção do fundo pela IA no navegador.",
+        "Baixe o resultado em PNG transparente."
       ]
     },
     "file-decompressor": {
@@ -242,6 +247,11 @@
           "q": "O site suporta arquivos com senha?",
           "a": "Atualmente suportamos extração de arquivos ZIP e TAR padrão. Suporte a senhas está em nosso roadmap."
         }
+      ],
+      "howToUse": [
+        "Envie um arquivo ZIP ou TAR.",
+        "Veja a lista de arquivos extraídos.",
+        "Baixe os arquivos que precisar."
       ]
     },
     "media-compressor": {
@@ -263,6 +273,11 @@
           "q": "Quanto tempo demora para comprimir?",
           "a": "Depende do poder de processamento do seu dispositivo, pois usamos o hardware local para garantir sua privacidade."
         }
+      ],
+      "howToUse": [
+        "Envie uma imagem ou um vídeo.",
+        "Ajuste a qualidade para equilibrar peso e nitidez.",
+        "Comprima e baixe o arquivo menor."
       ]
     },
     "file-encryptor": {
@@ -284,6 +299,11 @@
           "q": "É seguro enviar arquivos sensíveis?",
           "a": "Sim, porque você não 'envia'. A criptografia acontece no seu navegador. É como usar um software local, mas sem instalar nada."
         }
+      ],
+      "howToUse": [
+        "Envie o arquivo e digite uma senha forte.",
+        "Escolha criptografar ou descriptografar.",
+        "Baixe o arquivo protegido (ou o original restaurado)."
       ]
     },
     "hash-generator": {
@@ -305,6 +325,11 @@
           "q": "Posso gerar hash de arquivos grandes?",
           "a": "Sim, nossa ferramenta processa o arquivo em blocos localmente, permitindo verificar arquivos de vários GBs com segurança."
         }
+      ],
+      "howToUse": [
+        "Digite um texto ou envie um arquivo.",
+        "Veja os hashes SHA-256, SHA-1 e MD5.",
+        "Compare com um hash esperado para verificar a integridade."
       ]
     },
     "file-compressor": {
@@ -322,6 +347,11 @@
           "q": "Existe limite de arquivos para o ZIP?",
           "a": "Não impomos limites. O único limite é a capacidade de memória e processamento do seu dispositivo."
         }
+      ],
+      "howToUse": [
+        "Selecione ou arraste os arquivos.",
+        "Clique em comprimir para gerar o ZIP.",
+        "Baixe o arquivo compactado."
       ]
     },
     "word-counter": {
@@ -339,6 +369,11 @@
           "q": "Meus textos são salvos?",
           "a": "Não. Todo o processamento de texto ocorre na memória do seu navegador e é descartado assim que você fecha a página."
         }
+      ],
+      "howToUse": [
+        "Cole ou digite o texto.",
+        "Acompanhe palavras, caracteres, frases e parágrafos em tempo real.",
+        "Veja também o tempo estimado de leitura e de fala."
       ]
     },
     "file-converter": {
@@ -356,6 +391,11 @@
           "q": "Posso converter PDF para Word?",
           "a": "Atualmente focamos em conversões visuais e de dados (PDF para Imagem, JSON para CSV). Mais formatos em breve!"
         }
+      ],
+      "howToUse": [
+        "Envie uma imagem, SVG, PDF, JSON ou CSV.",
+        "Escolha o formato de saída disponível.",
+        "Converta e baixe o arquivo."
       ]
     },
     "image-resizer": {
@@ -373,6 +413,11 @@
           "q": "A imagem perde qualidade ao redimensionar?",
           "a": "Usamos algoritmos de interpolação do navegador para garantir que a imagem permaneça nítida nas novas dimensões."
         }
+      ],
+      "howToUse": [
+        "Envie a imagem.",
+        "Defina largura e altura.",
+        "Redimensione e baixe o resultado."
       ]
     },
     "json-formatter": {
@@ -390,6 +435,11 @@
           "q": "É seguro colar dados de produção aqui?",
           "a": "Sim. Diferente de outros formatadores, o SLIT.IO não envia seus dados para um servidor. O processamento é 100% no seu computador."
         }
+      ],
+      "howToUse": [
+        "Cole o JSON.",
+        "Formate, minifique ou valide.",
+        "Copie o resultado."
       ]
     },
     "qr-generator": {
@@ -407,6 +457,11 @@
           "q": "Os QR Codes expiram?",
           "a": "Não. Os códigos gerados são estáticos e funcionarão para sempre, sem cobranças ou redirecionamentos."
         }
+      ],
+      "howToUse": [
+        "Digite o texto, link ou dados de Wi-Fi.",
+        "Veja a prévia do QR Code.",
+        "Baixe em PNG."
       ]
     },
     "exif-extractor": {
@@ -424,6 +479,11 @@
           "q": "Como remover os metadados?",
           "a": "Ao usar nosso Compressor de Mídia, os metadados sensíveis são removidos automaticamente para sua proteção."
         }
+      ],
+      "howToUse": [
+        "Envie uma foto.",
+        "Veja câmera, data, GPS e outros metadados.",
+        "Baixe uma cópia sem metadados se precisar."
       ]
     },
     "password-generator": {
@@ -441,6 +501,11 @@
           "q": "As senhas geradas são seguras?",
           "a": "Sim. As senhas são geradas usando crypto.getRandomValues(), que utiliza a fonte aleatória criptográfica do sistema operacional."
         }
+      ],
+      "howToUse": [
+        "Escolha o comprimento e os tipos de caractere.",
+        "Gere (ou regenere) a senha.",
+        "Copie a senha escolhida."
       ]
     },
     "base64-tool": {
@@ -458,6 +523,11 @@
           "q": "O que é Base64?",
           "a": "Base64 é um esquema de codificação que representa dados binários como texto ASCII, comumente usado para incorporar dados em URLs e emails."
         }
+      ],
+      "howToUse": [
+        "Cole o texto ou o Base64.",
+        "Escolha codificar ou decodificar.",
+        "Copie o resultado."
       ]
     },
     "uuid-generator": {
@@ -475,6 +545,11 @@
           "q": "O que é um UUID?",
           "a": "Um UUID (Identificador Universalmente Único) é um identificador de 128 bits usado para identificar informações de forma única em sistemas de computador."
         }
+      ],
+      "howToUse": [
+        "Escolha quantos UUIDs quer.",
+        "Gere os identificadores.",
+        "Copie um ou todos."
       ]
     },
     "timestamp-converter": {
@@ -492,6 +567,11 @@
           "q": "O que é um timestamp Unix?",
           "a": "Um timestamp Unix é o número de segundos desde 1 de janeiro de 1970 (UTC), também conhecido como época Unix."
         }
+      ],
+      "howToUse": [
+        "Cole um timestamp Unix ou uma data.",
+        "Veja a conversão nos dois sentidos.",
+        "Copie o valor convertido."
       ]
     },
     "lorem-generator": {
@@ -509,6 +589,11 @@
           "q": "O que é Lorem Ipsum?",
           "a": "Lorem Ipsum é um texto placeholder amplamente utilizado na indústria de design e impressão para demonstrar a forma visual de um documento."
         }
+      ],
+      "howToUse": [
+        "Escolha a quantidade de texto.",
+        "Gere o texto de preenchimento.",
+        "Copie o resultado."
       ]
     },
     "case-converter": {
@@ -526,6 +611,11 @@
           "q": "O que é camelCase?",
           "a": "camelCase é uma convenção de nomenclatura onde cada palavra começa com letra maiúscula, exceto a primeira, como 'meuNomeVariavel'."
         }
+      ],
+      "howToUse": [
+        "Cole o texto.",
+        "Escolha o estilo (maiúsculas, camelCase, snake_case...).",
+        "Copie o texto transformado."
       ]
     },
     "color-picker": {
@@ -543,6 +633,11 @@
           "q": "O que é cor HEX?",
           "a": "Cor HEX é um número hexadecimal de 6 dígitos representando valores RGB, como #6b21a8 para roxo."
         }
+      ],
+      "howToUse": [
+        "Escolha uma cor no seletor.",
+        "Veja os valores HEX, RGB e HSL.",
+        "Copie o formato que precisar."
       ]
     },
     "markdown-preview": {
@@ -560,6 +655,11 @@
           "q": "O que é Markdown?",
           "a": "Markdown é uma linguagem de formatação leve usada para formatar texto simples, comumente usada em documentação, READMEs e fóruns."
         }
+      ],
+      "howToUse": [
+        "Escreva ou cole o Markdown.",
+        "Veja a prévia renderizada.",
+        "Ajuste o texto até ficar como quiser."
       ]
     },
     "jwt-decoder": {
@@ -581,6 +681,11 @@
           "q": "Meus dados são enviados para um servidor?",
           "a": "Não. Tudo é decodificado localmente no seu navegador."
         }
+      ],
+      "howToUse": [
+        "Cole o token JWT.",
+        "Veja cabeçalho, payload e datas.",
+        "Confira a expiração antes de usar."
       ]
     },
     "regex-tester": {
@@ -602,6 +707,11 @@
           "q": "As correspondências são destacadas?",
           "a": "Sim, todas as correspondências são destacadas em amarelo no texto de teste."
         }
+      ],
+      "howToUse": [
+        "Digite a expressão regular e as flags.",
+        "Cole o texto de teste.",
+        "Veja as correspondências destacadas e os grupos."
       ]
     },
     "text-diff": {
@@ -623,6 +733,11 @@
           "q": "Posso comparar JSON?",
           "a": "Sim, use o botão Formatar para formatar o JSON antes de comparar."
         }
+      ],
+      "howToUse": [
+        "Cole o texto original à esquerda.",
+        "Cole a versão alterada à direita.",
+        "Compare para ver adições e remoções destacadas."
       ]
     },
     "url-encoder": {
