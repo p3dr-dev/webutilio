@@ -356,7 +356,7 @@ const $$ThemeToggle = createComponent(($$result, $$props, $$slots) => {
   const { lang = "pt" } = Astro2.props;
   const t = useTranslations(lang);
   return renderTemplate`${maybeRenderHead()}<button type="button" class="theme-toggle-btn p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"${addAttribute(t("theme.toggle"), "aria-label")}> <svg class="w-6 h-6 hidden dark:block" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="w-6 h-6 block dark:hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707 7.07zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button>`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/ThemeToggle.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/ThemeToggle.astro", void 0);
 
 const tools = [
   {
@@ -751,7 +751,7 @@ const $$LanguageSwitcher = createComponent(($$result, $$props, $$slots) => {
     "px-2 py-1 text-xs font-medium rounded-full transition-colors",
     lang === l ? "bg-purple-500 text-white cursor-default" : "hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
   ], "class:list")}> ${langLabels[l]} </a>`)} </div>`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/LanguageSwitcher.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/LanguageSwitcher.astro", void 0);
 
 const VALID_INPUT_FORMATS = [
   "jpeg",
@@ -2220,7 +2220,7 @@ async function getConfiguredImageService() {
   if (!globalThis?.astroAsset?.imageService) {
     const { default: service } = await import(
       // @ts-expect-error
-      './sharp.DC1o0swu.js'
+      './sharp.C2ui7qal.js'
     ).catch((e) => {
       const error = new AstroError(InvalidImageService);
       error.cause = e;
@@ -2410,7 +2410,7 @@ const $$Image = createComponent(async ($$result, $$props, $$slots) => {
   }
   const { class: className, ...attributes } = { ...additionalAttributes, ...image.attributes };
   return renderTemplate`${maybeRenderHead()}<img${addAttribute(image.src, "src")}${spreadAttributes(attributes)}${addAttribute(className, "class")}>`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/node_modules/astro/components/Image.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/node_modules/astro/components/Image.astro", void 0);
 
 const $$Astro$7 = createAstro("https://p3dr-dev.github.io");
 const $$Picture = createComponent(async ($$result, $$props, $$slots) => {
@@ -2481,7 +2481,7 @@ const $$Picture = createComponent(async ($$result, $$props, $$slots) => {
     const srcsetAttribute = props.densities || !props.densities && !props.widths && !useResponsive ? `${image.src}${image.srcSet.values.length > 0 ? ", " + image.srcSet.attribute : ""}` : image.srcSet.attribute;
     return renderTemplate`<source${addAttribute(srcsetAttribute, "srcset")}${addAttribute(mime.lookup(image.options.format ?? image.src) ?? `image/${image.options.format}`, "type")}${spreadAttributes(sourceAdditionalAttributes)}>`;
   })}  <img${addAttribute(fallbackImage.src, "src")}${spreadAttributes(attributes)}${addAttribute(className, "class")}> </picture>`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/node_modules/astro/components/Picture.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/node_modules/astro/components/Picture.astro", void 0);
 
 const mod = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
   __proto__: null
@@ -2540,7 +2540,7 @@ const $$Font = createComponent(($$result, $$props, $$slots) => {
   }
   const filteredPreloadData = filterPreloads(data.preloads, preload);
   return renderTemplate`<style>${unescapeHTML(data.css)}</style>${filteredPreloadData?.map(({ url, type }) => renderTemplate`<link rel="preload"${addAttribute(url, "href")} as="font"${addAttribute(`font/${type}`, "type")} crossorigin>`)}`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/node_modules/astro/components/Font.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/node_modules/astro/components/Font.astro", void 0);
 
 const assetQueryParams = undefined;
 							const imageConfig = {"endpoint":{"route":"/_image"},"service":{"entrypoint":"astro/assets/services/sharp","config":{}},"domains":[],"remotePatterns":[],"responsiveStyles":false};
@@ -2566,9 +2566,9 @@ const logoBlack = new Proxy({"src":"/webutilio/_astro/slit_preto.CcCoTq36.png","
 								return structuredClone(target);
 							}
 							if (name === 'fsPath') {
-								return "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/assets/slit_preto.png";
+								return "C:/Users/Tavimm/Documents/pedro/webutilio/src/assets/slit_preto.png";
 							}
-							if (target[name] !== undefined && globalThis.astroAsset) globalThis.astroAsset?.referencedImages.add("C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/assets/slit_preto.png");
+							if (target[name] !== undefined && globalThis.astroAsset) globalThis.astroAsset?.referencedImages.add("C:/Users/Tavimm/Documents/pedro/webutilio/src/assets/slit_preto.png");
 							return target[name];
 						}
 					});
@@ -2579,12 +2579,27 @@ const logoWhite = new Proxy({"src":"/webutilio/_astro/slit_branco.BpuWkk9G.png",
 								return structuredClone(target);
 							}
 							if (name === 'fsPath') {
-								return "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/assets/slit_branco.png";
+								return "C:/Users/Tavimm/Documents/pedro/webutilio/src/assets/slit_branco.png";
 							}
-							if (target[name] !== undefined && globalThis.astroAsset) globalThis.astroAsset?.referencedImages.add("C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/assets/slit_branco.png");
+							if (target[name] !== undefined && globalThis.astroAsset) globalThis.astroAsset?.referencedImages.add("C:/Users/Tavimm/Documents/pedro/webutilio/src/assets/slit_branco.png");
 							return target[name];
 						}
 					});
+
+const BASE_URL = "/webutilio";
+const base = BASE_URL.replace(/\/+$/, "");
+function withBase(path) {
+  if (!path) return base || "/";
+  if (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("//") || path.startsWith("#")) {
+    return path;
+  }
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalized}`;
+}
+function absoluteUrl(path) {
+  const site = "https://p3dr-dev.github.io";
+  return new URL(withBase(path), site).href;
+}
 
 var __freeze$2 = Object.freeze;
 var __defProp$2 = Object.defineProperty;
@@ -2596,8 +2611,8 @@ const $$Header = createComponent(($$result, $$props, $$slots) => {
   Astro2.self = $$Header;
   const { lang } = Astro2.props;
   const t = useTranslations(lang);
-  return renderTemplate(_a$2 || (_a$2 = __template$2(["", '<header class="bg-white shadow-md dark:bg-gray-800 dark:border-b dark:border-gray-700 relative"> <div class="container mx-auto px-6 py-3 flex justify-between items-center"> <a', ' class="flex items-center space-x-1 text-2xl font-bold text-gray-800 dark:text-gray-100"> ', " ", ' <span>SLIT<span class="text-purple-500">.IO</span></span> </a> <!-- Desktop Nav --> <nav class="hidden md:flex items-center space-x-4 text-sm font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " ", ' </nav> <!-- Mobile Nav Button --> <div class="md:hidden flex items-center space-x-2"> ', ' <button type="button" id="mobile-menu-button" class="text-gray-800 dark:text-gray-200 focus:outline-none"', '> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path> </svg> </button> </div> </div> <!-- Mobile Nav --> <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t dark:border-gray-700"> <nav class="flex flex-col items-center space-y-4 py-4 text-base font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " </nav> </div> </header> <script>\n  document.addEventListener('DOMContentLoaded', () => {\n    const mobileMenuButton = document.getElementById('mobile-menu-button');\n    const mobileMenu = document.getElementById('mobile-menu');\n\n    mobileMenuButton?.addEventListener('click', () => {\n      mobileMenu.classList.toggle('hidden');\n    });\n  });\n<\/script>"])), maybeRenderHead(), addAttribute(`/${lang}/`, "href"), renderComponent($$result, "Image", $$Image, { "src": logoBlack, "alt": "SLIT.IO Logo", "class": "h-8 w-auto dark:hidden", "width": 32, "height": 32, "loading": "eager" }), renderComponent($$result, "Image", $$Image, { "src": logoWhite, "alt": "SLIT.IO Logo", "class": "h-8 w-auto hidden dark:block", "width": 32, "height": 32, "loading": "eager" }), addAttribute(`/${lang}/blog`, "href"), t("nav.blog") || "Blog", addAttribute(`/${lang}/${pageSlugs.feedback[lang]}`, "href"), t("nav.feedback"), addAttribute(`/${lang}/${pageSlugs.support[lang]}`, "href"), t("nav.support"), addAttribute(`/${lang}/${pageSlugs.about[lang]}`, "href"), t("nav.about"), addAttribute(`/${lang}/${pageSlugs.privacy[lang]}`, "href"), t("nav.privacy"), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), addAttribute(t("nav.openMenu"), "aria-label"), addAttribute(`/${lang}/blog`, "href"), t("nav.blog") || "Blog", addAttribute(`/${lang}/${pageSlugs.feedback[lang]}`, "href"), t("nav.feedback"), addAttribute(`/${lang}/${pageSlugs.support[lang]}`, "href"), t("nav.support"), addAttribute(`/${lang}/${pageSlugs.about[lang]}`, "href"), t("nav.about"), addAttribute(`/${lang}/${pageSlugs.privacy[lang]}`, "href"), t("nav.privacy"), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }));
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/Header.astro", void 0);
+  return renderTemplate(_a$2 || (_a$2 = __template$2(["", '<header class="bg-white shadow-md dark:bg-gray-800 dark:border-b dark:border-gray-700 relative"> <div class="container mx-auto px-6 py-3 flex justify-between items-center"> <a', ' class="flex items-center space-x-1 text-2xl font-bold text-gray-800 dark:text-gray-100"> ', " ", ' <span>SLIT<span class="text-purple-500">.IO</span></span> </a> <!-- Desktop Nav --> <nav class="hidden md:flex items-center space-x-4 text-sm font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " ", ' </nav> <!-- Mobile Nav Button --> <div class="md:hidden flex items-center space-x-2"> ', ' <button type="button" id="mobile-menu-button" class="text-gray-800 dark:text-gray-200 focus:outline-none"', '> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path> </svg> </button> </div> </div> <!-- Mobile Nav --> <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t dark:border-gray-700"> <nav class="flex flex-col items-center space-y-4 py-4 text-base font-medium text-gray-600 dark:text-gray-300"> <a', ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> <a", ' class="hover:text-purple-500">', "</a> ", " </nav> </div> </header> <script>\n  document.addEventListener('DOMContentLoaded', () => {\n    const mobileMenuButton = document.getElementById('mobile-menu-button');\n    const mobileMenu = document.getElementById('mobile-menu');\n\n    mobileMenuButton?.addEventListener('click', () => {\n      mobileMenu.classList.toggle('hidden');\n    });\n  });\n<\/script>"])), maybeRenderHead(), addAttribute(withBase(`/${lang}/`), "href"), renderComponent($$result, "Image", $$Image, { "src": logoBlack, "alt": "SLIT.IO Logo", "class": "h-8 w-auto dark:hidden", "width": 32, "height": 32, "loading": "eager" }), renderComponent($$result, "Image", $$Image, { "src": logoWhite, "alt": "SLIT.IO Logo", "class": "h-8 w-auto hidden dark:block", "width": 32, "height": 32, "loading": "eager" }), addAttribute(withBase(`/${lang}/blog`), "href"), t("nav.blog") || "Blog", addAttribute(withBase(`/${lang}/${pageSlugs.feedback[lang]}`), "href"), t("nav.feedback"), addAttribute(withBase(`/${lang}/${pageSlugs.support[lang]}`), "href"), t("nav.support"), addAttribute(withBase(`/${lang}/${pageSlugs.about[lang]}`), "href"), t("nav.about"), addAttribute(withBase(`/${lang}/${pageSlugs.privacy[lang]}`), "href"), t("nav.privacy"), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }), renderComponent($$result, "ThemeToggle", $$ThemeToggle, { "lang": lang }), addAttribute(t("nav.openMenu"), "aria-label"), addAttribute(withBase(`/${lang}/blog`), "href"), t("nav.blog") || "Blog", addAttribute(withBase(`/${lang}/${pageSlugs.feedback[lang]}`), "href"), t("nav.feedback"), addAttribute(withBase(`/${lang}/${pageSlugs.support[lang]}`), "href"), t("nav.support"), addAttribute(withBase(`/${lang}/${pageSlugs.about[lang]}`), "href"), t("nav.about"), addAttribute(withBase(`/${lang}/${pageSlugs.privacy[lang]}`), "href"), t("nav.privacy"), renderComponent($$result, "LanguageSwitcher", $$LanguageSwitcher, { "lang": lang }));
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/Header.astro", void 0);
 
 const $$Astro$4 = createAstro("https://p3dr-dev.github.io");
 const $$Footer = createComponent(($$result, $$props, $$slots) => {
@@ -2607,18 +2622,18 @@ const $$Footer = createComponent(($$result, $$props, $$slots) => {
   const t = useTranslations(lang);
   const year = (/* @__PURE__ */ new Date()).getFullYear();
   const navLinks = [
-    { label: t("footer.tools"), href: `/${lang}/#tools` },
-    { label: t("footer.feedback"), href: `/${lang}/${pageSlugs.feedback[lang]}` },
-    { label: t("footer.about"), href: `/${lang}/${pageSlugs.about[lang]}` },
-    { label: t("footer.privacy"), href: `/${lang}/${pageSlugs.privacy[lang]}` }
+    { label: t("footer.tools"), href: withBase(`/${lang}/#tools`) },
+    { label: t("footer.feedback"), href: withBase(`/${lang}/${pageSlugs.feedback[lang]}`) },
+    { label: t("footer.about"), href: withBase(`/${lang}/${pageSlugs.about[lang]}`) },
+    { label: t("footer.privacy"), href: withBase(`/${lang}/${pageSlugs.privacy[lang]}`) }
   ];
-  const supportUrl = `/${lang}/${pageSlugs.support[lang]}`;
+  const supportUrl = withBase(`/${lang}/${pageSlugs.support[lang]}`);
   return renderTemplate`${maybeRenderHead()}<footer class="bg-gray-100 mt-12 dark:bg-gray-800 dark:border-t dark:border-gray-700"> <div class="container mx-auto px-6 py-12"> <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">  <div> <h3 class="font-bold text-gray-800 dark:text-white mb-4">${t("footer.navigation")}</h3> <ul class="space-y-2"> ${navLinks.map((link) => renderTemplate`<li> <a${addAttribute(link.href, "href")} class="text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"> ${link.label} </a> </li>`)} </ul> </div>  <div> <h3 class="font-bold text-gray-800 dark:text-white mb-4">${t("footer.community")}</h3> <ul class="space-y-2"> <li> <a href="https://github.com/p3dr-dev/webutilio" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-2"> <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
 GitHub
 </a> </li> <li> <a href="https://ko-fi.com/pedrosimoes" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center gap-2">
 ☕ Ko-fi
 </a> </li> </ul> </div>  <div> <h3 class="font-bold text-gray-800 dark:text-white mb-4">${t("footer.supportTitle")}</h3> <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">${t("footer.supportText")}</p> <a${addAttribute(supportUrl, "href")} class="inline-block bg-purple-600 text-white text-sm font-bold py-2 px-5 rounded-lg hover:bg-purple-700 transition-colors"> ${t("nav.support")} </a> </div> </div>  <div class="mb-8 rounded-xl bg-purple-50 dark:bg-gray-900 border border-purple-100 dark:border-gray-700 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"> <div> <p class="font-bold text-gray-800 dark:text-white text-sm">Painel Financeiro Pessoal</p> <p class="text-xs text-gray-600 dark:text-gray-400">Controle seus gastos em 1 minuto por dia - offline, sem cadastro, seus dados ficam com você.</p> </div> <a href="https://pay.hotmart.com/V108981642F" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-purple-600 text-white text-sm font-bold py-2 px-5 rounded-lg hover:bg-purple-700 transition-colors">Conhecer - R$ 27,90</a> </div>  <div class="mb-8 rounded-xl bg-purple-50 dark:bg-gray-900 border border-purple-100 dark:border-gray-700 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"> <div> <p class="font-bold text-gray-800 dark:text-white text-sm">SLIT.IO - Template do portal</p> <p class="text-xs text-gray-600 dark:text-gray-400">Gostou destas ferramentas? Tenha um portal igual a este, com a sua marca: 12 ferramentas, 6 idiomas e PWA.</p> </div> <a href="https://p3dr-dev.github.io/slitio/" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-purple-600 text-white text-sm font-bold py-2 px-5 rounded-lg hover:bg-purple-700 transition-colors">Ver template - R$ 67</a> </div>  <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center"> <p class="text-sm text-gray-500 dark:text-gray-400">&copy; ${year} SLIT.IO. ${t("footer.rights")}</p> </div> </div> </footer>`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/Footer.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/Footer.astro", void 0);
 
 const DONATION_LINKS = {
   pixKey: "fe17002f-fd15-4a76-be58-b1bf811f799f",
@@ -2643,9 +2658,9 @@ const $$SupportFab = createComponent(async ($$result, $$props, $$slots) => {
   Astro2.self = $$SupportFab;
   const { lang = "pt" } = Astro2.props;
   const t = useTranslations(lang);
-  const supportPageUrl = `/${lang}/${pageSlugs.support[lang]}`;
+  const supportPageUrl = withBase(`/${lang}/${pageSlugs.support[lang]}`);
   return renderTemplate(_a$1 || (_a$1 = __template$1(["", '<div id="support-fab-container" class="fixed bottom-6 right-6 z-50">  <div id="support-fab-popover" class="hidden absolute bottom-20 right-0 w-72 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 p-5 transition-all duration-200" role="dialog"', '> <button id="support-fab-close" type="button" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"', '> <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> <div class="text-center mb-4"> <div class="inline-flex items-center justify-center w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full mb-2"> <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="currentColor" viewBox="0 0 20 20"> <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path> </svg> </div> <h3 class="font-bold text-gray-800 dark:text-white text-sm">', '</h3> <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">', '</p> </div> <div class="space-y-2">  <a', ' target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-lg bg-[#FF5E5B]/5 hover:bg-[#FF5E5B]/10 border border-transparent hover:border-[#FF5E5B]/30 transition-all group"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-[#FF5E5B] font-bold text-sm shadow-sm">\u2615</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#FF5E5B] transition-colors">', '</span> </a>  <button type="button" id="support-fab-pix"', ' class="flex items-center gap-3 p-2.5 rounded-lg bg-green-50 dark:bg-green-900/10 hover:bg-green-100 dark:hover:bg-green-900/20 border border-transparent hover:border-green-300 dark:hover:border-green-700 transition-all group w-full text-left"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 text-white font-bold text-sm shadow-sm">R$</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">', "</span> </button>  <a", ' target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-lg bg-[#0070BA]/5 hover:bg-[#0070BA]/10 border border-transparent hover:border-[#0070BA]/30 transition-all group"> <span class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-[#0070BA] font-bold text-sm shadow-sm">P</span> <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#0070BA] transition-colors">', '</span> </a> </div>  <div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700 text-center"> <a', ' class="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"> ', ' \u2192\n</a> </div> </div>  <button type="button" id="support-fab-btn" class="bg-purple-600 text-white rounded-full w-14 h-14 shadow-lg hover:bg-purple-700 transition-all hover:scale-110 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"', '> <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"> <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path> </svg> </button> </div> <script>(function(){', "\n  document.addEventListener('DOMContentLoaded', () => {\n    const btn = document.getElementById('support-fab-btn');\n    const popover = document.getElementById('support-fab-popover');\n    const closeBtn = document.getElementById('support-fab-close');\n    const pixBtn = document.getElementById('support-fab-pix');\n\n    if (!btn || !popover) return;\n\n    btn.addEventListener('click', (e) => {\n      e.stopPropagation();\n      popover.classList.toggle('hidden');\n    });\n\n    closeBtn?.addEventListener('click', (e) => {\n      e.stopPropagation();\n      popover.classList.add('hidden');\n    });\n\n    document.addEventListener('click', (e) => {\n      if (!popover.contains(e.target) && e.target !== btn) {\n        popover.classList.add('hidden');\n      }\n    });\n\n    pixBtn?.addEventListener('click', async () => {\n      try {\n        await navigator.clipboard.writeText(pixKey);\n        const span = pixBtn.querySelector('span:last-child');\n        if (span) {\n          const original = span.textContent;\n          span.textContent = copiedText;\n          span.classList.add('text-green-600');\n          setTimeout(() => {\n            span.textContent = original;\n            span.classList.remove('text-green-600');\n          }, 2000);\n        }\n      } catch {\n        // clipboard not available\n      }\n    });\n  });\n})();<\/script>"])), maybeRenderHead(), addAttribute(t("supportFab.title"), "aria-label"), addAttribute(t("a11y.close"), "aria-label"), t("supportFab.title"), t("supportFab.description"), addAttribute(DONATION_LINKS.kofi, "href"), t("supportFab.kofi"), addAttribute(DONATION_LINKS.pixKey, "data-pix"), t("supportFab.pix"), addAttribute(DONATION_LINKS.paypal, "href"), t("supportFab.paypal"), addAttribute(supportPageUrl, "href"), t("supportFab.viewAll"), addAttribute(t("supportFab.openLabel"), "aria-label"), defineScriptVars({ pixKey: DONATION_LINKS.pixKey, copiedText: t("supportFab.copied") }));
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/SupportFab.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/SupportFab.astro", void 0);
 
 const $$Astro$2 = createAstro("https://p3dr-dev.github.io");
 const $$VercelAnalytics = createComponent(($$result, $$props, $$slots) => {
@@ -2653,8 +2668,8 @@ const $$VercelAnalytics = createComponent(($$result, $$props, $$slots) => {
   Astro2.self = $$VercelAnalytics;
   const propsStr = JSON.stringify(Astro2.props);
   const paramsStr = JSON.stringify(Astro2.params);
-  return renderTemplate`${renderComponent($$result, "vercel-analytics", "vercel-analytics", { "data-props": propsStr, "data-params": paramsStr, "data-pathname": Astro2.url.pathname })} ${renderScript($$result, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelAnalytics.astro?astro&type=script&index=0&lang.ts")}`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelAnalytics.astro", void 0);
+  return renderTemplate`${renderComponent($$result, "vercel-analytics", "vercel-analytics", { "data-props": propsStr, "data-params": paramsStr, "data-pathname": Astro2.url.pathname })} ${renderScript($$result, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/VercelAnalytics.astro?astro&type=script&index=0&lang.ts")}`;
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/VercelAnalytics.astro", void 0);
 
 const $$Astro$1 = createAstro("https://p3dr-dev.github.io");
 const $$VercelSpeedInsights = createComponent(($$result, $$props, $$slots) => {
@@ -2662,8 +2677,8 @@ const $$VercelSpeedInsights = createComponent(($$result, $$props, $$slots) => {
   Astro2.self = $$VercelSpeedInsights;
   const propsStr = JSON.stringify(Astro2.props);
   const paramsStr = JSON.stringify(Astro2.params);
-  return renderTemplate`${renderComponent($$result, "vercel-speed-insights", "vercel-speed-insights", { "data-props": propsStr, "data-params": paramsStr, "data-pathname": Astro2.url.pathname })} ${renderScript($$result, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelSpeedInsights.astro?astro&type=script&index=0&lang.ts")}`;
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/VercelSpeedInsights.astro", void 0);
+  return renderTemplate`${renderComponent($$result, "vercel-speed-insights", "vercel-speed-insights", { "data-props": propsStr, "data-params": paramsStr, "data-pathname": Astro2.url.pathname })} ${renderScript($$result, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/VercelSpeedInsights.astro?astro&type=script&index=0&lang.ts")}`;
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/VercelSpeedInsights.astro", void 0);
 
 var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
@@ -2707,7 +2722,7 @@ const $$Layout = createComponent(($$result, $$props, $$slots) => {
     de: "Zum Inhalt springen",
     ru: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u044E"
   };
-  return renderTemplate(_a || (_a = __template(["<html", '> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="google-site-verification" content="1RTffR8nOmJXM4zANfuZp4wVtcRpKgrJGJw0VPlNOq0"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/static/images/slit_preto.png"><link rel="apple-touch-icon" sizes="180x180" href="/static/images/icon-192.png"><link rel="manifest" href="/manifest.json"><link rel="dns-prefetch" href="https://vercel.speed-insights.com"><link rel="dns-prefetch" href="https://va.vercel-scripts.com"><meta name="generator"', '><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots"', `><script>
+  return renderTemplate(_a || (_a = __template(["<html", '> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="google-site-verification" content="1RTffR8nOmJXM4zANfuZp4wVtcRpKgrJGJw0VPlNOq0"><link rel="icon" type="image/svg+xml"', '><link rel="icon" type="image/png" sizes="192x192"', '><link rel="icon" type="image/png" sizes="512x512"', '><link rel="apple-touch-icon" sizes="180x180"', '><link rel="manifest"', '><link rel="dns-prefetch" href="https://vercel.speed-insights.com"><link rel="dns-prefetch" href="https://va.vercel-scripts.com"><meta name="generator"', '><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots"', `><script>
 			// Register Service Worker
 			if ('serviceWorker' in navigator) {
 				window.addEventListener('load', () => {
@@ -2744,13 +2759,13 @@ const $$Layout = createComponent(($$result, $$props, $$slots) => {
 					handleToggleClick();
 				}
 			});
-		<\/script><title>`, '</title><meta name="description"', '><meta name="keywords"', '><link rel="canonical"', '><meta property="og:title"', '><meta property="og:description"', '><meta property="og:type" content="website"><meta property="og:url"', '><meta property="og:image"', '><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt"', '><meta property="og:site_name" content="SLIT.IO"><meta property="og:locale"', '><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title"', '><meta name="twitter:description"', '><meta name="twitter:image"', '><meta name="twitter:site" content="@slitio">', '<link rel="alternate" hreflang="x-default"', ">", "", "", '</head> <body class="bg-gray-50 font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100"> <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-0 focus:left-0 focus:p-4 focus:bg-white focus:text-purple-600 focus:font-bold focus:ring-2 focus:ring-purple-500"> ', " </a> ", '  <main id="main-content" class="container mx-auto px-6 py-8 min-h-screen"> ', " </main> ", " ", " </body></html>"])), addAttribute(langLocale[lang], "lang"), addAttribute(Astro2.generator, "content"), addAttribute(noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", "content"), title, addAttribute(description, "content"), addAttribute(allKeywords, "content"), addAttribute(canonicalURL, "href"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(canonicalURL, "content"), addAttribute(new URL("/og-image.png", Astro2.site), "content"), addAttribute(title, "content"), addAttribute(ogLocale[lang], "content"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(new URL("/og-image.png", Astro2.site), "content"), allLangs.map((l) => renderTemplate`<link rel="alternate"${addAttribute(langLocale[l], "hreflang")}${addAttribute(
+		<\/script><title>`, '</title><meta name="description"', '><meta name="keywords"', '><link rel="canonical"', '><meta property="og:title"', '><meta property="og:description"', '><meta property="og:type" content="website"><meta property="og:url"', '><meta property="og:image"', '><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt"', '><meta property="og:site_name" content="SLIT.IO"><meta property="og:locale"', '><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title"', '><meta name="twitter:description"', '><meta name="twitter:image"', '><meta name="twitter:site" content="@slitio">', '<link rel="alternate" hreflang="x-default"', ">", "", "", '</head> <body class="bg-gray-50 font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100"> <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-0 focus:left-0 focus:p-4 focus:bg-white focus:text-purple-600 focus:font-bold focus:ring-2 focus:ring-purple-500"> ', " </a> ", '  <main id="main-content" class="container mx-auto px-6 py-8 min-h-screen"> ', " </main> ", " ", " </body></html>"])), addAttribute(langLocale[lang], "lang"), addAttribute(withBase("/favicon.svg"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/static/images/slit_preto.png"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/manifest.json"), "href"), addAttribute(Astro2.generator, "content"), addAttribute(noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", "content"), title, addAttribute(description, "content"), addAttribute(allKeywords, "content"), addAttribute(canonicalURL, "href"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(canonicalURL, "content"), addAttribute(new URL("/og-image.png", Astro2.site), "content"), addAttribute(title, "content"), addAttribute(ogLocale[lang], "content"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(new URL("/og-image.png", Astro2.site), "content"), allLangs.map((l) => renderTemplate`<link rel="alternate"${addAttribute(langLocale[l], "hreflang")}${addAttribute(
     alternates && alternates[l] ? new URL(alternates[l], Astro2.site) : new URL(`${l}${basePath}`, Astro2.site),
     "href"
   )}>`), addAttribute(
     alternates && alternates.en ? new URL(alternates.en, Astro2.site) : new URL(`en${basePath}`, Astro2.site),
     "href"
   ), renderComponent($$result, "VercelAnalytics", $$VercelAnalytics, {}), renderComponent($$result, "VercelSpeedInsights", $$VercelSpeedInsights, {}), renderHead(), skipText[lang], renderComponent($$result, "Header", $$Header, { "lang": lang }), renderSlot($$result, $$slots["default"]), renderComponent($$result, "Footer", $$Footer, { "lang": lang }), renderComponent($$result, "SupportFab", $$SupportFab, { "lang": lang }));
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/layouts/Layout.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/layouts/Layout.astro", void 0);
 
-export { $$Layout as $, DONATION_LINKS as D, VALID_INPUT_FORMATS as V, _astro_assets as _, tools as a, es as b, pt as c, de as d, en as e, fr as f, getStaticPaths as g, baseService as h, parseQuality as i, pageSlugs as p, ru as r, toolBasePath as t, useTranslations as u };
+export { $$Layout as $, DONATION_LINKS as D, VALID_INPUT_FORMATS as V, _astro_assets as _, tools as a, absoluteUrl as b, es as c, de as d, en as e, fr as f, getStaticPaths as g, pt as h, baseService as i, parseQuality as j, pageSlugs as p, ru as r, toolBasePath as t, useTranslations as u, withBase as w };

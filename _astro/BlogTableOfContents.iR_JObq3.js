@@ -1,7 +1,7 @@
 import { c as createAstro, a as createComponent, r as renderTemplate, m as maybeRenderHead, b as addAttribute } from './astro/server.Hl4IDBo7.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './Layout.DBoEuJWA.js';
+import { u as useTranslations } from './Layout.BCUWjd2k.js';
 
 var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
@@ -20,6 +20,6 @@ const $$BlogTableOfContents = createComponent(($$result, $$props, $$slots) => {
     "text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 border-transparent hover:border-purple-400",
     "toc-item"
   ], "class:list")}${addAttribute(h.slug, "data-heading")}>${h.text}</a></li>`)}</ul></nav>`);
-}, "C:/Users/Tavimm/AppData/Local/Temp/opencode/webutilio/src/components/BlogTableOfContents.astro", void 0);
+}, "C:/Users/Tavimm/Documents/pedro/webutilio/src/components/BlogTableOfContents.astro", void 0);
 
 export { $$BlogTableOfContents as $ };

@@ -1,0 +1,1 @@
+const e="/webutilio",s=e.replace(/\/+$/,"");function i(t){if(!t)return s||"/";if(/^[a-z][a-z0-9+.-]*:/i.test(t)||t.startsWith("//")||t.startsWith("#"))return t;const r=t.startsWith("/")?t:`/${t}`;return`${s}${r}`}export{i as w};
