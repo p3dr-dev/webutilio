@@ -29,4 +29,5 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'unit-converter': ['unit-converter-guide'],
   'percentage-calculator': ['percentage-calculator-guide'],
   'screen-recorder': ['screen-recorder-guide'],
+  'markdown-preview': ['markdown-preview-guide'],
 };
