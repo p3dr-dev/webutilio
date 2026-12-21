@@ -441,7 +441,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.C36HB5iI.js');
+      const data = await import('./_astro_data-layer-content.BgmF-0LQ.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -599,7 +599,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./_astro_assets.B9VIWkLh.js').then(n => n._);
+  const { getImage } = await import('./_astro_assets.Du6h6x7h.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
@@ -903,4 +903,4 @@ function getPostSlug(post) {
   return parts.length > 1 ? parts.slice(1).join("/") : post.id;
 }
 
-export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getBlogPosts as a, getPostSlug as b, getReadingTime as c, de as d, getHeadings as e, getFaq as f, getStaticPaths as g, getPostAlternates as h, en as i, es as j, fr as k, DEFAULT_HASH_PROPS as l, getRelatedPosts as m, ru as n, pt as p, renderBlogPost as r, useTranslations as u };
+export { DEFAULT_OUTPUT_FORMAT as D, VALID_SUPPORTED_FORMATS as V, getPostSlug as a, getStaticPaths as b, getReadingTime as c, de as d, getHeadings as e, getFaq as f, getBlogPosts as g, getPostAlternates as h, en as i, es as j, fr as k, DEFAULT_HASH_PROPS as l, getRelatedPosts as m, ru as n, pt as p, renderBlogPost as r, useTranslations as u };
