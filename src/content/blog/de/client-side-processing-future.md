@@ -43,7 +43,7 @@ Web Workers führen schwere Berechnungen in Hintergrund-Threads aus und halten d
 
 ## Praxisbeispiele
 
-Bei [SLIT.IO](https://slitio.vercel.app) nutzen wir diese Technologien, um bereitzustellen:
+Bei [SLIT.IO](../../) nutzen wir diese Technologien, um bereitzustellen:
 
 - **Hintergrundentfernung** — KI-gestützt mit ONNX Runtime im Browser
 - **Videokomprimierung** — FFmpeg zu WebAssembly kompiliert

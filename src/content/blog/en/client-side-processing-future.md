@@ -43,7 +43,7 @@ Web Workers run heavy computations in background threads, keeping the UI respons
 
 ## Real-World Examples
 
-At [SLIT.IO](https://slitio.vercel.app), we use these technologies to provide:
+At [SLIT.IO](../../), we use these technologies to provide:
 
 - **Background Removal** — AI-powered using ONNX Runtime in the browser
 - **Video Compression** — FFmpeg compiled to WebAssembly

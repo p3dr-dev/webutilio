@@ -43,7 +43,7 @@ Web Workers ejecutan cálculos pesados en hilos en segundo plano, manteniendo la
 
 ## Ejemplos en el Mundo Real
 
-En [SLIT.IO](https://slitio.vercel.app), usamos estas tecnologías para ofrecer:
+En [SLIT.IO](../../), usamos estas tecnologías para ofrecer:
 
 - **Eliminación de Fondo** — con IA usando ONNX Runtime en el navegador
 - **Compresión de Video** — FFmpeg compilado a WebAssembly

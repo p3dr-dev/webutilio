@@ -54,6 +54,6 @@ Le traitement vidéo côté client est plus lent que côté serveur pour les tr�
 
 ## Essayez Par Vous-Même
 
-Chez [SLIT.IO](https://slitio.vercel.app), notre Compresseur Multimédia utilise FFmpeg.wasm pour compresser des images et des vidéos directement dans votre navigateur. Aucun téléchargement requis.
+Chez [SLIT.IO](../../), notre Compresseur Multimédia utilise FFmpeg.wasm pour compresser des images et des vidéos directement dans votre navigateur. Aucun téléchargement requis.
 
 L'avenir du traitement vidéo est local, privé et rapide.

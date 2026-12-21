@@ -194,7 +194,7 @@
     "q1": "É seguro usar o SLIT.IO?",
     "a1": "Sim, é 100% seguro. Todos os arquivos e dados são processados localmente no seu navegador. Nada é enviado para nossos servidores.",
     "q2": "Preciso pagar para usar?",
-    "a2": "Não, todas as ferramentas são gratuitas e sem anúncios. O projeto é mantido por doações da comunidade.",
+    "a2": "Não. Todas as ferramentas são gratuitas. O projeto é mantido por doações da comunidade e, quando habilitados, por anúncios do Google AdSense.",
     "q3": "Funciona offline?",
     "a3": "Sim! Graças à tecnologia PWA, após o primeiro acesso, a maioria das ferramentas funciona mesmo sem conexão com a internet."
   },
@@ -978,7 +978,7 @@
     "whyFreeDesc": "Sem taxas ocultas, sem marcas d'água, sem cadastro necessário. Todas as ferramentas são 100% gratuitas.",
     "whyPrivacy": "Privacidade em Primeiro Lugar",
     "whyPrivacyDesc": "Sem coleta de dados, sem cookies de rastreamento, sem processamento no servidor. Sua privacidade é garantida.",
-    "supportCta": "Gostou desta ferramenta? Considere apoiar o projeto para que ele continue gratuito e sem anúncios.",
+    "supportCta": "Gostou desta ferramenta? Considere apoiar o projeto para que ele continue gratuito.",
     "supportButton": "Apoiar o Projeto"
   },
   "components": {
@@ -1501,7 +1501,7 @@
   "supportFab": {
     "openLabel": "Apoiar o projeto",
     "title": "Apoie o SLIT.IO",
-    "description": "Ajude a manter o projeto gratuito e sem anúncios.",
+    "description": "Ajude a manter o projeto gratuito.",
     "kofi": "Pague um café",
     "pix": "Copiar chave PIX",
     "paypal": "PayPal",

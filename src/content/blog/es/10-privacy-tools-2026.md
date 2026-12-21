@@ -68,6 +68,6 @@ Si la pestaña de red permanece limpia (solo cargas de página), la herramienta 
 
 ## Dónde Encontrar Estas Herramientas
 
-[SLIT.IO](https://slitio.vercel.app) ofrece todas estas herramientas — y más — con un enfoque estricto centrado en la privacidad. Sin registro, sin anuncios, sin rastreo.
+[SLIT.IO](../../) ofrece todas estas herramientas — y más — con un enfoque estricto centrado en la privacidad. Sin registro: el contenido que procesas en las herramientas queda en tu navegador.
 
 Tus datos permanecen tuyos.

@@ -68,6 +68,6 @@ If the network tab stays clean (only page loads), the tool is truly client-side.
 
 ## Where to Find These Tools
 
-[SLIT.IO](https://slitio.vercel.app) offers all of these tools — and more — with a strict privacy-first approach. No signup, no ads, no tracking.
+[SLIT.IO](../../) offers all of these tools — and more — with a strict privacy-first approach. No signup: the content you process in the tools stays in your browser.
 
 Your data stays yours.

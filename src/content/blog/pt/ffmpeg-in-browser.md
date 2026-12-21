@@ -54,6 +54,6 @@ O processamento de vídeo no lado do cliente é mais lento do que no servidor pa
 
 ## Teste Você Mesmo
 
-Na [SLIT.IO](https://slitio.vercel.app), nosso Compressor de Mídia usa o FFmpeg.wasm para comprimir imagens e vídeos diretamente no seu navegador. Sem upload necessário.
+Na [SLIT.IO](../../), nosso Compressor de Mídia usa o FFmpeg.wasm para comprimir imagens e vídeos diretamente no seu navegador. Sem upload necessário.
 
 O futuro do processamento de vídeo é local, privado e rápido.

@@ -54,6 +54,6 @@ Clientseitige Videoverarbeitung ist langsamer als serverseitig für sehr große 
 
 ## Testen Sie Es Selbst
 
-Bei [SLIT.IO](https://slitio.vercel.app) verwendet unser Medien-Kompressor FFmpeg.wasm, um Bilder und Videos direkt in Ihrem Browser zu komprimieren. Kein Upload erforderlich.
+Bei [SLIT.IO](../../) verwendet unser Medien-Kompressor FFmpeg.wasm, um Bilder und Videos direkt in Ihrem Browser zu komprimieren. Kein Upload erforderlich.
 
 Die Zukunft der Videoverarbeitung ist lokal, privat und schnell.

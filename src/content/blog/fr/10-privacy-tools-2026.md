@@ -68,6 +68,6 @@ Si l'onglet réseau reste propre (uniquement les chargements de pages), l'outil 
 
 ## Où Trouver Ces Outils
 
-[SLIT.IO](https://slitio.vercel.app) offre tous ces outils — et plus encore — avec une approche stricte axée vie privée. Sans inscription, sans publicité, sans traçage.
+[SLIT.IO](../../) offre tous ces outils — et plus encore — avec une approche stricte axée vie privée. Sans inscription : le contenu que vous traitez dans les outils reste dans votre navigateur.
 
 Vos données restent les vôtres.

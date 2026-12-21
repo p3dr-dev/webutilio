@@ -194,7 +194,7 @@
     "q1": "Is SLIT.IO safe to use?",
     "a1": "Yes, it's 100% safe. All files and data are processed locally in your browser. Nothing is sent to our servers.",
     "q2": "Do I need to pay to use it?",
-    "a2": "No, all tools are free and ad-free. The project is maintained by community donations.",
+    "a2": "No. All tools are free. The project is maintained by community donations and, when enabled, by Google AdSense ads.",
     "q3": "Does it work offline?",
     "a3": "Yes! Thanks to PWA technology, after the first access, most tools work even without an internet connection."
   },
@@ -978,7 +978,7 @@
     "whyFreeDesc": "No hidden fees, no watermarks, no registration required. All tools are 100% free.",
     "whyPrivacy": "Privacy First",
     "whyPrivacyDesc": "No data collection, no tracking cookies, no server-side processing. Your privacy is guaranteed.",
-    "supportCta": "Liked this tool? Consider supporting the project to keep it free and ad-free.",
+    "supportCta": "Liked this tool? Consider supporting the project to keep it free.",
     "supportButton": "Support the Project"
   },
   "components": {
@@ -1501,7 +1501,7 @@
   "supportFab": {
     "openLabel": "Support the project",
     "title": "Support SLIT.IO",
-    "description": "Help keep the project free and ad-free.",
+    "description": "Help keep the project free.",
     "kofi": "Buy me a coffee",
     "pix": "Copy PIX key",
     "paypal": "PayPal",

@@ -43,7 +43,7 @@ Les Web Workers exécutent des calculs lourds en arrière-plan, maintenant l'int
 
 ## Exemples Concrets
 
-Chez [SLIT.IO](https://slitio.vercel.app), nous utilisons ces technologies pour fournir :
+Chez [SLIT.IO](../../), nous utilisons ces technologies pour fournir :
 
 - **Suppression de Fond** — propulsée par l'IA utilisant ONNX Runtime dans le navigateur
 - **Compression Vidéo** — FFmpeg compilé en WebAssembly

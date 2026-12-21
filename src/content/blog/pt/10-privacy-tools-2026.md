@@ -68,6 +68,6 @@ Se a aba de rede permanecer limpa (apenas carregamentos de página), a ferrament
 
 ## Onde Encontrar Essas Ferramentas
 
-[SLIT.IO](https://slitio.vercel.app) oferece todas essas ferramentas — e mais — com uma abordagem estrita de foco em privacidade. Sem cadastro, sem anúncios, sem rastreamento.
+[SLIT.IO](../../) oferece todas essas ferramentas — e mais — com uma abordagem estrita de foco em privacidade. Sem cadastro: o conteúdo que você processa nas ferramentas fica no seu navegador.
 
 Seus dados permanecem seus.

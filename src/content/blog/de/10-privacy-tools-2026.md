@@ -68,6 +68,6 @@ Wenn der Network-Tab sauber bleibt (nur Seitenladevorgäge), ist das Tool wirkli
 
 ## Wo Sie Diese Tools Finden
 
-[SLIT.IO](https://slitio.vercel.app) bietet all diese Tools — und mehr — mit einem strengen datenschutzorientierten Ansatz. Keine Anmeldung, keine Werbung, kein Tracking.
+[SLIT.IO](../../) bietet all diese Tools — und mehr — mit einem strengen datenschutzorientierten Ansatz. Keine Anmeldung: die in den Werkzeugen verarbeiteten Inhalte bleiben in deinem Browser.
 
 Ihre Daten bleiben Ihre.
