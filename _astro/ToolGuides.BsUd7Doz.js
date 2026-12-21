@@ -1,7 +1,7 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { a as getBlogPosts, b as getPostSlug } from './blog.uxZyM0EM.js';
+import { a as getBlogPosts, b as getPostSlug } from './blog.vZZeZJtL.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 
 const TOOL_GUIDES = {
@@ -20,7 +20,8 @@ const TOOL_GUIDES = {
   "regex-tester": ["regex-tester-guide"],
   "text-diff": ["text-diff-guide"],
   "timestamp-converter": ["timestamp-converter-guide"],
-  "file-encryptor": ["file-encryptor-guide"]
+  "file-encryptor": ["file-encryptor-guide"],
+  "file-converter": ["convert-pdf-to-docx"]
 };
 
 const $$Astro = createAstro("https://p3dr-dev.github.io");
