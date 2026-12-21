@@ -3,12 +3,18 @@ import { tools } from '../data/tools';
 import { useTranslations } from '../i18n/utils';
 import { pageSlugs, toolBasePath, allLangs, type Language } from '../lib/slugs';
 import { withBase } from '../lib/urls';
+import { getBlogPosts, getPostSlug } from '../lib/blog';
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { pathname } = Astro.url;
 const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const logicalPath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || '/' : pathname;
+const logicalParts = logicalPath.split('/').filter(Boolean);
+const blogPostSlug = logicalParts[1] === 'blog' && logicalParts.length > 2 ? logicalParts.slice(2).join('/') : null;
+const blogLangs = blogPostSlug
+  ? new Set((await getBlogPosts()).filter(post => getPostSlug(post) === blogPostSlug).map(post => post.data.lang))
+  : null;
 
 type LangCode = Language;
 
@@ -49,8 +55,12 @@ const getTargetPath = (targetLang: LangCode): string => {
     }
   }
 
-  // Blog pages: /{lang}/blog(/...)
+  // Blog pages: /{lang}/blog(/...) - fall back to the blog index when the
+  // post has no translation in the target language.
   if (parts.length >= 2 && parts[1] === 'blog') {
+    if (blogPostSlug && blogLangs && !blogLangs.has(targetLang)) {
+      return withBase(`/${targetLang}/blog`);
+    }
     return withBase(`/${targetLang}/blog${parts.length > 2 ? '/' + parts.slice(2).join('/') : ''}`);
   }
 

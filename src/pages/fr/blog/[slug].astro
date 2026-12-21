@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getBlogPosts, renderBlogPost, getPostSlug } from '../../../lib/blog';
+import { getBlogPosts, renderBlogPost, getPostSlug, getPostAlternates } from '../../../lib/blog';
 import type { BlogPost } from '../../../lib/blog';
 import { useTranslations } from '../../../i18n/utils';
 import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
@@ -25,14 +25,7 @@ const t = useTranslations(lang);
 
 const slug = getPostSlug(post);
 
-const alternates = {
-  pt: `/pt/blog/${slug}`,
-  en: `/en/blog/${slug}`,
-  es: `/es/blog/${slug}`,
-  fr: `/fr/blog/${slug}`,
-  de: `/de/blog/${slug}`,
-  ru: `/ru/blog/${slug}`,
-};
+const alternates = await getPostAlternates(post);
 ---
 
 <Layout

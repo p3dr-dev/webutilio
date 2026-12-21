@@ -11,7 +11,7 @@ interface Props {
 	title: string;
 	description: string;
 	lang: Language;
-	alternates?: Record<Language, string>;
+	alternates?: Partial<Record<Language, string>>;
 	keywords?: string[];
 	noindex?: boolean;
 }
@@ -55,8 +55,11 @@ const alternateUrl = (l: Language) => {
   const tail = translatePageSlug(l);
   return absoluteUrl(`/${l}/${tail}${tail && trailingSlash ? trailingSlash : ''}`);
 };
-const defaultAlternateUrl = () =>
-  alternates?.en ? absoluteUrl(alternates.en) : alternateUrl('en');
+const defaultAlternateUrl = () => {
+  if (alternates?.en) return absoluteUrl(alternates.en);
+  const first = alternates ? Object.values(alternates)[0] : undefined;
+  return first ? absoluteUrl(first) : alternateUrl('en');
+};
 
 	const skipText: Record<Language, string> = {
 		en: 'Skip to content',
@@ -152,7 +155,7 @@ const defaultAlternateUrl = () =>
 
 		
 
-		{allLangs.map(l => (
+		{(alternates ? allLangs.filter(l => alternates[l]) : allLangs).map(l => (
 			<link rel="alternate" hreflang={langLocale[l]} href={alternateUrl(l)} />
 		))}
 		<link rel="alternate" hreflang="x-default" href={defaultAlternateUrl()} />

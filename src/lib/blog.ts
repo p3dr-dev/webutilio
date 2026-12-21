@@ -48,6 +48,22 @@ export async function renderBlogPost(post: BlogPost) {
  * Post IDs include the language prefix (e.g., "en/10-privacy-tools-2026").
  * This returns just the slug part (e.g., "10-privacy-tools-2026").
  */
+/**
+ * Hreflang alternates for a post: only languages that actually have a
+ * translation with the same slug, so missing translations never 404.
+ */
+export async function getPostAlternates(post: BlogPost): Promise<Partial<Record<BlogPostData['lang'], string>>> {
+  const slug = getPostSlug(post);
+  const all = await getBlogPosts();
+  const alternates: Partial<Record<BlogPostData['lang'], string>> = {};
+  for (const p of all) {
+    if (getPostSlug(p) === slug) {
+      alternates[p.data.lang] = `/${p.data.lang}/blog/${slug}/`;
+    }
+  }
+  return alternates;
+}
+
 export function getPostSlug(post: BlogPost): string {
   const parts = post.id.split('/');
   return parts.length > 1 ? parts.slice(1).join('/') : post.id;
