@@ -87,6 +87,8 @@
     "unit-converter": "Usa factores exactos definidos internacionalmente (por ejemplo 1 milla = 1609,344 m y 1 pulgada = 2,54 cm) y fórmulas propias para temperatura (°C, °F y K), redondeando solo al mostrar.",
     "percentage-calculator": "Aplica las fórmulas clásicas ((p/100)×v, (parte/total)×100, ((nuevo−antiguo)/antiguo)×100) con aritmética de punto flotante de JavaScript, mostrando hasta 12 dígitos significativos.",
     "screen-recorder": "Usa getDisplayMedia para capturar la pantalla y MediaRecorder para grabar el video en WebM/MP4 en memoria, generando el archivo para descargar sin salir del navegador."
+,
+      "compound-interest-calculator": "Calcula mes a mes el saldo con interés sobre el saldo anterior más el aporte: saldo = saldo × (1 + tasa) + aporte. La tabla resume cada 12 meses."
   },
   "howToUse": {
     "background-remover": [
@@ -923,6 +925,33 @@
         "Detén la grabación y descarga el video."
       ]
     }
+,
+      "compound-interest-calculator": {
+        "title": "Calculadora de Interés Compuesto Online Gratis",
+        "description": "Simula el rendimiento de una inversión con interés compuesto: monto inicial, aporte mensual, tasa y plazo. Ve el saldo final, lo invertido y los intereses.",
+        "icon": "📈",
+        "features": [
+          "Saldo final con aportes mensuales",
+          "Total invertido vs intereses",
+          "Tabla año a año",
+          "Tasa mensual y plazo en meses"
+        ],
+        "faq": [
+          {
+            "q": "¿Diferencia entre interés simple y compuesto?",
+            "a": "En el compuesto, los intereses generan nuevos intereses - el crecimiento se acelera con el tiempo."
+          },
+          {
+            "q": "¿La tasa es mensual?",
+            "a": "Sí. Para una tasa anual, usa la mensual equivalente (ej.: 12% anual ≈ 0,95% mensual)."
+          }
+        ],
+        "howToUse": [
+          "Ingresa el monto inicial y el aporte mensual",
+          "Escribe la tasa mensual (%) y el plazo en meses",
+          "Compara el saldo final con el total invertido"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1459,6 +1488,21 @@
       "errorDenied": "Compartición cancelada o permiso denegado.",
       "errorStart": "No se pudo iniciar la grabación."
     }
+,
+      "compoundInterest": {
+        "principalLabel": "Monto inicial",
+        "contributionLabel": "Aporte mensual",
+        "rateLabel": "Tasa mensual",
+        "monthsLabel": "Plazo (meses)",
+        "finalAmount": "Saldo final",
+        "totalInvested": "Total invertido",
+        "totalInterest": "Intereses ganados",
+        "tableTitle": "Evolución año a año",
+        "year": "Año",
+        "balance": "Saldo",
+        "invested": "Invertido",
+        "interest": "Intereses"
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidad",

@@ -87,6 +87,8 @@
     "unit-converter": "Nutzt international exakt definierte Faktoren (z. B. 1 Meile = 1609,344 m und 1 Zoll = 2,54 cm) und eigene Formeln für Temperatur (°C, °F und K) – gerundet wird nur bei der Anzeige.",
     "percentage-calculator": "Wendet die klassischen Formeln an ((p/100)×v, (Teil/Ganzes)×100, ((neu−alt)/alt)×100) mit JavaScript-Gleitkomma-Arithmetik und bis zu 12 signifikanten Stellen.",
     "screen-recorder": "Nutzt getDisplayMedia zur Bildschirmaufnahme und MediaRecorder, um das Video als WebM/MP4 im Speicher aufzunehmen und als Download bereitzustellen – ohne den Browser zu verlassen."
+,
+      "compound-interest-calculator": "Berechnet den Stand Monat für Monat mit Zinsen auf den vorherigen Stand plus Einzahlung: Stand = Stand × (1 + Zins) + Einzahlung. Die Tabelle fasst alle 12 Monate zusammen."
   },
   "howToUse": {
     "background-remover": [
@@ -923,6 +925,33 @@
         "Aufnahme stoppen und das Video herunterladen."
       ]
     }
+,
+      "compound-interest-calculator": {
+        "title": "Zinseszinsrechner Online Kostenlos",
+        "description": "Simuliere das Wachstum einer Investition mit Zinseszins: Anfangskapital, monatliche Einzahlung, Zinssatz und Laufzeit. Endstand, eingezahltes Kapital und Zinsen auf einen Blick.",
+        "icon": "📈",
+        "features": [
+          "Endstand mit monatlichen Einzahlungen",
+          "Eingezahltes Kapital vs Zinsen",
+          "Tabelle Jahr für Jahr",
+          "Monatlicher Zinssatz und Laufzeit in Monaten"
+        ],
+        "faq": [
+          {
+            "q": "Einfacher oder Zinseszins?",
+            "a": "Beim Zinseszins erwirtschaften die Zinsen selbst wieder Zinsen - das Wachstum beschleunigt sich mit der Zeit."
+          },
+          {
+            "q": "Ist der Zinssatz monatlich?",
+            "a": "Ja. Bei einem Jahreszins gib den äquivalenten Monatszins ein (z. B. 12 % pro Jahr ≈ 0,95 % pro Monat)."
+          }
+        ],
+        "howToUse": [
+          "Anfangskapital und monatliche Einzahlung eingeben",
+          "Monatlichen Zinssatz (%) und Laufzeit in Monaten eingeben",
+          "Endstand mit dem eingezahlten Betrag vergleichen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1459,6 +1488,21 @@
       "errorDenied": "Freigabe abgebrochen oder Berechtigung verweigert.",
       "errorStart": "Die Aufnahme konnte nicht gestartet werden."
     }
+,
+      "compoundInterest": {
+        "principalLabel": "Anfangskapital",
+        "contributionLabel": "Monatliche Einzahlung",
+        "rateLabel": "Monatlicher Zins",
+        "monthsLabel": "Laufzeit (Monate)",
+        "finalAmount": "Endstand",
+        "totalInvested": "Eingezahlt",
+        "totalInterest": "Zinserträge",
+        "tableTitle": "Entwicklung Jahr für Jahr",
+        "year": "Jahr",
+        "balance": "Stand",
+        "invested": "Eingezahlt",
+        "interest": "Zinsen"
+      }
   },
   "privacyPage": {
     "title": "Datenschutzerklärung",

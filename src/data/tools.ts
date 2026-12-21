@@ -431,4 +431,18 @@ export const tools: Tool[] = [
     icon: '✂️',
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
+  {
+    id: 'compound-interest-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-juros-compostos',
+      en: 'compound-interest-calculator',
+      es: 'calculadora-interes-compuesto',
+      fr: 'calculatrice-interets-composes',
+      de: 'zinseszinsrechner',
+      ru: 'kalkulyator-slozhnyh-procentov',
+    },
+    icon: '📈',
+    keywords: ['compound interest', 'juros compostos', 'investment calculator', 'calculadora de investimento', 'interest calculator'],
+  },
 ];

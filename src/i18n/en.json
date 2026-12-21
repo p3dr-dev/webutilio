@@ -87,6 +87,8 @@
     "unit-converter": "Uses internationally defined exact factors (for example 1 mile = 1609.344 m and 1 inch = 2.54 cm) plus dedicated formulas for temperature (°C, °F and K), rounding only for display.",
     "percentage-calculator": "Applies the classic formulas ((p/100)×v, (part/total)×100, ((new−old)/old)×100) with JavaScript floating-point arithmetic, showing up to 12 significant digits.",
     "screen-recorder": "Uses getDisplayMedia to capture the screen and MediaRecorder to record WebM/MP4 into memory, producing a downloadable file without leaving the browser."
+,
+      "compound-interest-calculator": "Computes the balance month by month with interest on the previous balance plus the contribution: balance = balance × (1 + rate) + contribution. The table summarizes every 12 months."
   },
   "howToUse": {
     "background-remover": [
@@ -923,6 +925,33 @@
         "Stop the recording and download the video."
       ]
     }
+,
+      "compound-interest-calculator": {
+        "title": "Compound Interest Calculator Online Free",
+        "description": "Simulate investment growth with compound interest: initial amount, monthly contribution, rate and term. See final balance, total invested and interest earned.",
+        "icon": "📈",
+        "features": [
+          "Final balance with monthly contributions",
+          "Total invested vs interest earned",
+          "Year-by-year table",
+          "Monthly rate and term in months"
+        ],
+        "faq": [
+          {
+            "q": "Simple vs compound interest?",
+            "a": "With compound interest, earnings accrue on top of accumulated interest - growth accelerates over time."
+          },
+          {
+            "q": "Is the rate monthly?",
+            "a": "Yes. For an annual rate, enter the equivalent monthly rate (e.g. 12% a year ≈ 0.95% a month)."
+          }
+        ],
+        "howToUse": [
+          "Enter the initial amount and monthly contribution",
+          "Type the monthly rate (%) and the term in months",
+          "Compare the final balance with the total invested"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1459,6 +1488,21 @@
       "errorDenied": "Sharing cancelled or permission denied.",
       "errorStart": "Could not start the recording."
     }
+,
+      "compoundInterest": {
+        "principalLabel": "Initial amount",
+        "contributionLabel": "Monthly contribution",
+        "rateLabel": "Monthly rate",
+        "monthsLabel": "Term (months)",
+        "finalAmount": "Final balance",
+        "totalInvested": "Total invested",
+        "totalInterest": "Interest earned",
+        "tableTitle": "Year-by-year growth",
+        "year": "Year",
+        "balance": "Balance",
+        "invested": "Invested",
+        "interest": "Interest"
+      }
   },
   "privacyPage": {
     "title": "Privacy Policy",

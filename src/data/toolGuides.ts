@@ -28,6 +28,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'image-cropper': ['image-cropper-guide'],
   'unit-converter': ['unit-converter-guide'],
   'percentage-calculator': ['percentage-calculator-guide'],
+  'compound-interest-calculator': ['compound-interest-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],

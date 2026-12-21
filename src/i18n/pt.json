@@ -87,6 +87,8 @@
     "unit-converter": "Usa fatores exatos definidos internacionalmente (por exemplo 1 milha = 1609,344 m e 1 polegada = 2,54 cm) e fórmulas próprias para temperatura (°C, °F e K), com arredondamento apenas na exibição.",
     "percentage-calculator": "Aplica as fórmulas clássicas ((p/100)×v, (parte/total)×100, ((novo−antigo)/antigo)×100) com aritmética de ponto flutuante do JavaScript, exibindo até 12 dígitos significativos.",
     "screen-recorder": "Usa getDisplayMedia para capturar a tela e MediaRecorder para gravar o vídeo em WebM/MP4 na memória, gerando o arquivo para download sem sair do navegador."
+,
+      "compound-interest-calculator": "Calcula mês a mês o saldo com juros sobre o saldo anterior, somando o aporte: saldo = saldo × (1 + taxa) + aporte. A tabela mostra um resumo a cada 12 meses."
   },
   "howToUse": {
     "background-remover": [
@@ -923,6 +925,33 @@
         "Pare a gravação e baixe o vídeo."
       ]
     }
+,
+      "compound-interest-calculator": {
+        "title": "Calculadora de Juros Compostos Online Grátis",
+        "description": "Simule o rendimento de um investimento com juros compostos: valor inicial, aporte mensal, taxa e prazo. Veja montante final, total investido e juros ganhos.",
+        "icon": "📈",
+        "features": [
+          "Montante final com aportes mensais",
+          "Total investido x juros ganhos",
+          "Tabela ano a ano",
+          "Taxa mensal e prazo em meses"
+        ],
+        "faq": [
+          {
+            "q": "Qual a diferença entre juros simples e compostos?",
+            "a": "Nos juros compostos, os juros rendem sobre os juros acumulados - por isso o crescimento acelera com o tempo."
+          },
+          {
+            "q": "A taxa é mensal?",
+            "a": "Sim. Para usar uma taxa anual, informe a taxa mensal equivalente (ex.: 12% ao ano ≈ 0,95% ao mês)."
+          }
+        ],
+        "howToUse": [
+          "Informe o valor inicial e o aporte mensal",
+          "Digite a taxa mensal (%) e o prazo em meses",
+          "Compare o montante final com o total investido"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1459,6 +1488,21 @@
       "errorDenied": "Compartilhamento cancelado ou permissão negada.",
       "errorStart": "Não foi possível iniciar a gravação."
     }
+,
+      "compoundInterest": {
+        "principalLabel": "Valor inicial",
+        "contributionLabel": "Aporte mensal",
+        "rateLabel": "Taxa mensal",
+        "monthsLabel": "Prazo (meses)",
+        "finalAmount": "Montante final",
+        "totalInvested": "Total investido",
+        "totalInterest": "Juros ganhos",
+        "tableTitle": "Evolução ano a ano",
+        "year": "Ano",
+        "balance": "Saldo",
+        "invested": "Investido",
+        "interest": "Juros"
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidade",
