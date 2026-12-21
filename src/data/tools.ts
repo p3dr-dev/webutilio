@@ -375,4 +375,18 @@ export const tools: Tool[] = [
     icon: '📄',
     keywords: ['merge pdf', 'split pdf', 'jpg to pdf', 'unir pdf', 'extrair paginas pdf', 'imagem para pdf'],
   },
+  {
+    id: 'image-cropper',
+    category: 'images',
+    slugs: {
+      pt: 'recortar-imagem',
+      en: 'image-cropper',
+      es: 'recortar-imagen',
+      fr: 'recadrer-image',
+      de: 'bild-zuschneiden',
+      ru: 'obrezka-izobrazheniya',
+    },
+    icon: '✂️',
+    keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
+  },
 ];

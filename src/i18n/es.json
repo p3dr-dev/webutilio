@@ -82,7 +82,8 @@
     "text-diff": "Compara los textos línea a línea con un algoritmo de Subsecuencia Común Más Larga (LCS), marcando adiciones, eliminaciones e líneas iguales.",
     "url-encoder": "Usa encodeURIComponent/encodeURI y decodeURIComponent/decodeURI nativos del navegador, maneja UTF-8 correctamente y avisa cuando la secuencia de escape no es válida.",
     "html-entities": "Escapa los cinco caracteres especiales (& < > \" '), opcionalmente todo no-ASCII como entidad numérica, y decodifica entidades mediante un textarea aislado sin ejecutar marcado.",
-    "pdf-toolkit": "Usa pdf-lib en el navegador: lee cada PDF en memoria, copia las páginas a un nuevo documento y guarda el archivo final; nada se envía a un servidor."
+    "pdf-toolkit": "Usa pdf-lib en el navegador: lee cada PDF en memoria, copia las páginas a un nuevo documento y guarda el archivo final; nada se envía a un servidor.",
+    "image-cropper": "Dibuja el área elegida en un canvas al tamaño original y exporta en el formato seleccionado (PNG sin pérdida, JPEG/WebP con calidad ajustable): la imagen nunca sale del navegador."
   },
   "howToUse": {
     "background-remover": [
@@ -699,6 +700,32 @@
         "Añade los archivos (o arrástralos).",
         "Haz clic en Generar PDF y descarga el resultado."
       ]
+    },
+    "image-cropper": {
+      "title": "Recortar Imagen Online - Cortador de Fotos",
+      "description": "Recorta imágenes con precisión: selección arrastrable, proporciones fijas, coordenadas exactas en píxeles y salida PNG/JPEG/WebP, todo en tu navegador.",
+      "icon": "✂️",
+      "features": [
+        "Arrastra y redimensiona el área de recorte",
+        "Proporciones fijas: 1:1, 4:3, 3:2, 16:9, 9:16",
+        "Coordenadas exactas en píxeles",
+        "Exporta como PNG, JPEG o WebP"
+      ],
+      "faq": [
+        {
+          "q": "¿Se sube la imagen a algún servidor?",
+          "a": "No. El archivo se lee con la File API y se recorta en un canvas dentro de tu navegador."
+        },
+        {
+          "q": "¿Recortar reduce la calidad?",
+          "a": "El área recortada se copia en su resolución original. PNG no pierde calidad; JPEG/WebP recodifican, así que usa un valor alto de calidad."
+        }
+      ],
+      "howToUse": [
+        "Elige una imagen.",
+        "Arrastra la selección y elige una proporción si hace falta.",
+        "Recorta y descarga el resultado."
+      ]
     }
   },
   "blog": {
@@ -1168,6 +1195,27 @@
       "errorType": "Tipo de archivo no admitido en este modo.",
       "errorRange": "Rango de páginas no válido. Usa números dentro del total, como 1-3,5.",
       "errorLoad": "No se pudo procesar el archivo. Puede estar protegido con contraseña o dañado."
+    },
+    "imageCropper": {
+      "selectImage": "Elegir imagen",
+      "dropHint": "o arrástrala y suéltala aquí",
+      "aspectLabel": "Proporción",
+      "free": "Libre",
+      "previewAlt": "Imagen a recortar",
+      "resize": "Redimensionar",
+      "x": "X (px)",
+      "y": "Y (px)",
+      "width": "Ancho (px)",
+      "height": "Alto (px)",
+      "formatLabel": "Formato de salida",
+      "qualityLabel": "Calidad",
+      "crop": "Recortar",
+      "reset": "Restablecer",
+      "resultLabel": "Imagen recortada",
+      "resultAlt": "Resultado del recorte",
+      "download": "Descargar imagen",
+      "errorInvalid": "Elige un archivo de imagen válido.",
+      "errorCanvas": "No se pudo procesar la imagen en este navegador."
     }
   },
   "privacyPage": {

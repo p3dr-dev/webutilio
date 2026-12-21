@@ -82,7 +82,8 @@
     "text-diff": "Vergleicht die Texte Zeile für Zeile mit einem Longest-Common-Subsequence-Algorithmus (LCS) und markiert Hinzufügungen, Löschungen und unveränderte Zeilen.",
     "url-encoder": "Nutzt die Browser-Funktionen encodeURIComponent/encodeURI und decodeURIComponent/decodeURI, behandelt UTF-8 korrekt und warnt bei ungültigen Escape-Sequenzen.",
     "html-entities": "Maskiert die fünf Sonderzeichen (& < > \" '), optional jedes Nicht-ASCII-Zeichen als numerische Entity, und dekodiert Entities über ein isoliertes Textarea – ohne Markup auszuführen.",
-    "pdf-toolkit": "Nutzt pdf-lib im Browser: liest jede PDF in den Speicher, kopiert die Seiten in ein neues Dokument und speichert die Datei – nichts wird an einen Server gesendet."
+    "pdf-toolkit": "Nutzt pdf-lib im Browser: liest jede PDF in den Speicher, kopiert die Seiten in ein neues Dokument und speichert die Datei – nichts wird an einen Server gesendet.",
+    "image-cropper": "Zeichnet den gewählten Bereich in einem Canvas in Originalgröße und exportiert im gewählten Format (PNG verlustfrei, JPEG/WebP mit einstellbarer Qualität) – das Bild verlässt nie den Browser."
   },
   "howToUse": {
     "background-remover": [
@@ -699,6 +700,32 @@
         "Dateien hinzufügen (oder hineinziehen).",
         "Auf PDF erzeugen klicken und das Ergebnis herunterladen."
       ]
+    },
+    "image-cropper": {
+      "title": "Bild zuschneiden online - Foto-Cropper",
+      "description": "Schneide Bilder präzise zu: verschiebbare Auswahl, feste Seitenverhältnisse, exakte Pixel-Koordinaten und PNG/JPEG/WebP-Ausgabe – alles im Browser.",
+      "icon": "✂️",
+      "features": [
+        "Auswahl verschieben und in der Größe ändern",
+        "Feste Verhältnisse: 1:1, 4:3, 3:2, 16:9, 9:16",
+        "Exakte Koordinaten in Pixeln",
+        "Export als PNG, JPEG oder WebP"
+      ],
+      "faq": [
+        {
+          "q": "Wird das Bild hochgeladen?",
+          "a": "Nein. Die Datei wird über die File API gelesen und in einem Canvas im Browser zugeschnitten."
+        },
+        {
+          "q": "Verringert das Zuschneiden die Qualität?",
+          "a": "Der Bereich wird in Originalauflösung kopiert. PNG ist verlustfrei; JPEG/WebP kodieren neu – dort einen hohen Qualitätswert wählen."
+        }
+      ],
+      "howToUse": [
+        "Bild auswählen.",
+        "Auswahl verschieben und ggf. ein Seitenverhältnis wählen.",
+        "Zuschneiden und das Ergebnis herunterladen."
+      ]
     }
   },
   "blog": {
@@ -1168,6 +1195,27 @@
       "errorType": "Dateityp in diesem Modus nicht unterstützt.",
       "errorRange": "Ungültiger Seitenbereich. Verwenden Sie Zahlen innerhalb der Gesamtseitenzahl, z. B. 1-3,5.",
       "errorLoad": "Die Datei konnte nicht verarbeitet werden. Sie ist möglicherweise passwortgeschützt oder beschädigt."
+    },
+    "imageCropper": {
+      "selectImage": "Bild auswählen",
+      "dropHint": "oder hierher ziehen",
+      "aspectLabel": "Seitenverhältnis",
+      "free": "Frei",
+      "previewAlt": "Zuzuschneidendes Bild",
+      "resize": "Größe ändern",
+      "x": "X (px)",
+      "y": "Y (px)",
+      "width": "Breite (px)",
+      "height": "Höhe (px)",
+      "formatLabel": "Ausgabeformat",
+      "qualityLabel": "Qualität",
+      "crop": "Zuschneiden",
+      "reset": "Zurücksetzen",
+      "resultLabel": "Zugeschnittenes Bild",
+      "resultAlt": "Ergebnis",
+      "download": "Bild herunterladen",
+      "errorInvalid": "Bitte eine gültige Bilddatei wählen.",
+      "errorCanvas": "Das Bild konnte in diesem Browser nicht verarbeitet werden."
     }
   },
   "privacyPage": {

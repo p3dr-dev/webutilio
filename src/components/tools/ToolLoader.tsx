@@ -53,6 +53,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'url-encoder': lazy(() => import('./text/UrlEncoder')),
   'html-entities': lazy(() => import('./text/HtmlEntities')),
   'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),
+  'image-cropper': lazy(() => import('./images/ImageCropper')),
 };
 
 // Componente de fallback para o Suspense
