@@ -4,7 +4,7 @@
  *   node scripts/seo-audit.mjs
  * Exits with code 1 when a page misses something that matters.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const root = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
@@ -34,6 +34,26 @@ const audit = (path) => {
   const blankWithoutRel = (html.match(/<a(?![^>]*rel=)[^>]*target="_blank"[^>]*>/g) || []).length;
 
   const add = (msg) => problems.push(`${rel}: ${msg}`);
+
+  // Relative links must resolve to an existing file inside dist/.
+  const pagePath = '/' + rel.replace(/index\.html$/, '');
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const link = match[1].split('#')[0].split('?')[0];
+    if (!link || /^([a-z][a-z0-9+.-]*:|\/\/|\/)/i.test(link)) continue;
+    let target;
+    try {
+      target = decodeURIComponent(new URL(link, 'https://local.test' + pagePath).pathname).replace(/^\//, '');
+    } catch {
+      add(`link relativo inválido: ${match[1]}`);
+      continue;
+    }
+    const candidates = target.endsWith('/')
+      ? [join(root, target, 'index.html')]
+      : [join(root, target), join(root, target, 'index.html')];
+    if (!candidates.some((candidate) => existsSync(candidate))) {
+      add(`link relativo quebrado: ${match[1]}`);
+    }
+  }
   if (!title) add('sem <title>');
   else if (title.length > 70) warnings.push(`${rel}: title longo (${title.length})`);
   if (!noindex && !description) add('sem meta description');

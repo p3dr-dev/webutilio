@@ -22,7 +22,7 @@ Comprimir antes de redimensionar desperdiça qualidade: você comprime pixels qu
 
 | Tarefa | Ferramenta | Guia |
 |---|---|---|
-| Trocar proporção/enquadramento | [Recortar Imagem](../../ferramentas/recortar-imagem/) | [guia](../image-cropper-guide/) |
+| Trocar proporção/enquadramento | [Recortar Imagem](../../ferramentas/recortar-imagem/) | [guia](../recortar-imagem-guide/) |
 | Ajustar largura/altura | [Redimensionar Imagem](../../ferramentas/redimensionar-imagem/) | [guia](../image-resizer-guide/) |
 | Reduzir peso (imagem ou vídeo) | [Comprimir Mídia](../../ferramentas/comprimir-midia/) | [guia](../compress-media-in-browser/) |
 | Deixar fundo transparente | [Remover Fundo](../../ferramentas/remover-fundo/) | [guia](../remove-image-background/) |

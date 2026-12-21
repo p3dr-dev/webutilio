@@ -12,7 +12,7 @@ tags: ["imagem", "recorte", "foto", "privacidade"]
 - **Recortar** escolhe uma parte da imagem e descarta o resto - os pixels restantes ficam intactos.
 - **Redimensionar** reamostra a imagem inteira para novas dimensões - pode borrar detalhes.
 
-Se o objetivo é enquadrar um rosto, tirar bordas ou extrair um detalhe, recorte. Se é diminuir o peso mantendo tudo, use o [Redimensionador de Imagem](../redimensionar-imagem/).
+Se o objetivo é enquadrar um rosto, tirar bordas ou extrair um detalhe, recorte. Se é diminuir o peso mantendo tudo, use o [Redimensionador de Imagem](../../ferramentas/redimensionar-imagem/).
 
 ## Quando usar proporção fixa
 
