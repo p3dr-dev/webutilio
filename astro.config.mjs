@@ -42,8 +42,29 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: p('/'),
-        globPatterns: ['**/*.{js,css,html,svg,png,wasm}'],
-        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
+        // Do not precache the heavy on-demand payloads (FFmpeg core, AI models):
+        // they made the service worker download ~115 MB in the background.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
+        globIgnores: ['ffmpeg/**', 'models/**'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /\/ffmpeg\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ffmpeg-core',
+              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            urlPattern: /\/models\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ai-models',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
       },
       manifest: {
         id: `${site}${base}`,
