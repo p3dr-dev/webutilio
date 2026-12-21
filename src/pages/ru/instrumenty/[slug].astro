@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ToolLoader from '../../../components/tools/ToolLoader';
+import ToolGuides from '../../../components/ToolGuides.astro';
 import { tools as toolsData, type Tool } from '../../../data/tools';
 import { useTranslations } from '../../../i18n/utils';
 import { withBase, absoluteUrl } from '../../../lib/urls';
@@ -146,6 +147,8 @@ const alternates = {
     <div class="min-h-[600px] flex flex-col justify-center">
       <ToolLoader toolId={tool.id} lang="ru" client:only="react" />
     </div>
+
+  <ToolGuides toolId={tool.id} lang={lang} />
 
     <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="bg-purple-50 dark:bg-purple-900/10 p-6 rounded-xl border border-purple-100 dark:border-purple-900/30">

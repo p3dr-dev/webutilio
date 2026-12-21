@@ -1,0 +1,50 @@
+---
+import { getBlogPosts, getPostSlug } from '../lib/blog';
+import type { Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
+import { TOOL_GUIDES } from '../data/toolGuides';
+
+interface Props {
+  toolId: string;
+  lang: Language;
+}
+
+const { toolId, lang } = Astro.props;
+const slugs = TOOL_GUIDES[toolId] ?? [];
+const posts = (await getBlogPosts(lang)).filter((post) => slugs.includes(getPostSlug(post)));
+
+const heading: Record<Language, string> = {
+  pt: 'Guia relacionado',
+  en: 'Related guide',
+  es: 'Guía relacionada',
+  fr: 'Guide associé',
+  de: 'Passender Leitfaden',
+  ru: 'Похожее руководство',
+};
+const readLabel: Record<Language, string> = {
+  pt: 'Ler guia',
+  en: 'Read guide',
+  es: 'Leer guía',
+  fr: 'Lire le guide',
+  de: 'Leitfaden lesen',
+  ru: 'Читать руководство',
+};
+---
+
+{posts.length > 0 && (
+  <section class="mt-8">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3">{heading[lang]}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {posts.map((post) => (
+        <a
+          href={withBase(`/${lang}/blog/${getPostSlug(post)}/`)}
+          class="group block p-5 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl hover:border-purple-200 dark:hover:border-purple-900/50 hover:shadow-md transition-all"
+        >
+          <h3 class="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-snug mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">{post.data.title}</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">{post.data.description}</p>
+          <span class="inline-block mt-2 text-xs font-bold text-purple-600 dark:text-purple-400">{readLabel[lang]} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
