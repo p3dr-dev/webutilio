@@ -6,19 +6,45 @@ import AstroPWA from '@vite-pwa/astro';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
+// Prefix absolute links (href="/pt/...") that bypass Astro's base.
+const prefixAbsoluteLinks = () => ({
+  name: 'prefix-absolute-links',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const fs = await import('node:fs/promises');
+      const path = await import('node:path');
+      const base = '/webutilio';
+      const walk = async (d) => {
+        for (const e of await fs.readdir(d, { withFileTypes: true })) {
+          const p = path.join(d, e.name);
+          if (e.isDirectory()) { await walk(p); continue; }
+          if (!e.name.endsWith('.html')) continue;
+          const html = await fs.readFile(p, 'utf8');
+          const fixed = html.replace(/(href|src)="\/(?!\/|webutilio\/)/g, '$1="' + base + '/');
+          if (fixed !== html) await fs.writeFile(p, fixed);
+        }
+      };
+      const { fileURLToPath } = await import('node:url');
+      await walk(dir instanceof URL ? fileURLToPath(dir) : dir);
+    },
+  },
+});
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://slitio.vercel.app', // Use a URL do seu site Vercel
+  site: 'https://p3dr-dev.github.io',
+  base: '/webutilio',
   prefetch: true,
   build: {
     inlineStylesheets: 'always',
   },
   compressHTML: true,
   integrations: [
+    prefixAbsoluteLinks(),
     react(), 
     tailwind(), 
     sitemap({
-      filter: (page) => !page.includes('/404') && page !== 'https://slitio.vercel.app/',
+      filter: (page) => !page.includes('/404'),
     }),
     AstroPWA({
       mode: 'production',

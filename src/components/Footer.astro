@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import { pageSlugs, type Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
 
 interface Props {
   lang?: Language;
@@ -11,13 +12,13 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 
 const navLinks = [
-  { label: t('footer.tools'), href: `/${lang}/#tools` },
-  { label: t('footer.feedback'), href: `/${lang}/${pageSlugs.feedback[lang]}` },
-  { label: t('footer.about'), href: `/${lang}/${pageSlugs.about[lang]}` },
-  { label: t('footer.privacy'), href: `/${lang}/${pageSlugs.privacy[lang]}` },
+  { label: t('footer.tools'), href: withBase(`/${lang}/#tools`) },
+  { label: t('footer.feedback'), href: withBase(`/${lang}/${pageSlugs.feedback[lang]}`) },
+  { label: t('footer.about'), href: withBase(`/${lang}/${pageSlugs.about[lang]}`) },
+  { label: t('footer.privacy'), href: withBase(`/${lang}/${pageSlugs.privacy[lang]}`) },
 ];
 
-const supportUrl = `/${lang}/${pageSlugs.support[lang]}`;
+const supportUrl = withBase(`/${lang}/${pageSlugs.support[lang]}`);
 ---
 
 <footer class="bg-gray-100 mt-12 dark:bg-gray-800 dark:border-t dark:border-gray-700">
@@ -75,6 +76,15 @@ const supportUrl = `/${lang}/${pageSlugs.support[lang]}`;
         <p class="text-xs text-gray-600 dark:text-gray-400">Controle seus gastos em 1 minuto por dia - offline, sem cadastro, seus dados ficam com você.</p>
       </div>
       <a href="https://pay.hotmart.com/V108981642F" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-purple-600 text-white text-sm font-bold py-2 px-5 rounded-lg hover:bg-purple-700 transition-colors">Conhecer - R$ 27,90</a>
+    </div>
+
+    {/* Promo do template */}
+    <div class="mb-8 rounded-xl bg-purple-50 dark:bg-gray-900 border border-purple-100 dark:border-gray-700 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-gray-800 dark:text-white text-sm">SLIT.IO - Template do portal</p>
+        <p class="text-xs text-gray-600 dark:text-gray-400">Gostou destas ferramentas? Tenha um portal igual a este, com a sua marca: 12 ferramentas, 6 idiomas e PWA.</p>
+      </div>
+      <a href="https://p3dr-dev.github.io/slitio/" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-purple-600 text-white text-sm font-bold py-2 px-5 rounded-lg hover:bg-purple-700 transition-colors">Ver template - R$ 67</a>
     </div>
 
     {/* Rodapé inferior */}
