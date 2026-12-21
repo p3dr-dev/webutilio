@@ -31,16 +31,24 @@ if (!keyFile) {
 }
 const key = readFileSync(join(root, 'public', keyFile), 'utf8').trim();
 
-const response = await fetch('https://api.indexnow.org/indexnow', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
-  body: JSON.stringify({
-    host: new URL(site).host,
-    key,
-    keyLocation: `${site}${base}/${keyFile}`,
-    urlList,
-  }),
-});
+// The endpoint rejects very large batches (403), so send in chunks.
+const CHUNK_SIZE = 100;
+let failed = false;
+for (let i = 0; i < urlList.length; i += CHUNK_SIZE) {
+  const chunk = urlList.slice(i, i + CHUNK_SIZE);
+  const response = await fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'User-Agent': 'SLITIO-IndexNow/1.0' },
+    body: JSON.stringify({
+      host: new URL(site).host,
+      key,
+      keyLocation: `${site}${base}/${keyFile}`,
+      urlList: chunk,
+    }),
+  });
+  console.log(`[indexnow] lote ${i / CHUNK_SIZE + 1}: ${chunk.length} URLs - HTTP ${response.status}`);
+  if (!response.ok) failed = true;
+}
 
-console.log(`[indexnow] ${urlList.length} URLs enviadas - HTTP ${response.status}`);
-if (!response.ok) process.exit(1);
+console.log(`[indexnow] ${urlList.length} URLs no total`);
+if (failed) process.exit(1);
