@@ -85,7 +85,8 @@
     "pdf-toolkit": "Usa pdf-lib en el navegador: lee cada PDF en memoria, copia las páginas a un nuevo documento y guarda el archivo final; nada se envía a un servidor.",
     "image-cropper": "Dibuja el área elegida en un canvas al tamaño original y exporta en el formato seleccionado (PNG sin pérdida, JPEG/WebP con calidad ajustable): la imagen nunca sale del navegador.",
     "unit-converter": "Usa factores exactos definidos internacionalmente (por ejemplo 1 milla = 1609,344 m y 1 pulgada = 2,54 cm) y fórmulas propias para temperatura (°C, °F y K), redondeando solo al mostrar.",
-    "percentage-calculator": "Aplica las fórmulas clásicas ((p/100)×v, (parte/total)×100, ((nuevo−antiguo)/antiguo)×100) con aritmética de punto flotante de JavaScript, mostrando hasta 12 dígitos significativos."
+    "percentage-calculator": "Aplica las fórmulas clásicas ((p/100)×v, (parte/total)×100, ((nuevo−antiguo)/antiguo)×100) con aritmética de punto flotante de JavaScript, mostrando hasta 12 dígitos significativos.",
+    "screen-recorder": "Usa getDisplayMedia para capturar la pantalla y MediaRecorder para grabar el video en WebM/MP4 en memoria, generando el archivo para descargar sin salir del navegador."
   },
   "howToUse": {
     "background-remover": [
@@ -895,6 +896,32 @@
         "Escribe los valores.",
         "Lee el resultado, actualizado al instante."
       ]
+    },
+    "screen-recorder": {
+      "title": "Grabador de Pantalla Online Gratis - Sin Instalar",
+      "description": "Graba la pantalla, una ventana o una pestaña desde el navegador, con audio opcional, y descarga el video: nada se sube a servidores.",
+      "icon": "🎥",
+      "features": [
+        "Graba pantalla, ventana o pestaña",
+        "Audio de la pestaña o del sistema cuando el navegador lo permita",
+        "Vista previa en vivo y descarga del video",
+        "100% local: el video no sale de tu computadora"
+      ],
+      "faq": [
+        {
+          "q": "¿El video se sube a algún lugar?",
+          "a": "No. La captura usa las APIs del navegador y el video se genera en tu máquina; el archivo final es solo tuyo."
+        },
+        {
+          "q": "¿Por qué a veces no hay audio?",
+          "a": "El audio depende del navegador y de lo que compartas: las pestañas de Chrome permiten audio de la pestaña; ventanas y pantallas pueden no permitirlo. Marca la opción de audio en el selector."
+        }
+      ],
+      "howToUse": [
+        "Haz clic en iniciar y elige pantalla, ventana o pestaña.",
+        "Marca compartir audio si lo quieres.",
+        "Detén la grabación y descarga el video."
+      ]
     }
   },
   "blog": {
@@ -1418,6 +1445,19 @@
       "fromLabel": "De",
       "toLabel": "A",
       "resultLabel": "Resultado"
+    },
+    "screenRecorder": {
+      "hint": "La grabación ocurre en tu navegador: elige pantalla, ventana o pestaña cuando te lo pida.",
+      "start": "Iniciar grabación",
+      "starting": "Abriendo selector...",
+      "stop": "Detener grabación",
+      "saved": "¡Grabación lista!",
+      "resultLabel": "Grabación lista",
+      "download": "Descargar video",
+      "recordAgain": "Grabar de nuevo",
+      "errorUnsupported": "Tu navegador no admite grabación de pantalla. Prueba Chrome, Edge o Firefox actualizados.",
+      "errorDenied": "Compartición cancelada o permiso denegado.",
+      "errorStart": "No se pudo iniciar la grabación."
     }
   },
   "privacyPage": {

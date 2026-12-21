@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 29 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 30 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -44,6 +44,7 @@ O **SLIT.IO** é uma coleção de 29 utilitários web que rodam inteiramente no 
 | Recortador de Imagem | Imagens | Recorta fotos com proporções e coordenadas exatas |
 | Conversor de Unidades | Conversores | Converte comprimento, massa, temperatura, área, volume e mais |
 | Calculadora de Porcentagem | Conversores | Porcentagem de um valor, proporção, variação e desconto |
+| Gravador de Tela | Mídia | Grava tela, janela ou aba e baixa o vídeo, sem upload |
 
 ## Stack
 

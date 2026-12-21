@@ -85,7 +85,8 @@
     "pdf-toolkit": "Utilise pdf-lib dans le navigateur : lit chaque PDF en mémoire, copie les pages dans un nouveau document et enregistre le fichier final - rien n'est envoyé à un serveur.",
     "image-cropper": "Dessine la zone choisie dans un canvas à la taille d'origine et exporte au format sélectionné (PNG sans perte, JPEG/WebP avec qualité réglable) - l'image ne quitte jamais le navigateur.",
     "unit-converter": "Utilise des facteurs exacts définis internationalement (par exemple 1 mile = 1609,344 m et 1 pouce = 2,54 cm) et des formules dédiées pour la température (°C, °F et K), avec arrondi uniquement à l'affichage.",
-    "percentage-calculator": "Applique les formules classiques ((p/100)×v, (partie/total)×100, ((nouveau−ancien)/ancien)×100) avec l'arithmétique flottante de JavaScript, en affichant jusqu'à 12 chiffres significatifs."
+    "percentage-calculator": "Applique les formules classiques ((p/100)×v, (partie/total)×100, ((nouveau−ancien)/ancien)×100) avec l'arithmétique flottante de JavaScript, en affichant jusqu'à 12 chiffres significatifs.",
+    "screen-recorder": "Utilise getDisplayMedia pour capturer l'écran et MediaRecorder pour enregistrer la vidéo en WebM/MP4 en mémoire, en générant le fichier à télécharger sans quitter le navigateur."
   },
   "howToUse": {
     "background-remover": [
@@ -895,6 +896,32 @@
         "Saisissez les valeurs.",
         "Lisez le résultat, mis à jour immédiatement."
       ]
+    },
+    "screen-recorder": {
+      "title": "Enregistreur d'Écran en Ligne Gratuit - Sans Installation",
+      "description": "Enregistrez l'écran, une fenêtre ou un onglet depuis le navigateur, avec audio facultatif, et téléchargez la vidéo - rien n'est envoyé à des serveurs.",
+      "icon": "🎥",
+      "features": [
+        "Enregistre écran, fenêtre ou onglet",
+        "Audio de l'onglet ou du système quand le navigateur le permet",
+        "Aperçu en direct et téléchargement de la vidéo",
+        "100 % local : la vidéo ne quitte pas votre ordinateur"
+      ],
+      "faq": [
+        {
+          "q": "La vidéo est-elle envoyée quelque part ?",
+          "a": "Non. La capture utilise les API du navigateur et la vidéo est produite sur votre machine ; le fichier final reste chez vous."
+        },
+        {
+          "q": "Pourquoi manque-t-il parfois le son ?",
+          "a": "L'audio dépend du navigateur et de ce que vous partagez : les onglets de Chrome autorisent l'audio de l'onglet ; fenêtres et écrans parfois non. Cochez l'option audio dans le sélecteur."
+        }
+      ],
+      "howToUse": [
+        "Cliquez sur démarrer et choisissez écran, fenêtre ou onglet.",
+        "Cochez le partage audio si vous le souhaitez.",
+        "Arrêtez l'enregistrement et téléchargez la vidéo."
+      ]
     }
   },
   "blog": {
@@ -1418,6 +1445,19 @@
       "fromLabel": "De",
       "toLabel": "À",
       "resultLabel": "Résultat"
+    },
+    "screenRecorder": {
+      "hint": "L'enregistrement se fait dans votre navigateur : choisissez écran, fenêtre ou onglet quand il le demande.",
+      "start": "Démarrer l'enregistrement",
+      "starting": "Ouverture du sélecteur...",
+      "stop": "Arrêter l'enregistrement",
+      "saved": "Enregistrement prêt !",
+      "resultLabel": "Enregistrement prêt",
+      "download": "Télécharger la vidéo",
+      "recordAgain": "Enregistrer à nouveau",
+      "errorUnsupported": "Votre navigateur ne prend pas en charge l'enregistrement d'écran. Essayez Chrome, Edge ou Firefox à jour.",
+      "errorDenied": "Partage annulé ou permission refusée.",
+      "errorStart": "Impossible de démarrer l'enregistrement."
     }
   },
   "privacyPage": {

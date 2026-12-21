@@ -376,6 +376,20 @@ export const tools: Tool[] = [
     keywords: ['percentage calculator', 'calculadora de porcentagem', 'percent of', 'percent change', 'porcentagem'],
   },
   {
+    id: 'screen-recorder',
+    category: 'media',
+    slugs: {
+      pt: 'gravador-tela',
+      en: 'screen-recorder',
+      es: 'grabador-pantalla',
+      fr: 'enregistreur-ecran',
+      de: 'bildschirm-recorder',
+      ru: 'zapis-ekrana',
+    },
+    icon: '🎥',
+    keywords: ['screen recorder', 'record screen', 'gravador de tela', 'screen capture', 'gravar tela'],
+  },
+  {
     id: 'html-entities',
     category: 'text',
     slugs: {

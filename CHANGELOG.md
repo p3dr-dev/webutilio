@@ -5,6 +5,7 @@ All notable changes to SLIT.IO will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Screen Recorder tool (getDisplayMedia + MediaRecorder, local WebM/MP4 download) with a PT/EN guide
 - `howToUse` step lists for all 29 tools in all 6 languages (the "How to use" section now renders on every tool page)
 - ES/FR/DE/RU translations of the unit converter and percentage guides
 - Percentage Calculator tool (percent of a value, share, percent change, apply increase/discount) with a PT/EN guide

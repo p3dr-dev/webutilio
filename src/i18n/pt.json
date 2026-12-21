@@ -85,7 +85,8 @@
     "pdf-toolkit": "Usa o pdf-lib no navegador: lê cada PDF em memória, copia as páginas para um novo documento e salva o arquivo final - nada é enviado a um servidor.",
     "image-cropper": "Desenha a área escolhida em um canvas no tamanho original e exporta no formato selecionado (PNG sem perdas, JPEG/WebP com qualidade ajustável) - a imagem nunca sai do navegador.",
     "unit-converter": "Usa fatores exatos definidos internacionalmente (por exemplo 1 milha = 1609,344 m e 1 polegada = 2,54 cm) e fórmulas próprias para temperatura (°C, °F e K), com arredondamento apenas na exibição.",
-    "percentage-calculator": "Aplica as fórmulas clássicas ((p/100)×v, (parte/total)×100, ((novo−antigo)/antigo)×100) com aritmética de ponto flutuante do JavaScript, exibindo até 12 dígitos significativos."
+    "percentage-calculator": "Aplica as fórmulas clássicas ((p/100)×v, (parte/total)×100, ((novo−antigo)/antigo)×100) com aritmética de ponto flutuante do JavaScript, exibindo até 12 dígitos significativos.",
+    "screen-recorder": "Usa getDisplayMedia para capturar a tela e MediaRecorder para gravar o vídeo em WebM/MP4 na memória, gerando o arquivo para download sem sair do navegador."
   },
   "howToUse": {
     "background-remover": [
@@ -895,6 +896,32 @@
         "Digite os valores.",
         "Leia o resultado atualizado na hora."
       ]
+    },
+    "screen-recorder": {
+      "title": "Gravador de Tela Online Grátis - Sem Instalar",
+      "description": "Grave a tela, uma janela ou uma aba direto no navegador, com áudio opcional, e baixe o vídeo - nada é enviado para servidores.",
+      "icon": "🎥",
+      "features": [
+        "Grava tela, janela ou aba",
+        "Áudio da aba ou do sistema quando o navegador permitir",
+        "Prévia ao vivo e download do vídeo",
+        "100% local: nenhum vídeo sai do seu computador"
+      ],
+      "faq": [
+        {
+          "q": "O vídeo é enviado para algum lugar?",
+          "a": "Não. A captura usa a API do navegador e o vídeo é gerado na sua máquina; o arquivo final fica só com você."
+        },
+        {
+          "q": "Por que não sai áudio em alguns casos?",
+          "a": "O áudio depende do navegador e do que você compartilha: abas do Chrome permitem áudio da aba; janelas e telas podem não permitir. Marque a opção de áudio no seletor do navegador."
+        }
+      ],
+      "howToUse": [
+        "Clique em iniciar e escolha tela, janela ou aba.",
+        "Se quiser, marque o compartilhamento de áudio.",
+        "Pare a gravação e baixe o vídeo."
+      ]
     }
   },
   "blog": {
@@ -1418,6 +1445,19 @@
       "fromLabel": "De",
       "toLabel": "Para",
       "resultLabel": "Resultado"
+    },
+    "screenRecorder": {
+      "hint": "A gravação acontece no seu navegador: escolha a tela, janela ou aba quando ele pedir.",
+      "start": "Iniciar gravação",
+      "starting": "Abrindo seletor...",
+      "stop": "Parar gravação",
+      "saved": "Gravação pronta!",
+      "resultLabel": "Gravação pronta",
+      "download": "Baixar vídeo",
+      "recordAgain": "Gravar novamente",
+      "errorUnsupported": "Seu navegador não suporta gravação de tela. Tente Chrome, Edge ou Firefox atualizados.",
+      "errorDenied": "Compartilhamento cancelado ou permissão negada.",
+      "errorStart": "Não foi possível iniciar a gravação."
     }
   },
   "privacyPage": {

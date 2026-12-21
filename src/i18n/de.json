@@ -85,7 +85,8 @@
     "pdf-toolkit": "Nutzt pdf-lib im Browser: liest jede PDF in den Speicher, kopiert die Seiten in ein neues Dokument und speichert die Datei – nichts wird an einen Server gesendet.",
     "image-cropper": "Zeichnet den gewählten Bereich in einem Canvas in Originalgröße und exportiert im gewählten Format (PNG verlustfrei, JPEG/WebP mit einstellbarer Qualität) – das Bild verlässt nie den Browser.",
     "unit-converter": "Nutzt international exakt definierte Faktoren (z. B. 1 Meile = 1609,344 m und 1 Zoll = 2,54 cm) und eigene Formeln für Temperatur (°C, °F und K) – gerundet wird nur bei der Anzeige.",
-    "percentage-calculator": "Wendet die klassischen Formeln an ((p/100)×v, (Teil/Ganzes)×100, ((neu−alt)/alt)×100) mit JavaScript-Gleitkomma-Arithmetik und bis zu 12 signifikanten Stellen."
+    "percentage-calculator": "Wendet die klassischen Formeln an ((p/100)×v, (Teil/Ganzes)×100, ((neu−alt)/alt)×100) mit JavaScript-Gleitkomma-Arithmetik und bis zu 12 signifikanten Stellen.",
+    "screen-recorder": "Nutzt getDisplayMedia zur Bildschirmaufnahme und MediaRecorder, um das Video als WebM/MP4 im Speicher aufzunehmen und als Download bereitzustellen – ohne den Browser zu verlassen."
   },
   "howToUse": {
     "background-remover": [
@@ -895,6 +896,32 @@
         "Werte eingeben.",
         "Ergebnis ablesen – sofort aktualisiert."
       ]
+    },
+    "screen-recorder": {
+      "title": "Bildschirmrecorder Online - Kostenlos, ohne Installation",
+      "description": "Nimm Bildschirm, Fenster oder Tab direkt im Browser auf, mit optionalem Ton, und lade das Video herunter – nichts wird auf Server hochgeladen.",
+      "icon": "🎥",
+      "features": [
+        "Nimmt Bildschirm, Fenster oder Tab auf",
+        "Tab- oder Systemton, wenn der Browser es erlaubt",
+        "Live-Vorschau und Video-Download",
+        "100 % lokal: Das Video verlässt deinen Rechner nicht"
+      ],
+      "faq": [
+        {
+          "q": "Wird das Video irgendwo hochgeladen?",
+          "a": "Nein. Die Aufnahme nutzt die Browser-APIs, das Video entsteht auf deinem Rechner – die Datei bleibt bei dir."
+        },
+        {
+          "q": "Warum fehlt manchmal der Ton?",
+          "a": "Ton hängt vom Browser und vom Geteilten ab: Chrome-Tabs erlauben Tab-Ton; Fenster und Bildschirme oft nicht. Aktiviere die Ton-Option im Auswahldialog."
+        }
+      ],
+      "howToUse": [
+        "Auf Start klicken und Bildschirm, Fenster oder Tab wählen.",
+        "Bei Bedarf Ton-Freigabe aktivieren.",
+        "Aufnahme stoppen und das Video herunterladen."
+      ]
     }
   },
   "blog": {
@@ -1418,6 +1445,19 @@
       "fromLabel": "Von",
       "toLabel": "Nach",
       "resultLabel": "Ergebnis"
+    },
+    "screenRecorder": {
+      "hint": "Die Aufnahme läuft im Browser: Wähle Bildschirm, Fenster oder Tab, wenn du gefragt wirst.",
+      "start": "Aufnahme starten",
+      "starting": "Auswahl wird geöffnet...",
+      "stop": "Aufnahme stoppen",
+      "saved": "Aufnahme fertig!",
+      "resultLabel": "Aufnahme fertig",
+      "download": "Video herunterladen",
+      "recordAgain": "Neu aufnehmen",
+      "errorUnsupported": "Dein Browser unterstützt keine Bildschirmaufnahme. Versuche aktuelles Chrome, Edge oder Firefox.",
+      "errorDenied": "Freigabe abgebrochen oder Berechtigung verweigert.",
+      "errorStart": "Die Aufnahme konnte nicht gestartet werden."
     }
   },
   "privacyPage": {

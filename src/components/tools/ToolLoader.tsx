@@ -56,6 +56,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'image-cropper': lazy(() => import('./images/ImageCropper')),
   'unit-converter': lazy(() => import('./converters/UnitConverter')),
   'percentage-calculator': lazy(() => import('./converters/PercentageCalculator')),
+  'screen-recorder': lazy(() => import('./media/ScreenRecorder')),
 };
 
 // Componente de fallback para o Suspense
