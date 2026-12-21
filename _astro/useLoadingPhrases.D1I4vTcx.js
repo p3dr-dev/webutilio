@@ -1,1 +1,0 @@
-import{r as e}from"./index.BWRhpENP.js";function s(n,t){const[u,a]=e.useState(t[0]||""),r=e.useRef(t);return r.current=t,e.useEffect(()=>{if(n&&r.current.length>0){a(r.current[Math.floor(Math.random()*r.current.length)]);const c=setInterval(()=>{a(r.current[Math.floor(Math.random()*r.current.length)])},3e3);return()=>clearInterval(c)}},[n]),u}export{s as u};
