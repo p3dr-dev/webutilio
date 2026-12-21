@@ -225,7 +225,7 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
               <section>
-                <h3 className="font-bold text-purple-600 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.basicInfo')}</h3>
+                <h3 className="font-bold text-purple-600 dark:text-purple-400 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.basicInfo')}</h3>
                 <InfoItem label={t('components.exifExtractor.make')} value={exifData.Make} />
                 <InfoItem label={t('components.exifExtractor.model')} value={exifData.Model} />
                 <InfoItem label={t('components.exifExtractor.software')} value={exifData.Software} />
@@ -233,7 +233,7 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
               </section>
 
               <section>
-                <h3 className="font-bold text-purple-600 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.cameraSettings')}</h3>
+                <h3 className="font-bold text-purple-600 dark:text-purple-400 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.cameraSettings')}</h3>
                 <InfoItem label={t('components.exifExtractor.exposure')} value={exifData.ExposureTime ? `1/${1/exifData.ExposureTime}s` : null} />
                 <InfoItem label={t('components.exifExtractor.aperture')} value={exifData.FNumber ? `f/${exifData.FNumber}` : null} />
                 <InfoItem label={t('components.exifExtractor.iso')} value={exifData.ISO} />
@@ -241,7 +241,7 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
               </section>
 
               <section className="sm:col-span-2">
-                <h3 className="font-bold text-purple-600 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.location')}</h3>
+                <h3 className="font-bold text-purple-600 dark:text-purple-400 mb-2 border-b-2 border-purple-100 dark:border-purple-900/30">{t('components.exifExtractor.location')}</h3>
                 {exifData.latitude && exifData.longitude ? (
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700">
                     <span className="text-sm text-gray-800 dark:text-gray-200">
