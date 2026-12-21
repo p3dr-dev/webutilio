@@ -1,7 +1,7 @@
 import { jsxs, jsx } from 'react/jsx-runtime';
 import { useState, useRef, useEffect } from 'react';
-import { u as useTranslations } from './blog.CRJSsiG2.js';
-import { D as DONATION_LINKS } from './Layout.Dg5CPLy_.js';
+import { u as useTranslations } from './blog.CK45uWHS.js';
+import { D as DONATION_LINKS } from './Layout.Cxfa4Oeu.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 
 const DonationOptions = ({ lang }) => {
