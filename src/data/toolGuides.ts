@@ -31,4 +31,6 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],
+  'lorem-generator': ['lorem-generator-guide'],
+  'case-converter': ['case-converter-guide'],
 };
