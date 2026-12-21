@@ -4,6 +4,7 @@ import { tools } from '../../data/tools';
 import ToolCard from '../../components/ToolCard.astro';
 import RecentTools from '../../components/RecentTools';
 import HomeSearch from '../../components/HomeSearch';
+import RecentPosts from '../../components/RecentPosts.astro';
 import { useTranslations, getStaticPaths as getLangStaticPaths } from '../../i18n/utils';
 import { pageSlugs } from '../../lib/slugs';
 import { withBase, absoluteUrl } from '../../lib/urls';
@@ -135,6 +136,8 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
       </div>
     </div>
   </section>
+
+  <RecentPosts lang={lang} />
 
   <section class="mb-16 max-w-3xl mx-auto">
     <h2 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6 text-center">{t('toolPage.faq')}</h2>
