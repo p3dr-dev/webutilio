@@ -1,9 +1,9 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { g as getBlogPosts, a as getPostSlug } from './blog.CEWtfdz-.js';
+import { g as getBlogPosts, a as getPostSlug } from './blog.2AKAbd5m.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
-import { t as toolBasePath } from './Layout.BrhUt9RA.js';
+import { t as toolBasePath } from './Layout.DlRQgG_j.js';
 
 const TOOL_GUIDES = {
   "background-remover": ["remove-image-background"],
@@ -22,7 +22,7 @@ const TOOL_GUIDES = {
   "text-diff": ["text-diff-guide"],
   "timestamp-converter": ["timestamp-converter-guide"],
   "file-encryptor": ["file-encryptor-guide"],
-  "file-converter": ["convert-pdf-to-docx", "image-format-conversion"],
+  "file-converter": ["convert-pdf-to-docx", "image-format-conversion", "json-to-csv-guide"],
   "file-compressor": ["zip-compress-decompress-guide"],
   "file-decompressor": ["zip-compress-decompress-guide"],
   "url-encoder": ["url-encoder-guide"],
