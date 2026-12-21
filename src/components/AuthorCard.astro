@@ -1,0 +1,62 @@
+---
+import type { Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy: Record<Language, { heading: string; bio: string; about: string; github: string }> = {
+  pt: {
+    heading: 'Escrito por SLIT.IO',
+    bio: 'Coleção de utilitários web que rodam 100% no navegador. Conteúdo sobre privacidade, produtividade e desenvolvimento por quem constrói as ferramentas.',
+    about: 'Sobre o projeto',
+    github: 'Código no GitHub',
+  },
+  en: {
+    heading: 'Written by SLIT.IO',
+    bio: 'A collection of web utilities that run 100% in your browser. Content about privacy, productivity and development from the people who build the tools.',
+    about: 'About the project',
+    github: 'Code on GitHub',
+  },
+  es: {
+    heading: 'Escrito por SLIT.IO',
+    bio: 'Colección de utilidades web que se ejecutan 100% en tu navegador. Contenido sobre privacidad, productividad y desarrollo por quienes crean las herramientas.',
+    about: 'Sobre el proyecto',
+    github: 'Código en GitHub',
+  },
+  fr: {
+    heading: 'Écrit par SLIT.IO',
+    bio: 'Une collection d’utilitaires web exécutés à 100 % dans votre navigateur. Du contenu sur la confidentialité, la productivité et le développement par ceux qui créent les outils.',
+    about: 'À propos du projet',
+    github: 'Code sur GitHub',
+  },
+  de: {
+    heading: 'Geschrieben von SLIT.IO',
+    bio: 'Eine Sammlung von Web-Werkzeugen, die zu 100 % in deinem Browser laufen. Inhalte zu Privatsphäre, Produktivität und Entwicklung von denen, die die Werkzeuge bauen.',
+    about: 'Über das Projekt',
+    github: 'Code auf GitHub',
+  },
+  ru: {
+    heading: 'Автор: SLIT.IO',
+    bio: 'Коллекция веб-инструментов, работающих на 100 % в вашем браузере. Материалы о приватности, продуктивности и разработке от тех, кто создаёт инструменты.',
+    about: 'О проекте',
+    github: 'Код на GitHub',
+  },
+};
+const t = copy[lang];
+const aboutSlug: Record<Language, string> = { pt: 'sobre', en: 'about', es: 'sobre', fr: 'a-propos', de: 'ueber-uns', ru: 'o-nas' };
+---
+
+<aside class="mt-10 p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row gap-4 items-start">
+  <div class="w-12 h-12 shrink-0 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl font-black">S</div>
+  <div>
+    <p class="font-bold text-gray-800 dark:text-gray-100 text-sm">{t.heading}</p>
+    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">{t.bio}</p>
+    <div class="flex flex-wrap gap-3 mt-3 text-sm font-semibold">
+      <a href={withBase(`/${lang}/${aboutSlug[lang]}/`)} class="text-purple-600 dark:text-purple-400 hover:underline">{t.about}</a>
+      <a href="https://github.com/p3dr-dev/webutilio" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 hover:underline">{t.github}</a>
+    </div>
+  </div>
+</aside>

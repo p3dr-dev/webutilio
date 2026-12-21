@@ -6,6 +6,8 @@ import type { BlogPost } from '../../../lib/blog';
 import { useTranslations } from '../../../i18n/utils';
 import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
+import BlogBreadcrumbs from '../../../components/BlogBreadcrumbs.astro';
+import AuthorCard from '../../../components/AuthorCard.astro';
 import { getReadingTime, getHeadings, getFaq } from '../../../lib/blog';
 import { withBase, absoluteUrl } from '../../../lib/urls';
 
@@ -41,6 +43,7 @@ const alternates = await getPostAlternates(post);
   publishedTime={post.data.pubDate.toISOString()}
 >
   <article class="max-w-5xl mx-auto">
+    <BlogBreadcrumbs lang="fr" title={post.data.title} slug={slug} />
     <header class="mb-8 text-center border-b border-gray-200 dark:border-gray-700 pb-6">
       <time class="text-sm text-gray-500 dark:text-gray-400" datetime={post.data.pubDate.toISOString()}>
         {post.data.pubDate.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -75,6 +78,8 @@ const alternates = await getPostAlternates(post);
         {t('site.allTools')}
       </a>
     </div>
+    <AuthorCard lang="fr" />
+
     <RelatedPosts post={post} lang={lang} />
 
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
