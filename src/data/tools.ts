@@ -348,6 +348,20 @@ export const tools: Tool[] = [
     keywords: ['url encode', 'url decode', 'percent encoding', 'encodeURIComponent', 'codificar url', 'decodificar url'],
   },
   {
+    id: 'unit-converter',
+    category: 'converters',
+    slugs: {
+      pt: 'conversor-unidades',
+      en: 'unit-converter',
+      es: 'convertidor-unidades',
+      fr: 'convertisseur-unites',
+      de: 'einheiten-umrechner',
+      ru: 'konverter-edinits',
+    },
+    icon: '📐',
+    keywords: ['unit converter', 'convert units', 'km to miles', 'kg to lbs', 'converter unidades', 'unidades'],
+  },
+  {
     id: 'html-entities',
     category: 'text',
     slugs: {

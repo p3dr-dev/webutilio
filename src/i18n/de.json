@@ -83,7 +83,8 @@
     "url-encoder": "Nutzt die Browser-Funktionen encodeURIComponent/encodeURI und decodeURIComponent/decodeURI, behandelt UTF-8 korrekt und warnt bei ungültigen Escape-Sequenzen.",
     "html-entities": "Maskiert die fünf Sonderzeichen (& < > \" '), optional jedes Nicht-ASCII-Zeichen als numerische Entity, und dekodiert Entities über ein isoliertes Textarea – ohne Markup auszuführen.",
     "pdf-toolkit": "Nutzt pdf-lib im Browser: liest jede PDF in den Speicher, kopiert die Seiten in ein neues Dokument und speichert die Datei – nichts wird an einen Server gesendet.",
-    "image-cropper": "Zeichnet den gewählten Bereich in einem Canvas in Originalgröße und exportiert im gewählten Format (PNG verlustfrei, JPEG/WebP mit einstellbarer Qualität) – das Bild verlässt nie den Browser."
+    "image-cropper": "Zeichnet den gewählten Bereich in einem Canvas in Originalgröße und exportiert im gewählten Format (PNG verlustfrei, JPEG/WebP mit einstellbarer Qualität) – das Bild verlässt nie den Browser.",
+    "unit-converter": "Nutzt international exakt definierte Faktoren (z. B. 1 Meile = 1609,344 m und 1 Zoll = 2,54 cm) und eigene Formeln für Temperatur (°C, °F und K) – gerundet wird nur bei der Anzeige."
   },
   "howToUse": {
     "background-remover": [
@@ -726,6 +727,32 @@
         "Auswahl verschieben und ggf. ein Seitenverhältnis wählen.",
         "Zuschneiden und das Ergebnis herunterladen."
       ]
+    },
+    "unit-converter": {
+      "title": "Einheiten-Umrechner Online - Länge, Gewicht, Temperatur und mehr",
+      "description": "Rechne Längen-, Massen-, Temperatur-, Flächen-, Volumen-, Geschwindigkeits-, Zeit- und Dateneinheiten sofort im Browser um.",
+      "icon": "📐",
+      "features": [
+        "8 Kategorien: Länge, Masse, Temperatur, Fläche, Volumen, Geschwindigkeit, Zeit und Daten",
+        "Sofortiges Ergebnis beim Tippen",
+        "Akzeptiert Komma oder Punkt als Dezimaltrennzeichen",
+        "Vollständige und präzise Umrechnungstabellen"
+      ],
+      "faq": [
+        {
+          "q": "Sind 1 GB 1024 MB?",
+          "a": "Kommt darauf an: in dezimalen (SI) Einheiten 1 GB = 1000 MB; in binären 1 GiB = 1024 MiB. Der Umrechner bietet beides (KB/MB/GB und KiB/MiB/GiB), weil Hersteller und Betriebssysteme unterschiedliche Konventionen nutzen."
+        },
+        {
+          "q": "Warum ist 0 °C nicht das Doppelte von 0 °F?",
+          "a": "Temperaturskalen haben einen Versatz, nicht nur ein Verhältnis: 0 °C = 32 °F. Die Umrechnung nutzt eigene Formeln statt eines einfachen Dreisatzes."
+        }
+      ],
+      "howToUse": [
+        "Kategorie der Messung wählen.",
+        "Wert eingeben und Quell- sowie Zieleinheit auswählen.",
+        "Ergebnis kopieren – es erscheint sofort."
+      ]
     }
   },
   "blog": {
@@ -1216,6 +1243,26 @@
       "download": "Bild herunterladen",
       "errorInvalid": "Bitte eine gültige Bilddatei wählen.",
       "errorCanvas": "Das Bild konnte in diesem Browser nicht verarbeitet werden."
+    },
+    "unitConverter": {
+      "categoryLabel": "Kategorie",
+      "valueLabel": "Wert",
+      "fromLabel": "Von",
+      "toLabel": "Nach",
+      "swap": "Tauschen",
+      "resultLabel": "Ergebnis",
+      "copy": "Kopieren",
+      "copied": "Ergebnis kopiert!",
+      "categories": {
+        "length": "Länge",
+        "mass": "Masse",
+        "temperature": "Temperatur",
+        "area": "Fläche",
+        "volume": "Volumen",
+        "speed": "Geschwindigkeit",
+        "time": "Zeit",
+        "data": "Daten"
+      }
     }
   },
   "privacyPage": {

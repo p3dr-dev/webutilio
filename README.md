@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 27 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 28 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -42,6 +42,7 @@ O **SLIT.IO** é uma coleção de 27 utilitários web que rodam inteiramente no 
 | Entidades HTML | Texto | Escapa e decodifica entidades HTML |
 | Ferramenta PDF | Arquivos | Junta PDFs, extrai páginas e converte imagens em PDF |
 | Recortador de Imagem | Imagens | Recorta fotos com proporções e coordenadas exatas |
+| Conversor de Unidades | Conversores | Converte comprimento, massa, temperatura, área, volume e mais |
 
 ## Stack
 

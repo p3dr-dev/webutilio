@@ -5,6 +5,8 @@ All notable changes to SLIT.IO will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Unit Converter tool (length, mass, temperature, area, volume, speed, time, data) with exact factors and a PT/EN guide
+- AdSlot component for manual AdSense units, gated by PUBLIC_ADSENSE_SLOT_TOOL / PUBLIC_ADSENSE_SLOT_BLOG, on tool and blog pages
 - New tools: URL Encoder/Decoder, HTML Entities Encoder/Decoder, PDF Toolkit (merge, extract pages, images to PDF) and Image Cropper
 - PT/EN guides for the new tools (URL encoding, HTML entities, PDF toolkit, image cropping)
 - `howItWorks` explanations for all 23 existing tools in all 6 languages

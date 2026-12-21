@@ -83,7 +83,8 @@
     "url-encoder": "Uses the browser's native encodeURIComponent/encodeURI and decodeURIComponent/decodeURI, handling UTF-8 correctly and warning when an escape sequence is invalid.",
     "html-entities": "Escapes the five special characters (& < > \" ') - optionally every non-ASCII character as a numeric entity - and decodes entities through an isolated textarea, never executing markup.",
     "pdf-toolkit": "Runs pdf-lib in the browser: each PDF is read into memory, its pages are copied into a new document and the final file is saved - nothing is sent to a server.",
-    "image-cropper": "Draws the chosen area onto a canvas at its original size and exports it in the selected format (lossless PNG, JPEG/WebP with adjustable quality) - the image never leaves the browser."
+    "image-cropper": "Draws the chosen area onto a canvas at its original size and exports it in the selected format (lossless PNG, JPEG/WebP with adjustable quality) - the image never leaves the browser.",
+    "unit-converter": "Uses internationally defined exact factors (for example 1 mile = 1609.344 m and 1 inch = 2.54 cm) plus dedicated formulas for temperature (°C, °F and K), rounding only for display."
   },
   "howToUse": {
     "background-remover": [
@@ -726,6 +727,32 @@
         "Drag the selection and pick a ratio if needed.",
         "Crop and download the result."
       ]
+    },
+    "unit-converter": {
+      "title": "Unit Converter - Length, Weight, Temperature & More",
+      "description": "Convert length, mass, temperature, area, volume, speed, time and digital storage units instantly, right in your browser.",
+      "icon": "📐",
+      "features": [
+        "8 categories: length, mass, temperature, area, volume, speed, time and data",
+        "Instant result while you type",
+        "Accepts comma or dot as decimal separator",
+        "Complete and precise conversion tables"
+      ],
+      "faq": [
+        {
+          "q": "Is 1 GB 1024 MB?",
+          "a": "It depends: in decimal (SI) units 1 GB = 1000 MB; in binary units 1 GiB = 1024 MiB. The converter offers both (KB/MB/GB and KiB/MiB/GiB) exactly because manufacturers and operating systems use different conventions."
+        },
+        {
+          "q": "Why isn't 0 °C double 0 °F?",
+          "a": "Temperature scales have an offset, not just a ratio: 0 °C = 32 °F. The conversion uses dedicated formulas instead of a simple proportion."
+        }
+      ],
+      "howToUse": [
+        "Pick the measurement category.",
+        "Type the value and choose the source and target units.",
+        "Copy the result - it appears instantly."
+      ]
     }
   },
   "blog": {
@@ -1216,6 +1243,26 @@
       "download": "Download image",
       "errorInvalid": "Please choose a valid image file.",
       "errorCanvas": "Could not process the image in this browser."
+    },
+    "unitConverter": {
+      "categoryLabel": "Category",
+      "valueLabel": "Value",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "swap": "Swap",
+      "resultLabel": "Result",
+      "copy": "Copy",
+      "copied": "Result copied!",
+      "categories": {
+        "length": "Length",
+        "mass": "Mass",
+        "temperature": "Temperature",
+        "area": "Area",
+        "volume": "Volume",
+        "speed": "Speed",
+        "time": "Time",
+        "data": "Data"
+      }
     }
   },
   "privacyPage": {

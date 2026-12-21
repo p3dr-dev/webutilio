@@ -1,0 +1,35 @@
+---
+// Manual AdSense unit. Renders only when the client and a slot id are
+// configured at build time (PUBLIC_ADSENSE_CLIENT + PUBLIC_ADSENSE_SLOT_*).
+// With auto ads enabled in the AdSense console this is optional.
+interface Props {
+  placement?: 'tool' | 'blog';
+  format?: string;
+  className?: string;
+}
+
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+const slots: Record<string, string | undefined> = {
+  tool: import.meta.env.PUBLIC_ADSENSE_SLOT_TOOL as string | undefined,
+  blog: import.meta.env.PUBLIC_ADSENSE_SLOT_BLOG as string | undefined,
+};
+const { placement = 'tool', format = 'auto', className = '' } = Astro.props;
+const slot = slots[placement];
+const enabled = Boolean(client && slot);
+---
+
+{enabled && (
+  <aside class:list={['my-8', className]} aria-label="Advertisement">
+    <ins
+      class="adsbygoogle block"
+      style="display:block; min-height:250px"
+      data-ad-client={client}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

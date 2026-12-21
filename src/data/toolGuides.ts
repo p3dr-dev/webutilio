@@ -24,4 +24,5 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'html-entities': ['html-entities-guide'],
   'pdf-toolkit': ['pdf-toolkit-guide'],
   'image-cropper': ['image-cropper-guide'],
+  'unit-converter': ['unit-converter-guide'],
 };

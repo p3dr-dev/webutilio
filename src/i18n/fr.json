@@ -83,7 +83,8 @@
     "url-encoder": "Utilise encodeURIComponent/encodeURI et decodeURIComponent/decodeURI natifs du navigateur, gère correctement l'UTF-8 et signale les séquences d'échappement invalides.",
     "html-entities": "Échappe les cinq caractères spéciaux (& < > \" '), éventuellement tout le non-ASCII en entité numérique, et décode les entités via un textarea isolé, sans jamais exécuter de balisage.",
     "pdf-toolkit": "Utilise pdf-lib dans le navigateur : lit chaque PDF en mémoire, copie les pages dans un nouveau document et enregistre le fichier final - rien n'est envoyé à un serveur.",
-    "image-cropper": "Dessine la zone choisie dans un canvas à la taille d'origine et exporte au format sélectionné (PNG sans perte, JPEG/WebP avec qualité réglable) - l'image ne quitte jamais le navigateur."
+    "image-cropper": "Dessine la zone choisie dans un canvas à la taille d'origine et exporte au format sélectionné (PNG sans perte, JPEG/WebP avec qualité réglable) - l'image ne quitte jamais le navigateur.",
+    "unit-converter": "Utilise des facteurs exacts définis internationalement (par exemple 1 mile = 1609,344 m et 1 pouce = 2,54 cm) et des formules dédiées pour la température (°C, °F et K), avec arrondi uniquement à l'affichage."
   },
   "howToUse": {
     "background-remover": [
@@ -726,6 +727,32 @@
         "Déplacez la sélection et choisissez un ratio si besoin.",
         "Recadrez et téléchargez le résultat."
       ]
+    },
+    "unit-converter": {
+      "title": "Convertisseur d'Unités en Ligne - Longueur, Poids, Température et Plus",
+      "description": "Convertissez longueur, masse, température, surface, volume, vitesse, temps et unités de données instantanément, dans votre navigateur.",
+      "icon": "📐",
+      "features": [
+        "8 catégories : longueur, masse, température, surface, volume, vitesse, temps et données",
+        "Résultat instantané pendant la saisie",
+        "Accepte la virgule ou le point comme séparateur décimal",
+        "Tables de conversion complètes et précises"
+      ],
+      "faq": [
+        {
+          "q": "1 Go font-ils 1024 Mo ?",
+          "a": "Cela dépend : en unités décimales (SI) 1 Go = 1000 Mo ; en binaires 1 Gio = 1024 Mio. Le convertisseur propose les deux (Ko/Mo/Go et Kio/Mio/Gio) justement parce que fabricants et systèmes d'exploitation n'utilisent pas les mêmes conventions."
+        },
+        {
+          "q": "Pourquoi 0 °C n'est-il pas le double de 0 °F ?",
+          "a": "Les échelles de température ont un décalage, pas seulement un ratio : 0 °C = 32 °F. La conversion utilise des formules dédiées plutôt qu'une simple proportion."
+        }
+      ],
+      "howToUse": [
+        "Choisissez la catégorie de la mesure.",
+        "Saisissez la valeur et sélectionnez les unités de départ et d'arrivée.",
+        "Copiez le résultat : il s'affiche aussitôt."
+      ]
     }
   },
   "blog": {
@@ -1216,6 +1243,26 @@
       "download": "Télécharger l'image",
       "errorInvalid": "Choisissez un fichier image valide.",
       "errorCanvas": "Impossible de traiter l'image dans ce navigateur."
+    },
+    "unitConverter": {
+      "categoryLabel": "Catégorie",
+      "valueLabel": "Valeur",
+      "fromLabel": "De",
+      "toLabel": "Vers",
+      "swap": "Inverser",
+      "resultLabel": "Résultat",
+      "copy": "Copier",
+      "copied": "Résultat copié !",
+      "categories": {
+        "length": "Longueur",
+        "mass": "Masse",
+        "temperature": "Température",
+        "area": "Surface",
+        "volume": "Volume",
+        "speed": "Vitesse",
+        "time": "Temps",
+        "data": "Données"
+      }
     }
   },
   "privacyPage": {
