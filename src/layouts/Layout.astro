@@ -83,6 +83,7 @@ const defaultAlternateUrl = () => {
 		<link rel="icon" type="image/png" sizes="512x512" href={withBase("/static/images/slit_preto.png")} />
 		<link rel="apple-touch-icon" sizes="180x180" href={withBase("/static/images/icon-192.png")} />
 		<link rel="manifest" href={withBase("/manifest.json")} />
+		<link rel="alternate" type="application/rss+xml" title={`SLIT.IO Blog (${lang})`} href={withBase(`/${lang}/rss.xml`)} />
 		<link rel="dns-prefetch" href="https://vercel.speed-insights.com" />
 		<link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
 		<meta name="generator" content={Astro.generator} />
