@@ -1,7 +1,7 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { a as getBlogPosts, b as getPostSlug } from './blog.6wmgfLMA.js';
+import { a as getBlogPosts, b as getPostSlug } from './blog.BmHNATdi.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 
 const TOOL_GUIDES = {
@@ -21,7 +21,7 @@ const TOOL_GUIDES = {
   "text-diff": ["text-diff-guide"],
   "timestamp-converter": ["timestamp-converter-guide"],
   "file-encryptor": ["file-encryptor-guide"],
-  "file-converter": ["convert-pdf-to-docx"],
+  "file-converter": ["convert-pdf-to-docx", "image-format-conversion"],
   "file-compressor": ["zip-compress-decompress-guide"],
   "file-decompressor": ["zip-compress-decompress-guide"],
   "url-encoder": ["url-encoder-guide"],
