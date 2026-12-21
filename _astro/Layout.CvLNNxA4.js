@@ -1,8 +1,13 @@
-import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, A as AstroError, E as ExpectedImage, L as LocalImageUsedWrongly, M as MissingImageDimension, U as UnsupportedImageFormat, I as IncompatibleDescriptorOptions, g as UnsupportedImageConversion, t as toStyleString, N as NoImageMetadata, F as FailedToFetchRemoteImageDimensions, R as RemoteImageNotAllowed, h as ExpectedImageOptions, i as ExpectedNotESMImage, j as InvalidImageService, k as ImageMissingAlt, s as spreadAttributes, l as ExperimentalFontsNotEnabled, n as FontFamilyNotFound, u as unescapeHTML, e as renderComponent, f as defineScriptVars, o as renderScript, p as renderSlot, r as renderHead } from './astro/server.BSMNCcMa.js';
+import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, A as AstroError, U as UnknownContentCollectionError, R as RenderUndefinedEntryError, u as unescapeHTML, g as renderUniqueStylesheet, h as renderScriptElement, i as createHeadAndContent, e as renderComponent, E as ExpectedImage, L as LocalImageUsedWrongly, M as MissingImageDimension, j as UnsupportedImageFormat, I as IncompatibleDescriptorOptions, k as UnsupportedImageConversion, t as toStyleString, N as NoImageMetadata, F as FailedToFetchRemoteImageDimensions, l as RemoteImageNotAllowed, n as ExpectedImageOptions, o as ExpectedNotESMImage, p as InvalidImageService, q as ImageMissingAlt, s as spreadAttributes, v as ExperimentalFontsNotEnabled, w as FontFamilyNotFound, f as defineScriptVars, x as renderScript, y as renderSlot, r as renderHead } from './astro/server.BxD3xZJ5.js';
 import 'piccolore';
 import 'clsx';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
-import { joinPaths, isRemotePath } from '@astrojs/internal-helpers/path';
+import { escape } from 'html-escaper';
+import { Traverse } from 'neotraverse/modern';
+import pLimit from 'p-limit';
+import { z } from 'zod';
+import { removeBase, isRemotePath, prependForwardSlash, joinPaths } from '@astrojs/internal-helpers/path';
+import * as devalue from 'devalue';
 import { isRemoteAllowed } from '@astrojs/internal-helpers/remote';
 import * as mime from 'mrmime';
 
@@ -716,54 +721,8 @@ const ogLocale = {
 };
 const allLangs = ["en", "pt", "es", "fr", "de", "ru"];
 
-const $$Astro$9 = createAstro("https://p3dr-dev.github.io");
-const $$LanguageSwitcher = createComponent(($$result, $$props, $$slots) => {
-  const Astro2 = $$result.createAstro($$Astro$9, $$props, $$slots);
-  Astro2.self = $$LanguageSwitcher;
-  const { lang } = Astro2.props;
-  const t = useTranslations(lang);
-  const { pathname } = Astro2.url;
-  const basePath = "/webutilio".replace(/\/+$/, "");
-  const logicalPath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || "/" : pathname;
-  const langLabels = { en: "EN", pt: "PT", es: "ES", fr: "FR", de: "DE", ru: "RU" };
-  const langNames = { en: "English", pt: "Português", es: "Español", fr: "Français", de: "Deutsch", ru: "Русский" };
-  const getTargetPath = (targetLang) => {
-    if (targetLang === lang) return "#";
-    const parts = logicalPath.split("/").filter(Boolean);
-    const currentLang = parts[0];
-    if (parts.length >= 3 && allLangs.includes(currentLang)) {
-      const currentSlug = parts[2];
-      const tool = tools.find((t2) => Object.values(t2.slugs).includes(currentSlug));
-      if (tool) {
-        return withBase(`/${targetLang}/${toolBasePath[targetLang]}/${tool.slugs[targetLang]}`);
-      }
-    }
-    if (parts.length === 2 && allLangs.includes(currentLang)) {
-      const isToolBase = Object.values(toolBasePath).includes(parts[1]);
-      if (isToolBase) {
-        return withBase(`/${targetLang}/${toolBasePath[targetLang]}/`);
-      }
-    }
-    if (parts.length === 2 && allLangs.includes(currentLang)) {
-      const slug = parts[1];
-      const pageKey = Object.keys(pageSlugs).find(
-        (key) => Object.values(pageSlugs[key]).includes(slug)
-      );
-      if (pageKey) {
-        return withBase(`/${targetLang}/${pageSlugs[pageKey][targetLang]}`);
-      }
-    }
-    if (parts.length >= 2 && parts[1] === "blog") {
-      return withBase(`/${targetLang}/blog${parts.length > 2 ? "/" + parts.slice(2).join("/") : ""}`);
-    }
-    const pathWithoutLang = allLangs.some((l) => logicalPath.startsWith(`/${l}`)) ? "/" + parts.slice(1).join("/") : logicalPath;
-    return withBase(`/${targetLang}${pathWithoutLang}`);
-  };
-  return renderTemplate`${maybeRenderHead()}<div class="flex items-center space-x-1 border border-gray-300 dark:border-gray-600 rounded-full p-1" role="group"${addAttribute(t("a11y.languageSelector"), "aria-label")}> ${allLangs.map((l) => renderTemplate`<a${addAttribute(getTargetPath(l), "href")}${addAttribute(`${t("a11y.switchTo")} ${langNames[l]}`, "aria-label")}${addAttribute(lang === l ? "page" : void 0, "aria-current")}${addAttribute([
-    "px-2 py-1 text-xs font-medium rounded-full transition-colors",
-    lang === l ? "bg-purple-500 text-white cursor-default" : "hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
-  ], "class:list")}> ${langLabels[l]} </a>`)} </div>`;
-}, "/home/runner/work/webutilio/webutilio/src/components/LanguageSwitcher.astro", void 0);
+const CONTENT_IMAGE_FLAG = "astroContentImageFlag";
+const IMAGE_IMPORT_PREFIX = "__ASTRO_IMAGE_";
 
 const VALID_INPUT_FORMATS = [
   "jpeg",
@@ -796,6 +755,536 @@ const DEFAULT_HASH_PROPS = [
   "position",
   "background"
 ];
+
+function imageSrcToImportId(imageSrc, filePath) {
+  imageSrc = removeBase(imageSrc, IMAGE_IMPORT_PREFIX);
+  if (isRemotePath(imageSrc)) {
+    return;
+  }
+  const ext = imageSrc.split(".").at(-1)?.toLowerCase();
+  if (!ext || !VALID_INPUT_FORMATS.includes(ext)) {
+    return;
+  }
+  const params = new URLSearchParams(CONTENT_IMAGE_FLAG);
+  if (filePath) {
+    params.set("importer", filePath);
+  }
+  return `${imageSrc}?${params.toString()}`;
+}
+
+class ImmutableDataStore {
+  _collections = /* @__PURE__ */ new Map();
+  constructor() {
+    this._collections = /* @__PURE__ */ new Map();
+  }
+  get(collectionName, key) {
+    return this._collections.get(collectionName)?.get(String(key));
+  }
+  entries(collectionName) {
+    const collection = this._collections.get(collectionName) ?? /* @__PURE__ */ new Map();
+    return [...collection.entries()];
+  }
+  values(collectionName) {
+    const collection = this._collections.get(collectionName) ?? /* @__PURE__ */ new Map();
+    return [...collection.values()];
+  }
+  keys(collectionName) {
+    const collection = this._collections.get(collectionName) ?? /* @__PURE__ */ new Map();
+    return [...collection.keys()];
+  }
+  has(collectionName, key) {
+    const collection = this._collections.get(collectionName);
+    if (collection) {
+      return collection.has(String(key));
+    }
+    return false;
+  }
+  hasCollection(collectionName) {
+    return this._collections.has(collectionName);
+  }
+  collections() {
+    return this._collections;
+  }
+  /**
+   * Attempts to load a DataStore from the virtual module.
+   * This only works in Vite.
+   */
+  static async fromModule() {
+    try {
+      const data = await import('./_astro_data-layer-content.DFok3xEM.js');
+      if (data.default instanceof Map) {
+        return ImmutableDataStore.fromMap(data.default);
+      }
+      const map = devalue.unflatten(data.default);
+      return ImmutableDataStore.fromMap(map);
+    } catch {
+    }
+    return new ImmutableDataStore();
+  }
+  static async fromMap(data) {
+    const store = new ImmutableDataStore();
+    store._collections = data;
+    return store;
+  }
+}
+function dataStoreSingleton() {
+  let instance = void 0;
+  return {
+    get: async () => {
+      if (!instance) {
+        instance = ImmutableDataStore.fromModule();
+      }
+      return instance;
+    },
+    set: (store) => {
+      instance = store;
+    }
+  };
+}
+const globalDataStore = dataStoreSingleton();
+
+const __vite_import_meta_env__ = {"ASSETS_PREFIX": undefined, "BASE_URL": "/webutilio", "DEV": false, "MODE": "production", "PROD": true, "SITE": "https://p3dr-dev.github.io", "SSR": true};
+function createCollectionToGlobResultMap({
+  globResult,
+  contentDir
+}) {
+  const collectionToGlobResultMap = {};
+  for (const key in globResult) {
+    const keyRelativeToContentDir = key.replace(new RegExp(`^${contentDir}`), "");
+    const segments = keyRelativeToContentDir.split("/");
+    if (segments.length <= 1) continue;
+    const collection = segments[0];
+    collectionToGlobResultMap[collection] ??= {};
+    collectionToGlobResultMap[collection][key] = globResult[key];
+  }
+  return collectionToGlobResultMap;
+}
+z.object({
+  tags: z.array(z.string()).optional(),
+  lastModified: z.date().optional()
+});
+function createGetCollection({
+  contentCollectionToEntryMap,
+  dataCollectionToEntryMap,
+  getRenderEntryImport,
+  cacheEntriesByCollection,
+  liveCollections
+}) {
+  return async function getCollection(collection, filter) {
+    if (collection in liveCollections) {
+      throw new AstroError({
+        ...UnknownContentCollectionError,
+        message: `Collection "${collection}" is a live collection. Use getLiveCollection() instead of getCollection().`
+      });
+    }
+    const hasFilter = typeof filter === "function";
+    const store = await globalDataStore.get();
+    let type;
+    if (collection in contentCollectionToEntryMap) {
+      type = "content";
+    } else if (collection in dataCollectionToEntryMap) {
+      type = "data";
+    } else if (store.hasCollection(collection)) {
+      const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
+      const result = [];
+      for (const rawEntry of store.values(collection)) {
+        const data = updateImageReferencesInData(rawEntry.data, rawEntry.filePath, imageAssetMap);
+        let entry = {
+          ...rawEntry,
+          data,
+          collection
+        };
+        if (entry.legacyId) {
+          entry = emulateLegacyEntry(entry);
+        }
+        if (hasFilter && !filter(entry)) {
+          continue;
+        }
+        result.push(entry);
+      }
+      return result;
+    } else {
+      console.warn(
+        `The collection ${JSON.stringify(
+          collection
+        )} does not exist or is empty. Please check your content config file for errors.`
+      );
+      return [];
+    }
+    const lazyImports = Object.values(
+      type === "content" ? contentCollectionToEntryMap[collection] : dataCollectionToEntryMap[collection]
+    );
+    let entries = [];
+    if (!Object.assign(__vite_import_meta_env__, { _: process.env._ })?.DEV && cacheEntriesByCollection.has(collection)) {
+      entries = cacheEntriesByCollection.get(collection);
+    } else {
+      const limit = pLimit(10);
+      entries = await Promise.all(
+        lazyImports.map(
+          (lazyImport) => limit(async () => {
+            const entry = await lazyImport();
+            return type === "content" ? {
+              id: entry.id,
+              slug: entry.slug,
+              body: entry.body,
+              collection: entry.collection,
+              data: entry.data,
+              async render() {
+                return render({
+                  collection: entry.collection,
+                  id: entry.id,
+                  renderEntryImport: await getRenderEntryImport(collection, entry.slug)
+                });
+              }
+            } : {
+              id: entry.id,
+              collection: entry.collection,
+              data: entry.data
+            };
+          })
+        )
+      );
+      cacheEntriesByCollection.set(collection, entries);
+    }
+    if (hasFilter) {
+      return entries.filter(filter);
+    } else {
+      return entries.slice();
+    }
+  };
+}
+function emulateLegacyEntry({ legacyId, ...entry }) {
+  const legacyEntry = {
+    ...entry,
+    id: legacyId,
+    slug: entry.id
+  };
+  return {
+    ...legacyEntry,
+    // Define separately so the render function isn't included in the object passed to `renderEntry()`
+    render: () => renderEntry(legacyEntry)
+  };
+}
+const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
+async function updateImageReferencesInBody(html, fileName) {
+  const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
+  const imageObjects = /* @__PURE__ */ new Map();
+  const { getImage } = await Promise.resolve().then(() => _astro_assets);
+  for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
+    try {
+      const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
+      let image;
+      if (URL.canParse(decodedImagePath.src)) {
+        image = await getImage(decodedImagePath);
+      } else {
+        const id = imageSrcToImportId(decodedImagePath.src, fileName);
+        const imported = imageAssetMap.get(id);
+        if (!id || imageObjects.has(id) || !imported) {
+          continue;
+        }
+        image = await getImage({ ...decodedImagePath, src: imported });
+      }
+      imageObjects.set(imagePath, image);
+    } catch {
+      throw new Error(`Failed to parse image reference: ${imagePath}`);
+    }
+  }
+  return html.replaceAll(CONTENT_LAYER_IMAGE_REGEX, (full, imagePath) => {
+    const image = imageObjects.get(imagePath);
+    if (!image) {
+      return full;
+    }
+    const { index, ...attributes } = image.attributes;
+    return Object.entries({
+      ...attributes,
+      src: image.src,
+      srcset: image.srcSet.attribute,
+      // This attribute is used by the toolbar audit
+      ...Object.assign(__vite_import_meta_env__, { _: process.env._ }).DEV ? { "data-image-component": "true" } : {}
+    }).map(([key, value]) => value ? `${key}="${escape(value)}"` : "").join(" ");
+  });
+}
+function updateImageReferencesInData(data, fileName, imageAssetMap) {
+  return new Traverse(data).map(function(ctx, val) {
+    if (typeof val === "string" && val.startsWith(IMAGE_IMPORT_PREFIX)) {
+      const src = val.replace(IMAGE_IMPORT_PREFIX, "");
+      const id = imageSrcToImportId(src, fileName);
+      if (!id) {
+        ctx.update(src);
+        return;
+      }
+      const imported = imageAssetMap?.get(id);
+      if (imported) {
+        ctx.update(imported);
+      } else {
+        ctx.update(src);
+      }
+    }
+  });
+}
+async function renderEntry(entry) {
+  if (!entry) {
+    throw new AstroError(RenderUndefinedEntryError);
+  }
+  if ("render" in entry && !("legacyId" in entry)) {
+    return entry.render();
+  }
+  if (entry.deferredRender) {
+    try {
+      const { default: contentModules } = await import('./content-modules.Dz-S_Wwv.js');
+      const renderEntryImport = contentModules.get(entry.filePath);
+      return render({
+        collection: "",
+        id: entry.id,
+        renderEntryImport
+      });
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  const html = entry?.rendered?.metadata?.imagePaths?.length && entry.filePath ? await updateImageReferencesInBody(entry.rendered.html, entry.filePath) : entry?.rendered?.html;
+  const Content = createComponent(() => renderTemplate`${unescapeHTML(html)}`);
+  return {
+    Content,
+    headings: entry?.rendered?.metadata?.headings ?? [],
+    remarkPluginFrontmatter: entry?.rendered?.metadata?.frontmatter ?? {}
+  };
+}
+async function render({
+  collection,
+  id,
+  renderEntryImport
+}) {
+  const UnexpectedRenderError = new AstroError({
+    ...UnknownContentCollectionError,
+    message: `Unexpected error while rendering ${String(collection)} → ${String(id)}.`
+  });
+  if (typeof renderEntryImport !== "function") throw UnexpectedRenderError;
+  const baseMod = await renderEntryImport();
+  if (baseMod == null || typeof baseMod !== "object") throw UnexpectedRenderError;
+  const { default: defaultMod } = baseMod;
+  if (isPropagatedAssetsModule(defaultMod)) {
+    const { collectedStyles, collectedLinks, collectedScripts, getMod } = defaultMod;
+    if (typeof getMod !== "function") throw UnexpectedRenderError;
+    const propagationMod = await getMod();
+    if (propagationMod == null || typeof propagationMod !== "object") throw UnexpectedRenderError;
+    const Content = createComponent({
+      factory(result, baseProps, slots) {
+        let styles = "", links = "", scripts = "";
+        if (Array.isArray(collectedStyles)) {
+          styles = collectedStyles.map((style) => {
+            return renderUniqueStylesheet(result, {
+              type: "inline",
+              content: style
+            });
+          }).join("");
+        }
+        if (Array.isArray(collectedLinks)) {
+          links = collectedLinks.map((link) => {
+            return renderUniqueStylesheet(result, {
+              type: "external",
+              src: isRemotePath(link) ? link : prependForwardSlash(link)
+            });
+          }).join("");
+        }
+        if (Array.isArray(collectedScripts)) {
+          scripts = collectedScripts.map((script) => renderScriptElement(script)).join("");
+        }
+        let props = baseProps;
+        if (id.endsWith("mdx")) {
+          props = {
+            components: propagationMod.components ?? {},
+            ...baseProps
+          };
+        }
+        return createHeadAndContent(
+          unescapeHTML(styles + links + scripts),
+          renderTemplate`${renderComponent(
+            result,
+            "Content",
+            propagationMod.Content,
+            props,
+            slots
+          )}`
+        );
+      },
+      propagation: "self"
+    });
+    return {
+      Content,
+      headings: propagationMod.getHeadings?.() ?? [],
+      remarkPluginFrontmatter: propagationMod.frontmatter ?? {}
+    };
+  } else if (baseMod.Content && typeof baseMod.Content === "function") {
+    return {
+      Content: baseMod.Content,
+      headings: baseMod.getHeadings?.() ?? [],
+      remarkPluginFrontmatter: baseMod.frontmatter ?? {}
+    };
+  } else {
+    throw UnexpectedRenderError;
+  }
+}
+function isPropagatedAssetsModule(module) {
+  return typeof module === "object" && module != null && "__astroPropagation" in module;
+}
+
+// astro-head-inject
+
+const liveCollections = {};
+
+const contentDir = '/src/content/';
+
+const contentEntryGlob = "";
+const contentCollectionToEntryMap = createCollectionToGlobResultMap({
+	globResult: contentEntryGlob,
+	contentDir,
+});
+
+const dataEntryGlob = "";
+const dataCollectionToEntryMap = createCollectionToGlobResultMap({
+	globResult: dataEntryGlob,
+	contentDir,
+});
+createCollectionToGlobResultMap({
+	globResult: { ...contentEntryGlob, ...dataEntryGlob },
+	contentDir,
+});
+
+let lookupMap = {};
+lookupMap = {};
+
+new Set(Object.keys(lookupMap));
+
+function createGlobLookup(glob) {
+	return async (collection, lookupId) => {
+		const filePath = lookupMap[collection]?.entries[lookupId];
+
+		if (!filePath) return undefined;
+		return glob[collection][filePath];
+	};
+}
+
+const renderEntryGlob = "";
+const collectionToRenderEntryMap = createCollectionToGlobResultMap({
+	globResult: renderEntryGlob,
+	contentDir,
+});
+
+const cacheEntriesByCollection = new Map();
+const getCollection = createGetCollection({
+	contentCollectionToEntryMap,
+	dataCollectionToEntryMap,
+	getRenderEntryImport: createGlobLookup(collectionToRenderEntryMap),
+	cacheEntriesByCollection,
+	liveCollections,
+});
+
+function estimateReadingTime(body) {
+  const wordsPerMinute = 200;
+  const words = body.trim().split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / wordsPerMinute));
+}
+function extractHeadings(body) {
+  const headings = [];
+  const regex = /^(#{2,3})\s+(.+)$/gm;
+  let match;
+  while ((match = regex.exec(body)) !== null) {
+    const depth = match[1].length;
+    const text = match[2].trim();
+    const slug = text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").trim();
+    headings.push({ depth, slug, text });
+  }
+  return headings;
+}
+
+function getReadingTime(body) {
+  return estimateReadingTime(body);
+}
+function getHeadings(body) {
+  return extractHeadings(body);
+}
+async function getBlogPosts(lang) {
+  const posts = await getCollection("blog");
+  const all = posts;
+  if (lang) {
+    return all.filter((p) => p.data.lang === lang);
+  }
+  return all;
+}
+async function renderBlogPost(post) {
+  return renderEntry(post);
+}
+async function getPostAlternates(post) {
+  const slug = getPostSlug(post);
+  const all = await getBlogPosts();
+  const alternates = {};
+  for (const p of all) {
+    if (getPostSlug(p) === slug) {
+      alternates[p.data.lang] = `/${p.data.lang}/blog/${slug}/`;
+    }
+  }
+  return alternates;
+}
+function getPostSlug(post) {
+  const parts = post.id.split("/");
+  return parts.length > 1 ? parts.slice(1).join("/") : post.id;
+}
+
+const $$Astro$9 = createAstro("https://p3dr-dev.github.io");
+const $$LanguageSwitcher = createComponent(async ($$result, $$props, $$slots) => {
+  const Astro2 = $$result.createAstro($$Astro$9, $$props, $$slots);
+  Astro2.self = $$LanguageSwitcher;
+  const { lang } = Astro2.props;
+  const t = useTranslations(lang);
+  const { pathname } = Astro2.url;
+  const basePath = "/webutilio".replace(/\/+$/, "");
+  const logicalPath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || "/" : pathname;
+  const logicalParts = logicalPath.split("/").filter(Boolean);
+  const blogPostSlug = logicalParts[1] === "blog" && logicalParts.length > 2 ? logicalParts.slice(2).join("/") : null;
+  const blogLangs = blogPostSlug ? new Set((await getBlogPosts()).filter((post) => getPostSlug(post) === blogPostSlug).map((post) => post.data.lang)) : null;
+  const langLabels = { en: "EN", pt: "PT", es: "ES", fr: "FR", de: "DE", ru: "RU" };
+  const langNames = { en: "English", pt: "Português", es: "Español", fr: "Français", de: "Deutsch", ru: "Русский" };
+  const getTargetPath = (targetLang) => {
+    if (targetLang === lang) return "#";
+    const parts = logicalPath.split("/").filter(Boolean);
+    const currentLang = parts[0];
+    if (parts.length >= 3 && allLangs.includes(currentLang)) {
+      const currentSlug = parts[2];
+      const tool = tools.find((t2) => Object.values(t2.slugs).includes(currentSlug));
+      if (tool) {
+        return withBase(`/${targetLang}/${toolBasePath[targetLang]}/${tool.slugs[targetLang]}`);
+      }
+    }
+    if (parts.length === 2 && allLangs.includes(currentLang)) {
+      const isToolBase = Object.values(toolBasePath).includes(parts[1]);
+      if (isToolBase) {
+        return withBase(`/${targetLang}/${toolBasePath[targetLang]}/`);
+      }
+    }
+    if (parts.length === 2 && allLangs.includes(currentLang)) {
+      const slug = parts[1];
+      const pageKey = Object.keys(pageSlugs).find(
+        (key) => Object.values(pageSlugs[key]).includes(slug)
+      );
+      if (pageKey) {
+        return withBase(`/${targetLang}/${pageSlugs[pageKey][targetLang]}`);
+      }
+    }
+    if (parts.length >= 2 && parts[1] === "blog") {
+      if (blogPostSlug && blogLangs && !blogLangs.has(targetLang)) {
+        return withBase(`/${targetLang}/blog`);
+      }
+      return withBase(`/${targetLang}/blog${parts.length > 2 ? "/" + parts.slice(2).join("/") : ""}`);
+    }
+    const pathWithoutLang = allLangs.some((l) => logicalPath.startsWith(`/${l}`)) ? "/" + parts.slice(1).join("/") : logicalPath;
+    return withBase(`/${targetLang}${pathWithoutLang}`);
+  };
+  return renderTemplate`${maybeRenderHead()}<div class="flex items-center space-x-1 border border-gray-300 dark:border-gray-600 rounded-full p-1" role="group"${addAttribute(t("a11y.languageSelector"), "aria-label")}> ${allLangs.map((l) => renderTemplate`<a${addAttribute(getTargetPath(l), "href")}${addAttribute(`${t("a11y.switchTo")} ${langNames[l]}`, "aria-label")}${addAttribute(lang === l ? "page" : void 0, "aria-current")}${addAttribute([
+    "px-2 py-1 text-xs font-medium rounded-full transition-colors",
+    lang === l ? "bg-purple-500 text-white cursor-default" : "hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
+  ], "class:list")}> ${langLabels[l]} </a>`)} </div>`;
+}, "/home/runner/work/webutilio/webutilio/src/components/LanguageSwitcher.astro", void 0);
 
 const DEFAULT_RESOLUTIONS = [
   640,
@@ -2232,7 +2721,7 @@ async function getConfiguredImageService() {
   if (!globalThis?.astroAsset?.imageService) {
     const { default: service } = await import(
       // @ts-expect-error
-      './sharp.D8yY-n2X.js'
+      './sharp.BMdn4MfN.js'
     ).catch((e) => {
       const error = new AstroError(InvalidImageService);
       error.cause = e;
@@ -2727,7 +3216,11 @@ const $$Layout = createComponent(($$result, $$props, $$slots) => {
     const tail = translatePageSlug(l);
     return absoluteUrl(`/${l}/${tail}${tail && trailingSlash ? trailingSlash : ""}`);
   };
-  const defaultAlternateUrl = () => alternates?.en ? absoluteUrl(alternates.en) : alternateUrl("en");
+  const defaultAlternateUrl = () => {
+    if (alternates?.en) return absoluteUrl(alternates.en);
+    const first = alternates ? Object.values(alternates)[0] : void 0;
+    return first ? absoluteUrl(first) : alternateUrl("en");
+  };
   const skipText = {
     en: "Skip to content",
     pt: "Pular para o conteúdo",
@@ -2773,7 +3266,7 @@ const $$Layout = createComponent(($$result, $$props, $$slots) => {
 					handleToggleClick();
 				}
 			});
-		})();</script><title>`, '</title><meta name="description"', '><meta name="keywords"', '><link rel="canonical"', '><meta property="og:title"', '><meta property="og:description"', '><meta property="og:type" content="website"><meta property="og:url"', '><meta property="og:image"', '><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt"', '><meta property="og:site_name" content="SLIT.IO"><meta property="og:locale"', '><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title"', '><meta name="twitter:description"', '><meta name="twitter:image"', '><meta name="twitter:site" content="@slitio">', '<link rel="alternate" hreflang="x-default"', ">", "", "", '</head> <body class="bg-gray-50 font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100"> <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-0 focus:left-0 focus:p-4 focus:bg-white focus:text-purple-600 focus:font-bold focus:ring-2 focus:ring-purple-500"> ', " </a> ", '  <main id="main-content" class="container mx-auto px-6 py-8 min-h-screen"> ', " </main> ", " ", " </body></html>"])), addAttribute(langLocale[lang], "lang"), addAttribute(withBase("/favicon.svg"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/static/images/slit_preto.png"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/manifest.json"), "href"), addAttribute(Astro2.generator, "content"), addAttribute(noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", "content"), defineScriptVars({ swPath: withBase("/sw.js") }), title, addAttribute(description, "content"), addAttribute(allKeywords, "content"), addAttribute(canonicalURL, "href"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(canonicalURL, "content"), addAttribute(absoluteUrl("/og-image.png"), "content"), addAttribute(title, "content"), addAttribute(ogLocale[lang], "content"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(absoluteUrl("/og-image.png"), "content"), allLangs.map((l) => renderTemplate`<link rel="alternate"${addAttribute(langLocale[l], "hreflang")}${addAttribute(alternateUrl(l), "href")}>`), addAttribute(defaultAlternateUrl(), "href"), renderComponent($$result, "VercelAnalytics", $$VercelAnalytics, {}), renderComponent($$result, "VercelSpeedInsights", $$VercelSpeedInsights, {}), renderHead(), skipText[lang], renderComponent($$result, "Header", $$Header, { "lang": lang }), renderSlot($$result, $$slots["default"]), renderComponent($$result, "Footer", $$Footer, { "lang": lang }), renderComponent($$result, "SupportFab", $$SupportFab, { "lang": lang }));
+		})();</script><title>`, '</title><meta name="description"', '><meta name="keywords"', '><link rel="canonical"', '><meta property="og:title"', '><meta property="og:description"', '><meta property="og:type" content="website"><meta property="og:url"', '><meta property="og:image"', '><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt"', '><meta property="og:site_name" content="SLIT.IO"><meta property="og:locale"', '><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title"', '><meta name="twitter:description"', '><meta name="twitter:image"', '><meta name="twitter:site" content="@slitio">', '<link rel="alternate" hreflang="x-default"', ">", "", "", '</head> <body class="bg-gray-50 font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100"> <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-0 focus:left-0 focus:p-4 focus:bg-white focus:text-purple-600 focus:font-bold focus:ring-2 focus:ring-purple-500"> ', " </a> ", '  <main id="main-content" class="container mx-auto px-6 py-8 min-h-screen"> ', " </main> ", " ", " </body></html>"])), addAttribute(langLocale[lang], "lang"), addAttribute(withBase("/favicon.svg"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/static/images/slit_preto.png"), "href"), addAttribute(withBase("/static/images/icon-192.png"), "href"), addAttribute(withBase("/manifest.json"), "href"), addAttribute(Astro2.generator, "content"), addAttribute(noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", "content"), defineScriptVars({ swPath: withBase("/sw.js") }), title, addAttribute(description, "content"), addAttribute(allKeywords, "content"), addAttribute(canonicalURL, "href"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(canonicalURL, "content"), addAttribute(absoluteUrl("/og-image.png"), "content"), addAttribute(title, "content"), addAttribute(ogLocale[lang], "content"), addAttribute(title, "content"), addAttribute(description, "content"), addAttribute(absoluteUrl("/og-image.png"), "content"), (alternates ? allLangs.filter((l) => alternates[l]) : allLangs).map((l) => renderTemplate`<link rel="alternate"${addAttribute(langLocale[l], "hreflang")}${addAttribute(alternateUrl(l), "href")}>`), addAttribute(defaultAlternateUrl(), "href"), renderComponent($$result, "VercelAnalytics", $$VercelAnalytics, {}), renderComponent($$result, "VercelSpeedInsights", $$VercelSpeedInsights, {}), renderHead(), skipText[lang], renderComponent($$result, "Header", $$Header, { "lang": lang }), renderSlot($$result, $$slots["default"]), renderComponent($$result, "Footer", $$Footer, { "lang": lang }), renderComponent($$result, "SupportFab", $$SupportFab, { "lang": lang }));
 }, "/home/runner/work/webutilio/webutilio/src/layouts/Layout.astro", void 0);
 
-export { $$Layout as $, DONATION_LINKS as D, VALID_INPUT_FORMATS as V, _astro_assets as _, tools as a, es as b, pt as c, de as d, en as e, fr as f, getStaticPaths as g, baseService as h, parseQuality as i, pageSlugs as p, ru as r, toolBasePath as t, useTranslations as u };
+export { $$Layout as $, DONATION_LINKS as D, tools as a, getReadingTime as b, getHeadings as c, de as d, getPostSlug as e, getPostAlternates as f, getStaticPaths as g, getBlogPosts as h, en as i, es as j, fr as k, pt as l, ru as m, baseService as n, parseQuality as o, pageSlugs as p, renderBlogPost as r, toolBasePath as t, useTranslations as u };
