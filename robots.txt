@@ -1,6 +1,4 @@
-# Permite que todos os robôs acessem todo o site.
 User-agent: *
-Disallow:
+Allow: /
 
-# Localização do Sitemap
-Sitemap: https://slitio.vercel.app/sitemap-index.xml
+Sitemap: https://p3dr-dev.github.io/webutilio/sitemap-index.xml
