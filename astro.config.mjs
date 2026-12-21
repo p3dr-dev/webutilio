@@ -20,7 +20,7 @@ export default defineConfig({
   base,
   prefetch: true,
   build: {
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'auto',
   },
   compressHTML: true,
   integrations: [
