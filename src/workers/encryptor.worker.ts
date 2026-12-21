@@ -1,3 +1,5 @@
+import { DEFAULT_ITERATIONS, packEncryptedPayload, parseEncryptedPayload } from '../utils/encryptionFormat';
+
 self.onmessage = async (e) => {
   const { file, password, mode } = e.data;
 
@@ -14,12 +16,12 @@ self.onmessage = async (e) => {
       );
     };
 
-    const deriveEncryptionKey = async (passwordKey: CryptoKey, salt: Uint8Array): Promise<CryptoKey> => {
+    const deriveEncryptionKey = async (passwordKey: CryptoKey, salt: Uint8Array, iterations: number): Promise<CryptoKey> => {
       return await crypto.subtle.deriveKey(
         {
           name: 'PBKDF2',
           salt: salt,
-          iterations: 100000,
+          iterations,
           hash: 'SHA-256',
         },
         passwordKey,
@@ -35,7 +37,7 @@ self.onmessage = async (e) => {
       const fileBuffer = await file.arrayBuffer();
 
       const passwordKey = await getPasswordKey(password);
-      const encryptionKey = await deriveEncryptionKey(passwordKey, salt);
+      const encryptionKey = await deriveEncryptionKey(passwordKey, salt, DEFAULT_ITERATIONS);
 
       const encryptedData = await crypto.subtle.encrypt(
         { name: 'AES-GCM', iv: iv },
@@ -43,29 +45,26 @@ self.onmessage = async (e) => {
         fileBuffer
       );
 
-      const encryptedBytes = new Uint8Array(encryptedData);
-      const resultBuffer = new Uint8Array(salt.length + iv.length + encryptedBytes.length);
-      resultBuffer.set(salt, 0);
-      resultBuffer.set(iv, salt.length);
-      resultBuffer.set(encryptedBytes, salt.length + iv.length);
+      const resultBuffer = packEncryptedPayload({
+        salt,
+        iv,
+        iterations: DEFAULT_ITERATIONS,
+        ciphertext: new Uint8Array(encryptedData),
+      });
 
       const blob = new Blob([resultBuffer], { type: 'application/octet-stream' });
       self.postMessage({ type: 'result', blob, fileName: `${file.name}.enc` });
     } else {
       const fileBuffer = await file.arrayBuffer();
-      const bytes = new Uint8Array(fileBuffer);
-
-      const salt = bytes.slice(0, 16);
-      const iv = bytes.slice(16, 28);
-      const encryptedData = bytes.slice(28);
+      const { salt, iv, iterations, ciphertext } = parseEncryptedPayload(new Uint8Array(fileBuffer));
 
       const passwordKey = await getPasswordKey(password);
-      const decryptionKey = await deriveEncryptionKey(passwordKey, salt);
+      const decryptionKey = await deriveEncryptionKey(passwordKey, salt, iterations);
 
       const decryptedData = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: iv },
+        { name: 'AES-GCM', iv },
         decryptionKey,
-        encryptedData
+        ciphertext
       );
 
       const blob = new Blob([decryptedData], { type: 'application/octet-stream' });

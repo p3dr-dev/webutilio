@@ -5,6 +5,13 @@ All notable changes to SLIT.IO will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Versioned encrypted-file header ("SLIT1") with 600k PBKDF2-SHA-256 iterations; legacy 100k files still decrypt
+- EXIF Extractor can download a metadata-free copy of the image
+- Tool pages link to related blog guides (ToolGuides)
+- AdSense integration gated by PUBLIC_ADSENSE_CLIENT, plus ads.txt
+- Blog RSS feed per language and automatic related posts
+- PT/EN guides for the main tools (JSON, QR, hash, timestamp, regex, diff, UUID, EXIF, Base64, image resize, file encryption, passwords, JWT, word counter)
+- SearchAction structured data and shareable search URLs (?q=)
 - MIT License
 - CONTRIBUTING.md with full contribution guide
 - GitHub Actions CI (lint + check + build)
