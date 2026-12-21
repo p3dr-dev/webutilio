@@ -706,7 +706,9 @@
       "altPreview": "Vista previa de la foto",
       "errorParsing": "Error al procesar datos EXIF",
       "showAllTags": "Mostrar todas las etiquetas",
-      "hideAllTags": "Ocultar etiquetas"
+      "hideAllTags": "Ocultar etiquetas",
+      "downloadClean": "Descargar sin metadatos",
+      "cleanDownloaded": "Imagen limpia descargada"
     },
     "loading": {
       "message": "Cargando herramienta...",

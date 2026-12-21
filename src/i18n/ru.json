@@ -706,7 +706,9 @@
       "altPreview": "Предпросмотр фотографии",
       "errorParsing": "Ошибка чтения данных EXIF",
       "showAllTags": "Показать все теги",
-      "hideAllTags": "Скрыть теги"
+      "hideAllTags": "Скрыть теги",
+      "downloadClean": "Скачать без метаданных",
+      "cleanDownloaded": "Изображение без метаданных скачано"
     },
     "loading": {
       "message": "Загрузка инструмента...",

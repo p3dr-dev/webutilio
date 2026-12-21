@@ -34,6 +34,7 @@ Reading happens in your browser - no photo is sent to a server, which matters pr
 
 ## How to remove the metadata
 
+- **Right in the tool**: after inspecting, click **Download without metadata** - it re-encodes the image and produces a copy with no EXIF/GPS (PNG stays PNG; other formats become high-quality JPG).
 - **Before sharing**: export/rewrite the image in an editor (GIMP, Photoshop, Paint.NET, phone apps). Re-encoding usually drops EXIF.
 - **Social networks**: some strip it, some don't - never rely on that as a guarantee.
 - **Marketplaces and email**: treat the photo as if the EXIF were public.

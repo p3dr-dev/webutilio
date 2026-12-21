@@ -706,7 +706,9 @@
       "altPreview": "Fotovorschau",
       "errorParsing": "Fehler beim Lesen der EXIF-Daten",
       "showAllTags": "Alle Rohdaten anzeigen",
-      "hideAllTags": "Rohdaten ausblenden"
+      "hideAllTags": "Rohdaten ausblenden",
+      "downloadClean": "Ohne Metadaten herunterladen",
+      "cleanDownloaded": "Bereinigtes Bild heruntergeladen"
     },
     "loading": {
       "message": "Werkzeug wird geladen...",

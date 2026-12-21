@@ -34,6 +34,7 @@ A leitura acontece no seu navegador - nenhuma foto é enviada para servidor, o q
 
 ## Como remover os metadados
 
+- **Direto na ferramenta**: depois de inspecionar, clique em **Baixar sem metadados** - ela reencoda a imagem e gera uma cópia sem EXIF/GPS (PNG continua PNG; os demais formatos viram JPG de alta qualidade).
 - **Antes de compartilhar**: exporte/reescreva a imagem em um editor (GIMP, Photoshop, Paint.NET, apps de celular). Reencodar geralmente descarta o EXIF.
 - **Redes sociais**: algumas removem, outras não - nunca confie nisso como garantia.
 - **Marketplace e e-mail**: trate a foto como se o EXIF fosse público.

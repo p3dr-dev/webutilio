@@ -706,7 +706,9 @@
       "altPreview": "Aperçu de la photo",
       "errorParsing": "Erreur lors de l'analyse des données EXIF",
       "showAllTags": "Afficher toutes les balises",
-      "hideAllTags": "Masquer les balises"
+      "hideAllTags": "Masquer les balises",
+      "downloadClean": "Télécharger sans métadonnées",
+      "cleanDownloaded": "Image nettoyée téléchargée"
     },
     "loading": {
       "message": "Chargement de l'outil...",

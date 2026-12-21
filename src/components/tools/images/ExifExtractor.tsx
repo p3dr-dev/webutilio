@@ -4,6 +4,7 @@ import { useTranslations } from '../../../i18n/utils';
 import type { Language } from "../../../data/tools";
 import { useToast } from '../../Toast';
 import LoadingSpinner from '../common/LoadingSpinner';
+import { getCleanImageTarget } from '../../../utils/imageClean';
 
 const EXIF_DISPLAY_KEYS = new Set([
   'Make', 'Model', 'Software', 'DateTimeOriginal',
@@ -19,6 +20,7 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
   const [exifData, setExifData] = useState<Record<string, unknown> | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [showAllTags, setShowAllTags] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -36,6 +38,7 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
     setExifData(null);
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     setImageUrl(URL.createObjectURL(file));
+    setSelectedFile(file);
 
     // EXIF tags that indicate the file actually has EXIF data vs a generic answer
     const hasExifTags = (data: Record<string, unknown> | null): boolean => {
@@ -109,6 +112,60 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
     }
   };
 
+  // Re-encode the image through a canvas: the resulting file has no EXIF/GPS.
+  const handleDownloadClean = async () => {
+    if (!selectedFile) return;
+    const objectUrl = URL.createObjectURL(selectedFile);
+    try {
+      let draw: CanvasImageSource;
+      let width = 0;
+      let height = 0;
+      let bitmap: ImageBitmap | null = null;
+      try {
+        bitmap = await createImageBitmap(selectedFile, { imageOrientation: 'from-image' });
+        draw = bitmap;
+        width = bitmap.width;
+        height = bitmap.height;
+      } catch {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = objectUrl;
+        });
+        draw = img;
+        width = img.naturalWidth;
+        height = img.naturalHeight;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('canvas unavailable');
+      ctx.drawImage(draw, 0, 0);
+      bitmap?.close();
+
+      const target = getCleanImageTarget(selectedFile.name, selectedFile.type);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, target.mime, 0.95)
+      );
+      if (!blob) throw new Error('blob unavailable');
+
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = target.fileName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      showToast(t('components.exifExtractor.cleanDownloaded'), 'success');
+    } catch {
+      showToast(t('components.exifExtractor.errorParsing'), 'error');
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  };
+
   const InfoItem = ({ label, value }: { label: string; value: string | number | boolean | null | undefined }) => (
     value != null ? (
       <div className="flex flex-col border-b border-gray-100 py-2 dark:border-gray-700">
@@ -149,6 +206,15 @@ const ExifExtractor: React.FC<{ lang: Language }> = ({ lang }) => {
               </div>
             )}
           </button>
+
+          {selectedFile && (
+            <button
+              onClick={handleDownloadClean}
+              className="mt-3 w-full bg-purple-600 text-white text-sm font-bold py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors"
+            >
+              {t('components.exifExtractor.downloadClean')}
+            </button>
+          )}
         </div>
 
         <div className="w-full md:w-2/3">

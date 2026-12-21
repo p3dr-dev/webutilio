@@ -706,7 +706,9 @@
       "altPreview": "Photo preview",
       "errorParsing": "Error parsing EXIF data",
       "showAllTags": "Show all raw tags",
-      "hideAllTags": "Hide raw tags"
+      "hideAllTags": "Hide raw tags",
+      "downloadClean": "Download without metadata",
+      "cleanDownloaded": "Clean image downloaded"
     },
     "loading": {
       "message": "Loading tool...",
