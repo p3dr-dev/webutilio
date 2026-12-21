@@ -64,6 +64,23 @@ export async function getPostAlternates(post: BlogPost): Promise<Partial<Record<
   return alternates;
 }
 
+
+/**
+ * Posts in the same language that share tags with the given post, most
+ * relevant first. Used for internal linking between blog articles.
+ */
+export async function getRelatedPosts(post: BlogPost, limit = 3): Promise<BlogPost[]> {
+  const all = await getBlogPosts(post.data.lang);
+  const slug = getPostSlug(post);
+  return all
+    .filter((p) => getPostSlug(p) !== slug)
+    .map((p) => ({ post: p, score: p.data.tags.filter((tag) => post.data.tags.includes(tag)).length }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.post);
+}
+
 export function getPostSlug(post: BlogPost): string {
   const parts = post.id.split('/');
   return parts.length > 1 ? parts.slice(1).join('/') : post.id;

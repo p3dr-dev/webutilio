@@ -1,0 +1,44 @@
+---
+import type { BlogPost } from '../lib/blog';
+import { getPostSlug, getRelatedPosts } from '../lib/blog';
+import type { Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  post: BlogPost;
+  lang: Language;
+}
+
+const { post, lang } = Astro.props;
+const related = await getRelatedPosts(post);
+
+const heading: Record<Language, string> = {
+  pt: 'Leia também',
+  en: 'Read next',
+  es: 'Lee también',
+  fr: 'À lire aussi',
+  de: 'Auch lesen',
+  ru: 'Читайте также',
+};
+---
+
+{related.length > 0 && (
+  <section class="mt-12">
+    <h2 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">{heading[lang]}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {related.map((item) => (
+        <a
+          href={withBase(`/${item.data.lang}/blog/${getPostSlug(item)}/`)}
+          class="block p-5 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl hover:shadow-md hover:border-purple-200 dark:hover:border-purple-900/50 transition-all"
+        >
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            {item.data.tags.slice(0, 2).map((tag: string) => (
+              <span class="text-[11px] px-2 py-0.5 bg-purple-50 text-purple-700 rounded-full dark:bg-purple-900/30 dark:text-purple-300">{tag}</span>
+            ))}
+          </div>
+          <h3 class="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-snug">{item.data.title}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

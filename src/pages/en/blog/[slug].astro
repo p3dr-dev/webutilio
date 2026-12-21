@@ -4,6 +4,7 @@ import { getBlogPosts, renderBlogPost, getPostSlug, getPostAlternates } from '..
 import type { BlogPost } from '../../../lib/blog';
 import { useTranslations } from '../../../i18n/utils';
 import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
+import RelatedPosts from '../../../components/RelatedPosts.astro';
 import { getReadingTime, getHeadings } from '../../../lib/blog';
 import { withBase, absoluteUrl } from '../../../lib/urls';
 
@@ -67,6 +68,7 @@ const alternates = await getPostAlternates(post);
         {t('site.allTools')}
       </a>
     </div>
+    <RelatedPosts post={post} lang={lang} />
 
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
       <a href={withBase("/en/blog")} class="text-purple-600 hover:text-purple-700 font-bold">
