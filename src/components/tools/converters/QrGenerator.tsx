@@ -19,9 +19,22 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
     security: 'WPA',
   });
   const [vcard, setVcard] = useState({ name: '', phone: '', email: '', org: '' });
+  const [pix, setPix] = useState({ key: '', name: '', city: '', amount: '', txid: '' });
   const [qrUrl, setQrUrl] = useState<string | null>(null);
 
-  const payload = buildQrPayload({ template, text, wifi, vcard });
+  const payload = buildQrPayload({
+    template,
+    text,
+    wifi,
+    vcard,
+    pix: {
+      key: pix.key,
+      name: pix.name,
+      city: pix.city,
+      amount: pix.amount ? Number(pix.amount.replace(',', '.')) : undefined,
+      txid: pix.txid || undefined,
+    },
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -61,6 +74,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
     { id: 'text', label: t('components.qrGenerator.templateText') },
     { id: 'wifi', label: t('components.qrGenerator.templateWifi') },
     { id: 'vcard', label: t('components.qrGenerator.templateVcard') },
+    { id: 'pix', label: t('components.qrGenerator.templatePix') },
   ];
 
   return (
@@ -140,6 +154,31 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
           <div>
             <label htmlFor="qr-vcard-org" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.vcardOrg')}</label>
             <input id="qr-vcard-org" type="text" className={fieldClass} value={vcard.org} onChange={(e) => setVcard({ ...vcard, org: e.target.value })} />
+          </div>
+        </div>
+      )}
+
+      {template === 'pix' && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <div className="sm:col-span-2">
+            <label htmlFor="qr-pix-key" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.pixKey')}</label>
+            <input id="qr-pix-key" type="text" className={fieldClass} value={pix.key} onChange={(e) => setPix({ ...pix, key: e.target.value })} placeholder="email, telefone, CPF/CNPJ ou chave aleatória" />
+          </div>
+          <div>
+            <label htmlFor="qr-pix-name" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.pixName')}</label>
+            <input id="qr-pix-name" type="text" className={fieldClass} value={pix.name} onChange={(e) => setPix({ ...pix, name: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="qr-pix-city" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.pixCity')}</label>
+            <input id="qr-pix-city" type="text" className={fieldClass} value={pix.city} onChange={(e) => setPix({ ...pix, city: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="qr-pix-amount" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.pixAmount')}</label>
+            <input id="qr-pix-amount" type="text" inputMode="decimal" className={fieldClass} value={pix.amount} onChange={(e) => setPix({ ...pix, amount: e.target.value })} />
+          </div>
+          <div>
+            <label htmlFor="qr-pix-txid" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">{t('components.qrGenerator.pixTxid')}</label>
+            <input id="qr-pix-txid" type="text" className={fieldClass} value={pix.txid} onChange={(e) => setPix({ ...pix, txid: e.target.value })} />
           </div>
         </div>
       )}

@@ -1042,6 +1042,13 @@
       "vcardPhone": "Телефон",
       "vcardEmail": "Эл. почта",
       "vcardOrg": "Компания (необязательно)"
+,
+      "templatePix": "Pix (Бразилия)",
+      "pixKey": "Ключ Pix",
+      "pixName": "Имя получателя",
+      "pixCity": "Город",
+      "pixAmount": "Сумма (необязательно)",
+      "pixTxid": "Идентификатор (txid)"
     },
     "exifExtractor": {
       "selectImage": "Выбрать фотографию",

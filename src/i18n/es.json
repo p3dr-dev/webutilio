@@ -1042,6 +1042,13 @@
       "vcardPhone": "Teléfono",
       "vcardEmail": "Correo",
       "vcardOrg": "Empresa (opcional)"
+,
+      "templatePix": "Pix (Brasil)",
+      "pixKey": "Clave Pix",
+      "pixName": "Nombre del receptor",
+      "pixCity": "Ciudad",
+      "pixAmount": "Valor (opcional)",
+      "pixTxid": "Identificador (txid)"
     },
     "exifExtractor": {
       "selectImage": "Seleccionar Foto",

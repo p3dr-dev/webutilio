@@ -25,6 +25,7 @@ Everything is generated in your browser: the link never touches a server.
 ## What to put in each kind of QR code
 
 - **Links:** use the final URL, including `https://`, and shorten it if it is very long. The more text, the denser (and harder to read) the code.
+- **Pix (Brazil):** the Pix QR is a specific EMV payload with a CRC16 checksum - the SLIT.IO generator builds the correct BR Code in the Pix tab.
 - **Wi-Fi:** the format is `WIFI:T:WPA;S:networkName;P:password;;` — handy for guests. The generator builds that payload for you (Wi-Fi tab).
 - **Business card:** `BEGIN:VCARD ... END:VCARD` with name, phone and email.
 - **Text:** great for quick notes and slides.

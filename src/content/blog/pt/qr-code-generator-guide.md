@@ -25,7 +25,7 @@ Tudo é gerado no navegador: o link não passa por servidor nenhum.
 ## O que colocar em cada tipo de QR code
 
 - **Links:** use a URL final, com `https://`, e encurte se for muito longa. QR codes ficam mais densos (e difíceis de ler) quanto mais texto carregam.
-- **Pix:** o "QR code Pix" é um payload EMV específico, gerado pelo app do banco ou por uma ferramenta compatível. Um QR code comum com a chave Pix em texto não funciona como cobrança.
+- **Pix:** o "QR code Pix" é um payload EMV específico, gerado pelo app do banco ou por uma ferramenta compatível. Um QR code comum com a chave Pix em texto não funciona como cobrança - o gerador do SLIT.IO monta o BR Code correto (com CRC16) na aba Pix.
 - **Wi-Fi:** o formato é `WIFI:T:WPA;S:nomeDaRede;P:senha;;` — útil para visitantes. O gerador já monta esse payload para você (aba Wi-Fi).
 - **Cartão de visita:** `BEGIN:VCARD ... END:VCARD` com nome, telefone e e-mail.
 - **Texto:** ideal para anotações rápidas e apresentações.
