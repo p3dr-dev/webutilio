@@ -1027,6 +1027,21 @@
       "download": "Скачать QR-код",
       "error": "Ошибка генерации QR-кода",
       "preview": "Предпросмотр QR-кода"
+,
+      "templateLabel": "Тип QR-кода",
+      "templateText": "Текст или URL",
+      "templateWifi": "Wi-Fi",
+      "templateVcard": "Контакт (vCard)",
+      "wifiSsid": "Имя сети (SSID)",
+      "wifiPassword": "Пароль",
+      "wifiSecurity": "Защита",
+      "securityWpa": "WPA/WPA2",
+      "securityWep": "WEP",
+      "securityOpen": "Без пароля",
+      "vcardName": "Имя",
+      "vcardPhone": "Телефон",
+      "vcardEmail": "Эл. почта",
+      "vcardOrg": "Компания (необязательно)"
     },
     "exifExtractor": {
       "selectImage": "Выбрать фотографию",

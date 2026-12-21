@@ -1027,6 +1027,21 @@
       "download": "Baixar QR Code",
       "error": "Erro ao gerar QR Code",
       "preview": "Pré-visualização do QR Code"
+,
+      "templateLabel": "Tipo de QR Code",
+      "templateText": "Texto ou URL",
+      "templateWifi": "Wi-Fi",
+      "templateVcard": "Contato (vCard)",
+      "wifiSsid": "Nome da rede (SSID)",
+      "wifiPassword": "Senha",
+      "wifiSecurity": "Segurança",
+      "securityWpa": "WPA/WPA2",
+      "securityWep": "WEP",
+      "securityOpen": "Sem senha",
+      "vcardName": "Nome",
+      "vcardPhone": "Telefone",
+      "vcardEmail": "E-mail",
+      "vcardOrg": "Empresa (opcional)"
     },
     "exifExtractor": {
       "selectImage": "Selecionar Foto",

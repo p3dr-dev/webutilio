@@ -1027,6 +1027,21 @@
       "download": "Descargar Código QR",
       "error": "Error al generar el Código QR",
       "preview": "Vista Previa del Código QR"
+,
+      "templateLabel": "Tipo de código QR",
+      "templateText": "Texto o URL",
+      "templateWifi": "Wi-Fi",
+      "templateVcard": "Contacto (vCard)",
+      "wifiSsid": "Nombre de la red (SSID)",
+      "wifiPassword": "Contraseña",
+      "wifiSecurity": "Seguridad",
+      "securityWpa": "WPA/WPA2",
+      "securityWep": "WEP",
+      "securityOpen": "Sin contraseña",
+      "vcardName": "Nombre",
+      "vcardPhone": "Teléfono",
+      "vcardEmail": "Correo",
+      "vcardOrg": "Empresa (opcional)"
     },
     "exifExtractor": {
       "selectImage": "Seleccionar Foto",

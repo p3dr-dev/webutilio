@@ -1027,6 +1027,21 @@
       "download": "Download QR Code",
       "error": "Error generating QR Code",
       "preview": "QR Code Preview"
+,
+      "templateLabel": "QR Code type",
+      "templateText": "Text or URL",
+      "templateWifi": "Wi-Fi",
+      "templateVcard": "Contact (vCard)",
+      "wifiSsid": "Network name (SSID)",
+      "wifiPassword": "Password",
+      "wifiSecurity": "Security",
+      "securityWpa": "WPA/WPA2",
+      "securityWep": "WEP",
+      "securityOpen": "Open (no password)",
+      "vcardName": "Name",
+      "vcardPhone": "Phone",
+      "vcardEmail": "Email",
+      "vcardOrg": "Company (optional)"
     },
     "exifExtractor": {
       "selectImage": "Select Photo",
