@@ -76,11 +76,11 @@ const getTargetPath = (targetLang: LangCode): string => {
   {allLangs.map((l) => (
     <a
       href={getTargetPath(l)}
-      aria-label={`${t('a11y.switchTo')} ${langNames[l]}`}
+      aria-label={`${langNames[l]} (${langLabels[l]})`}
       aria-current={lang === l ? 'page' : undefined}
       class:list={[
         "px-2 py-1 text-xs font-medium rounded-full transition-colors",
-        lang === l ? 'bg-purple-500 text-white cursor-default' : 'hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400'
+        lang === l ? 'bg-purple-600 text-white cursor-default' : 'hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400'
       ]}
     >
       {langLabels[l]}
