@@ -6,6 +6,7 @@ import RecentTools from '../../components/RecentTools';
 import HomeSearch from '../../components/HomeSearch';
 import { useTranslations, getStaticPaths as getLangStaticPaths } from '../../i18n/utils';
 import { pageSlugs } from '../../lib/slugs';
+import { withBase, absoluteUrl } from '../../lib/urls';
 
 export const getStaticPaths = getLangStaticPaths;
 
@@ -18,7 +19,7 @@ const t = useTranslations(lang);
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "SLIT.IO",
-    "url": `https://slitio.vercel.app/${lang}/`,
+    "url": absoluteUrl(`/${lang}/`),
     "description": t('site.description')
   })} />
 
@@ -26,8 +27,8 @@ const t = useTranslations(lang);
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "SLIT.IO",
-    "url": "https://slitio.vercel.app",
-    "logo": "https://slitio.vercel.app/static/images/slit_preto.png",
+    "url": absoluteUrl('/'),
+    "logo": absoluteUrl('/static/images/slit_preto.png'),
     "sameAs": [
       "https://github.com/p3dr-dev/webutilio"
     ]
@@ -66,7 +67,7 @@ const t = useTranslations(lang);
     noResultsText={t('home.noResults')} 
     clearText={t('search.clear')} 
     lang={lang}
-    feedbackUrl={`/${lang}/${pageSlugs.feedback[lang]}`}
+    feedbackUrl={withBase(`/${lang}/${pageSlugs.feedback[lang]}`)}
     noResultsFeedbackText={t('search.suggestTool')}
   />
 
@@ -91,7 +92,7 @@ const t = useTranslations(lang);
         </div>
         <h2 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">{t('homepage.feedbackTitle')}</h2>
         <p class="text-gray-600 dark:text-gray-400 mb-6">{t('homepage.feedbackDesc')}</p>
-        <a href={`/${lang}/${pageSlugs.feedback[lang]}`} class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 transition-colors shadow-md hover:shadow-lg">
+        <a href={withBase(`/${lang}/${pageSlugs.feedback[lang]}`)} class="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 transition-colors shadow-md hover:shadow-lg">
           {t('homepage.feedbackCta')}
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

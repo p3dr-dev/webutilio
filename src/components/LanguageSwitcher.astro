@@ -2,10 +2,13 @@
 import { tools } from '../data/tools';
 import { useTranslations } from '../i18n/utils';
 import { pageSlugs, toolBasePath, allLangs, type Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { pathname } = Astro.url;
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const logicalPath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || '/' : pathname;
 
 type LangCode = Language;
 
@@ -15,7 +18,7 @@ const langNames: Record<LangCode, string> = { en: 'English', pt: 'Português', e
 const getTargetPath = (targetLang: LangCode): string => {
   if (targetLang === lang) return '#';
 
-  const parts = pathname.split('/').filter(Boolean);
+  const parts = logicalPath.split('/').filter(Boolean);
   const currentLang = parts[0] as LangCode;
 
   // Tool page: [lang]/[toolsBase]/[slug]
@@ -23,28 +26,31 @@ const getTargetPath = (targetLang: LangCode): string => {
     const currentSlug = parts[2];
     const tool = tools.find(t => (Object.values(t.slugs) as string[]).includes(currentSlug));
     if (tool) {
-      return `/${targetLang}/${toolBasePath[targetLang]}/${tool.slugs[targetLang]}`;
+      return withBase(`/${targetLang}/${toolBasePath[targetLang]}/${tool.slugs[targetLang]}`);
     }
   }
 
-  // Static page: [lang]/[slug]
+  // Static page: [lang]/[slug] (the slug differs per language)
   if (parts.length === 2 && allLangs.includes(currentLang)) {
     const slug = parts[1];
-    if (pageSlugs[slug]) {
-      return `/${targetLang}/${pageSlugs[slug as keyof typeof pageSlugs][targetLang]}`;
+    const pageKey = (Object.keys(pageSlugs) as Array<keyof typeof pageSlugs>).find(
+      key => Object.values(pageSlugs[key]).includes(slug)
+    );
+    if (pageKey) {
+      return withBase(`/${targetLang}/${pageSlugs[pageKey][targetLang]}`);
     }
   }
 
   // Blog pages: /{lang}/blog(/...)
   if (parts.length >= 2 && parts[1] === 'blog') {
-    return `/${targetLang}/blog${parts.length > 2 ? '/' + parts.slice(2).join('/') : ''}`;
+    return withBase(`/${targetLang}/blog${parts.length > 2 ? '/' + parts.slice(2).join('/') : ''}`);
   }
 
   // Fallback: strip current lang prefix, prepend target
-  const pathWithoutLang = allLangs.some(l => pathname.startsWith(`/${l}`))
+  const pathWithoutLang = allLangs.some(l => logicalPath.startsWith(`/${l}`))
     ? '/' + parts.slice(1).join('/')
-    : pathname;
-  return `/${targetLang}${pathWithoutLang}`;
+    : logicalPath;
+  return withBase(`/${targetLang}${pathWithoutLang}`);
 };
 ---
 

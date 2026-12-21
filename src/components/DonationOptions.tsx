@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslations } from '../i18n/utils';
 import { DONATION_LINKS } from '../lib/donations';
+import { withBase } from '../lib/urls';
 
 interface DonationOptionsProps {
   lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru';
@@ -48,7 +49,7 @@ const DonationOptions: React.FC<DonationOptionsProps> = ({ lang }) => {
           <p className="text-gray-600 dark:text-gray-300 mb-6 text-sm">{t('donation.description')}</p>
           
           <div className="bg-white p-2 rounded-xl shadow-inner border border-gray-200 mb-6">
-            <img src="/static/images/pix_qrcode.png" alt={t('donation.qrCodeAlt')} className="w-48 h-48 rounded-lg" />
+            <img src={withBase("/static/images/pix_qrcode.png")} alt={t('donation.qrCodeAlt')} className="w-48 h-48 rounded-lg" />
           </div>
           
           <div className="w-full relative">

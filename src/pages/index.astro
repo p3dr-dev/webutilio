@@ -1,5 +1,7 @@
 ---
 // Redirecionamento via vercel.json (Edge) + fallback JS
+import { absoluteUrl, withBase } from '../lib/urls';
+const redirectBase = withBase('/');
 ---
 <!DOCTYPE html>
 <html lang="pt">
@@ -8,8 +10,8 @@
     <title>SLIT.IO - Ferramentas Online Rápidas e Privadas</title>
     <meta name="description" content="Coleção de utilitários web que rodam direto no navegador. Rápidos, seguros e privados." />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="https://slitio.vercel.app/" />
-    <script is:inline>
+    <link rel="canonical" href={absoluteUrl('/')} />
+    <script is:inline define:vars={{ redirectBase }}>
         const userLang = navigator.language || navigator.userLanguage;
         const lang = userLang.toLowerCase().startsWith('en') ? 'en'
           : userLang.toLowerCase().startsWith('es') ? 'es'
@@ -17,7 +19,7 @@
           : userLang.toLowerCase().startsWith('de') ? 'de'
           : userLang.toLowerCase().startsWith('ru') ? 'ru'
           : 'pt';
-        window.location.replace(`/${lang}/`);
+        window.location.replace(`${redirectBase}${lang}/`);
     </script>
 </head>
 <body style="background: #f9fafb;"></body>

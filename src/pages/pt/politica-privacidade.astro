@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { useTranslations } from '../../i18n/utils';
+import { absoluteUrl } from '../../lib/urls';
 
 const lang = 'pt';
 const t = useTranslations(lang);
@@ -12,7 +13,7 @@ const t = useTranslations(lang);
     "@type": "WebPage",
     "name": t('privacyPage.title'),
     "description": t('privacyPage.description'),
-    "url": "https://slitio.vercel.app/pt/politica-privacidade"
+    "url": absoluteUrl('/pt/politica-privacidade')
   })} />
 
   <article class="max-w-3xl mx-auto py-12 px-6">

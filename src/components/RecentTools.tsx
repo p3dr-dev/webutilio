@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { tools, type Language } from '../data/tools';
 import { useTranslations } from '../i18n/utils';
 import { toolBasePath } from '../lib/slugs';
+import { withBase } from '../lib/urls';
 
 // Helper to get tool by id
 const getToolById = (id: string) => tools.find(t => t.id === id);
@@ -42,7 +43,7 @@ const RecentTools: React.FC<{ lang: Language }> = ({ lang }) => {
           return (
             <a
               key={id}
-              href={`/${lang}/${basePath}/${slug}`}
+              href={withBase(`/${lang}/${basePath}/${slug}`)}
               className="group flex items-center p-3 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl hover:border-purple-200 dark:hover:border-purple-900/50 hover:shadow-md transition-all"
             >
               <div className="w-10 h-10 flex items-center justify-center bg-gray-50 dark:bg-gray-700 group-hover:bg-purple-50 dark:group-hover:bg-purple-900/20 rounded-lg text-xl mr-3 transition-colors">

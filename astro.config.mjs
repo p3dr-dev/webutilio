@@ -6,41 +6,24 @@ import AstroPWA from '@vite-pwa/astro';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Prefix absolute links (href="/pt/...") that bypass Astro's base.
-const prefixAbsoluteLinks = () => ({
-  name: 'prefix-absolute-links',
-  hooks: {
-    'astro:build:done': async ({ dir }) => {
-      const fs = await import('node:fs/promises');
-      const path = await import('node:path');
-      const base = '/webutilio';
-      const walk = async (d) => {
-        for (const e of await fs.readdir(d, { withFileTypes: true })) {
-          const p = path.join(d, e.name);
-          if (e.isDirectory()) { await walk(p); continue; }
-          if (!e.name.endsWith('.html')) continue;
-          const html = await fs.readFile(p, 'utf8');
-          const fixed = html.replace(/(href|src)="\/(?!\/|webutilio\/)/g, '$1="' + base + '/');
-          if (fixed !== html) await fs.writeFile(p, fixed);
-        }
-      };
-      const { fileURLToPath } = await import('node:url');
-      await walk(dir instanceof URL ? fileURLToPath(dir) : dir);
-    },
-  },
-});
+// Deployment target: defaults to the Vercel production site. Override with
+// SITE_URL/BASE_PATH when hosting under a sub-path (e.g. GitHub Pages /webutilio/).
+const site = (process.env.SITE_URL || 'https://slitio.vercel.app').replace(/\/+$/, '');
+const rawBase = process.env.BASE_PATH && process.env.BASE_PATH !== '/' ? process.env.BASE_PATH : '/';
+const base = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
+const basePrefix = base === '/' ? '' : base;
+const p = (path) => `${basePrefix}${path}`;
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://p3dr-dev.github.io',
-  base: '/webutilio',
+  site,
+  base,
   prefetch: true,
   build: {
     inlineStylesheets: 'always',
   },
   compressHTML: true,
   integrations: [
-    prefixAbsoluteLinks(),
     react(), 
     tailwind(), 
     sitemap({
@@ -48,8 +31,8 @@ export default defineConfig({
     }),
     AstroPWA({
       mode: 'production',
-      base: '/',
-      scope: '/',
+      base: p('/'),
+      scope: p('/'),
       includeAssets: ['favicon.svg'],
       registerType: 'autoUpdate',
       injectRegister: 'script',
@@ -58,12 +41,12 @@ export default defineConfig({
         enabled: true,
       },
       workbox: {
-        navigateFallback: '/',
+        navigateFallback: p('/'),
         globPatterns: ['**/*.{js,css,html,svg,png,wasm}'],
         maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
       },
       manifest: {
-        id: 'slitio.vercel.app',
+        id: `${site}${base}`,
         name: 'SLIT.IO - Online Tools',
         short_name: 'SLIT.IO',
         description: 'Collection of fast, secure, and private tools that run directly in your browser.',
@@ -73,24 +56,24 @@ export default defineConfig({
         background_color: '#111827',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
-        scope: '/',
+        start_url: p('/'),
+        scope: p('/'),
         categories: ['utilities', 'productivity', 'education'],
         icons: [
           {
-            src: '/static/images/icon-192.png',
+            src: p('/static/images/icon-192.png'),
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: '/static/images/slit_preto.png',
+            src: p('/static/images/slit_preto.png'),
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: '/static/images/icon-192.png',
+            src: p('/static/images/icon-192.png'),
             sizes: '192x192',
             type: 'image/png',
             purpose: 'maskable'
@@ -98,14 +81,14 @@ export default defineConfig({
         ],
         screenshots: [
           {
-            src: '/og-image.png',
+            src: p('/og-image.png'),
             sizes: '1200x630',
             type: 'image/png',
             form_factor: 'wide',
             label: 'SLIT.IO Homepage'
           },
           {
-            src: '/og-image.png',
+            src: p('/og-image.png'),
             sizes: '1200x630',
             type: 'image/png',
             form_factor: 'narrow',

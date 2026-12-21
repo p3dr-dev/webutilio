@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { useTranslations } from '../../i18n/utils';
+import { withBase, absoluteUrl } from '../../lib/urls';
 
 const lang = 'en';
 const t = useTranslations(lang);
@@ -12,7 +13,7 @@ const t = useTranslations(lang);
     "@type": "AboutPage",
     "name": t('aboutPage.title'),
     "description": t('aboutPage.description'),
-    "url": "https://slitio.vercel.app/en/about"
+    "url": absoluteUrl('/en/about')
   })} />
 
   <article class="max-w-3xl mx-auto py-12 px-6">
@@ -42,7 +43,7 @@ const t = useTranslations(lang);
       <section>
         <h2 class="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-3">{t('aboutPage.feedbackTitle')}</h2>
         <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">{t('aboutPage.feedback')}</p>
-        <a href={`/${lang}/feedback`}
+        <a href={withBase(`/${lang}/feedback`)}
            class="inline-block bg-purple-600 text-white font-bold py-2 px-6 rounded-md hover:bg-purple-700 transition-colors">
           {t('feedbackPage.title')}
         </a>

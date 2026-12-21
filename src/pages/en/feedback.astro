@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import FeedbackForm from '../../components/FeedbackForm';
 import { useTranslations } from '../../i18n/utils';
+import { absoluteUrl } from '../../lib/urls';
 
 const lang = 'en';
 const t = useTranslations(lang);
@@ -13,7 +14,7 @@ const t = useTranslations(lang);
     "@type": "WebPage",
     "name": "Feedback - SLIT.IO",
     "description": t('feedbackPage.description'),
-    "url": "https://slitio.vercel.app/en/feedback"
+    "url": absoluteUrl('/en/feedback')
   })} />
   <section class="container mx-auto px-6 py-12 text-center">
     <h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-6">{t('feedbackPage.title')}</h1>

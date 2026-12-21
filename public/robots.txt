@@ -1,6 +1,0 @@
-# Permite que todos os robôs acessem todo o site.
-User-agent: *
-Disallow:
-
-# Localização do Sitemap
-Sitemap: https://slitio.vercel.app/sitemap-index.xml

@@ -2,6 +2,7 @@
 import type { Tool, Language } from '../data/tools';
 import { useTranslations } from '../i18n/utils';
 import { toolBasePath } from '../lib/slugs';
+import { withBase } from '../lib/urls';
 
 interface Props {
   tool: Tool;
@@ -26,7 +27,7 @@ const searchTerms = [
 ].join(' ').toLowerCase();
 ---
 <a
-  href={`/${lang}/${basePath}/${slug}`}
+  href={withBase(`/${lang}/${basePath}/${slug}`)}
   data-tool-card
   data-tool-id={tool.id}
   data-search-terms={searchTerms}
