@@ -1,6 +1,6 @@
 import { jsxs, jsx } from 'react/jsx-runtime';
 import React, { useState } from 'react';
-import { u as useTranslations } from './Layout.CvLNNxA4.js';
+import { u as useTranslations } from './Layout.htXVMEEd.js';
 
 const FORMSUBMIT_EMAIL = "pedrosimoescontato17@gmail.com";
 const FeedbackForm = ({ lang }) => {
