@@ -1,0 +1,17 @@
+---
+// Só injeta o AdSense quando PUBLIC_ADSENSE_CLIENT estiver definido no build.
+// Assim o template vendido (Hotmart) não herda o código do autor original.
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+---
+
+{client && (
+  <>
+    <meta name="google-adsense-account" content={client} />
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
+      crossorigin="anonymous"
+    />
+  </>
+)}
