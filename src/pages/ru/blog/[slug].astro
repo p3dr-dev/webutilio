@@ -6,7 +6,7 @@ import type { BlogPost } from '../../../lib/blog';
 import { useTranslations } from '../../../i18n/utils';
 import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
-import { getReadingTime, getHeadings } from '../../../lib/blog';
+import { getReadingTime, getHeadings, getFaq } from '../../../lib/blog';
 import { withBase, absoluteUrl } from '../../../lib/urls';
 
 export async function getStaticPaths() {
@@ -21,6 +21,7 @@ const { post } = Astro.props as { post: BlogPost };
 const { Content } = await renderBlogPost(post);
 const readingTime = getReadingTime(post.body || '');
 const headings = getHeadings(post.body || '');
+const faq = getFaq(post.body || '');
 
 const lang = 'ru';
 const t = useTranslations(lang);
@@ -103,5 +104,16 @@ const alternates = await getPostAlternates(post);
         "@id": absoluteUrl(`/ru/blog/${slug}`)
       }
     })} />
+    {faq.length > 0 && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faq.map((item) => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a }
+        }))
+      })} />
+    )}
   </article>
 </Layout>

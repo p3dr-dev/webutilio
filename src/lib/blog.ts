@@ -1,5 +1,5 @@
 import { getCollection, render } from 'astro:content';
-import { estimateReadingTime, extractHeadings, type Heading } from './blog-utils';
+import { estimateReadingTime, extractFaq, extractHeadings, type Heading } from './blog-utils';
 
 export interface BlogPostData {
   title: string;
@@ -24,6 +24,10 @@ export interface BlogPost {
 
 export function getReadingTime(body: string): number {
   return estimateReadingTime(body);
+}
+
+export function getFaq(body: string) {
+  return extractFaq(body);
 }
 
 export function getHeadings(body: string): Heading[] {
