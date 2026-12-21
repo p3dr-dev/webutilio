@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslations } from '../../../i18n/utils';
-import { useToast } from '../../Toast';
 
 interface Match {
   value: string;
@@ -11,7 +10,6 @@ interface Match {
 
 const RegexTester: React.FC<{ lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru' }> = ({ lang }) => {
   const t = useTranslations(lang);
-  const { showToast } = useToast();
   const [pattern, setPattern] = useState('');
   const [testString, setTestString] = useState('');
   const [flags, setFlags] = useState({ g: true, i: false, m: false, s: false });
@@ -82,15 +80,6 @@ const RegexTester: React.FC<{ lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru' }> =
       return { matches: [], highlightedHtml: '' };
     }
   }, [pattern, testString, flagString, flags.g, lang]);
-
-  const handleCopy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(t('components.regex.copied'), 'success');
-    } catch {
-      // clipboard not available
-    }
-  };
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-md dark:bg-gray-800">

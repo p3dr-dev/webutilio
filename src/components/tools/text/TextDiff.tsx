@@ -38,7 +38,6 @@ const TextDiff: React.FC<{ lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru' }> = ({
     }
 
     // Backtrack to find diff
-    const result: DiffLine[] = [];
     let i = m, j = n;
     const temp: DiffLine[] = [];
 

@@ -35,7 +35,7 @@ const paramsStr = JSON.stringify(Astro.params);
             ...props,
             framework: 'astro',
             basePath: getBasePath(),
-            beforeSend: (window as any).speedInsightsBeforeSend,
+            beforeSend: window.speedInsightsBeforeSend,
           });
         } catch (err) {
           console.warn(`Failed to parse SpeedInsights properties: ${err}`);

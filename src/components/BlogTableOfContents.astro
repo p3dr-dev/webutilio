@@ -1,12 +1,13 @@
 ---
 import { useTranslations } from '../i18n/utils';
+import type { Language } from '../lib/slugs';
 
 interface Props {
   headings: Array<{ depth: number; slug: string; text: string }>;
-  lang?: string;
+  lang?: Language;
 }
 const { headings, lang = 'en' } = Astro.props;
-const t = useTranslations(lang as any);
+const t = useTranslations(lang);
 const filteredHeadings = headings.filter(h => h.depth === 2 || h.depth === 3);
 ---
 

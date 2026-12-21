@@ -257,7 +257,7 @@ const alternates = {
           { q: t('faq.q2'), a: t('faq.a2') },
           { q: t('faq.q3'), a: t('faq.a3') }
         ];
-        return displayFaq.map((item: any) => ({
+        return displayFaq.map((item: { q?: string; name?: string; a?: string; acceptedAnswer?: { text?: string } }) => ({
           "@type": "Question",
           "name": item.q || item.name,
           "acceptedAnswer": {

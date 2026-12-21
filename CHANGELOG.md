@@ -5,6 +5,11 @@ All notable changes to SLIT.IO will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- New tools: URL Encoder/Decoder, HTML Entities Encoder/Decoder, PDF Toolkit (merge, extract pages, images to PDF) and Image Cropper
+- PT/EN guides for the new tools (URL encoding, HTML entities, PDF toolkit, image cropping)
+- `howItWorks` explanations for all 23 existing tools in all 6 languages
+- `howToUse` step lists for the new tools
+- i18n completeness test (every tool has title/description/features/howItWorks in every language)
 - Versioned encrypted-file header ("SLIT1") with 600k PBKDF2-SHA-256 iterations; legacy 100k files still decrypt
 - EXIF Extractor can download a metadata-free copy of the image
 - Tool pages link to related blog guides (ToolGuides)
@@ -30,6 +35,9 @@ All notable changes to SLIT.IO will be documented in this file.
 - 192x192 icon for PWA
 
 ### Fixed
+- Tool pages showed the raw key `howItWorks.<tool>` when the explanation was missing (11 tools x 6 languages)
+- Privacy page meta description showed the raw key `privacyPage.description` (6 languages)
+- Tool search index included the literal string `tools.<tool>.keywords`
 - Header nav links missing language prefix (`/${lang}/`)
 - LanguageSwitcher slug mapping for static pages
 - Tool page 404 returns real 404 status

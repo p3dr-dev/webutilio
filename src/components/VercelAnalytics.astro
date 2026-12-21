@@ -34,7 +34,7 @@ const paramsStr = JSON.stringify(Astro.params);
             disableAutoTrack: true,
             framework: 'astro',
             basePath: getBasePath(),
-            beforeSend: (window as any).webAnalyticsBeforeSend,
+            beforeSend: window.webAnalyticsBeforeSend,
           });
           const path = this.dataset.pathname;
           pageview({ route: computeRoute(path ?? '', params), path });

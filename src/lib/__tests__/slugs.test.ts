@@ -39,8 +39,8 @@ describe('slugs library', () => {
     });
 
     it('all page slugs are non-empty strings', () => {
-      for (const [page, slugs] of Object.entries(pageSlugs)) {
-        for (const [lang, slug] of Object.entries(slugs)) {
+      for (const slugs of Object.values(pageSlugs)) {
+        for (const slug of Object.values(slugs)) {
           expect(typeof slug).toBe('string');
           expect(slug.length).toBeGreaterThan(0);
         }
@@ -56,7 +56,7 @@ describe('slugs library', () => {
     });
 
     it('all values are non-empty strings', () => {
-      for (const [lang, path] of Object.entries(toolBasePath)) {
+      for (const path of Object.values(toolBasePath)) {
         expect(typeof path).toBe('string');
         expect(path.length).toBeGreaterThan(0);
       }
@@ -88,7 +88,7 @@ describe('slugs library', () => {
     });
 
     it('all locales follow xx-XX pattern', () => {
-      for (const [lang, locale] of Object.entries(langLocale)) {
+      for (const locale of Object.values(langLocale)) {
         expect(locale).toMatch(/^[a-z]{2}-[A-Z]{2}$/);
       }
     });
@@ -102,7 +102,7 @@ describe('slugs library', () => {
     });
 
     it('all locales follow xx_XX pattern', () => {
-      for (const [lang, locale] of Object.entries(ogLocale)) {
+      for (const locale of Object.values(ogLocale)) {
         expect(locale).toMatch(/^[a-z]{2}_[A-Z]{2}$/);
       }
     });

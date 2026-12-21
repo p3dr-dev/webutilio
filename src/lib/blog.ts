@@ -40,7 +40,7 @@ export async function getBlogPosts(lang?: string): Promise<BlogPost[]> {
 }
 
 export async function renderBlogPost(post: BlogPost) {
-  return render(post as any);
+  return render(post as unknown as Parameters<typeof render>[0]);
 }
 
 /**
