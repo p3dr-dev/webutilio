@@ -1,0 +1,49 @@
+---
+import type { Language } from '../lib/slugs';
+import { toolBasePath } from '../lib/slugs';
+import { withBase, absoluteUrl } from '../lib/urls';
+
+interface Props {
+  lang: Language;
+  title: string;
+  slug: string;
+}
+
+const { lang, title, slug } = Astro.props;
+const home: Record<Language, string> = { pt: 'Início', en: 'Home', es: 'Inicio', fr: 'Accueil', de: 'Start', ru: 'Главная' };
+const allTools: Record<Language, string> = {
+  pt: 'Ferramentas', en: 'Tools', es: 'Herramientas', fr: 'Outils', de: 'Werkzeuge', ru: 'Инструменты',
+};
+
+const crumbs = [
+  { name: home[lang], item: absoluteUrl(`/${lang}/`), href: withBase(`/${lang}/`) },
+  { name: allTools[lang], item: absoluteUrl(`/${lang}/${toolBasePath[lang]}/`), href: withBase(`/${lang}/${toolBasePath[lang]}/`) },
+  { name: title, item: absoluteUrl(`/${lang}/${toolBasePath[lang]}/${slug}/`), href: undefined },
+];
+---
+
+<nav class="text-xs text-gray-500 dark:text-gray-400 mb-4" aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {crumbs.map((crumb, index) => (
+      <li class="flex items-center gap-1.5">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {crumb.href ? (
+          <a href={crumb.href} class="hover:text-purple-600 dark:hover:text-purple-400 transition-colors">{crumb.name}</a>
+        ) : (
+          <span class="text-gray-700 dark:text-gray-300 line-clamp-1" aria-current="page">{crumb.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": crumbs.map((crumb, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": crumb.name,
+    "item": crumb.item
+  }))
+})} />
