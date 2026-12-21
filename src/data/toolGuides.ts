@@ -19,7 +19,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'text-diff': ['text-diff-guide'],
   'timestamp-converter': ['timestamp-converter-guide'],
   'file-encryptor': ['file-encryptor-guide'],
-  'file-converter': ['convert-pdf-to-docx'],
+  'file-converter': ['convert-pdf-to-docx', 'image-format-conversion'],
   'file-compressor': ['zip-compress-decompress-guide'],
   'file-decompressor': ['zip-compress-decompress-guide'],
   'url-encoder': ['url-encoder-guide'],

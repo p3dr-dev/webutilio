@@ -16,6 +16,7 @@
     "check": "node node_modules/astro/astro.js check",
     "audit": "npm audit --audit-level=high",
     "deploy:pages": "node scripts/deploy-pages.mjs",
+    "audit:seo": "node scripts/seo-audit.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
