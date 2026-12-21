@@ -57,7 +57,6 @@
     "description": "Nenhum dado sai do seu navegador. O processamento ocorre inteiramente no seu dispositivo usando Web Crypto API, WebAssembly e outras tecnologias modernas de ponta."
   },
   "howItWorks": {
-    "title": "Como funciona?",
     "background-remover": "Utiliza o modelo de IA 'RMBG' rodando localmente no seu navegador através da biblioteca ONNX Runtime Web. O processamento de imagem acontece na sua CPU/GPU sem enviar nada para servidores externos.",
     "file-decompressor": "Usa as bibliotecas JSZip e js-untar para ler a estrutura binária dos arquivos comprimidos diretamente na memória do navegador, permitindo a extração individual de arquivos.",
     "media-compressor": "Emprega o FFmpeg compilado para WebAssembly (WASM). Isso traz o poder da ferramenta de processamento de vídeo mais usada do mundo para dentro do seu navegador.",
@@ -69,7 +68,21 @@
     "image-resizer": "Usa a Canvas API do navegador para redesenhar a imagem nas novas dimensões especificadas, aplicando algoritmos de interpolação para manter a qualidade.",
     "json-formatter": "Utiliza os métodos nativos JSON.parse e JSON.stringify com indentação customizada para validar e organizar estruturas de dados JSON instantaneamente.",
     "qr-generator": "Emprega algoritmos de geração de matriz de pontos para converter strings em padrões visuais de QR Code, renderizando o resultado em um canvas para download.",
-    "exif-extractor": "Utiliza a biblioteca exifr para ler os buffers binários de imagens e extrair metadados ocultos como coordenadas GPS, modelo da câmera e configurações de exposição."
+    "exif-extractor": "Utiliza a biblioteca exifr para ler os buffers binários de imagens e extrair metadados ocultos como coordenadas GPS, modelo da câmera e configurações de exposição.",
+    "password-generator": "Usa crypto.getRandomValues para gerar senhas criptograficamente seguras a partir dos conjuntos de caracteres escolhidos, com comprimento ajustável.",
+    "base64-tool": "Codifica e decodifica com btoa/atob envoltos em encodeURIComponent para preservar acentos e caracteres Unicode (UTF-8).",
+    "uuid-generator": "Usa crypto.randomUUID quando disponível e, como alternativa, crypto.getRandomValues com máscara de bits da versão 4.",
+    "timestamp-converter": "Converte timestamps Unix em datas ISO e vice-versa com o objeto Date, atualizando o carimbo atual a cada segundo.",
+    "lorem-generator": "Monta texto de preenchimento a partir de um repertório clássico de palavras latinas, com número de parágrafos e frases configurável.",
+    "case-converter": "Aplica transformações com expressões regulares para gerar maiúsculas, minúsculas, título, frase, camelCase, PascalCase, snake_case e kebab-case.",
+    "color-picker": "Combina o seletor nativo do navegador com conversões HEX, RGB e HSL feitas por máscaras de bits no próprio navegador.",
+    "markdown-preview": "Interpreta Markdown com expressões regulares em HTML e sanitiza o resultado (scripts, eventos e URLs perigosas) antes de exibir.",
+    "jwt-decoder": "Divide o token em três partes, decodifica cabeçalho e payload em base64url e exibe as datas de expiração e emissão.",
+    "regex-tester": "Compila o padrão com as flags escolhidas em um objeto RegExp, percorre as correspondências e destaca o texto com HTML escapado.",
+    "text-diff": "Compara os textos linha a linha com um algoritmo de Subsequência Comum Mais Longa (LCS), marcando adições, remoções e linhas iguais.",
+    "url-encoder": "Usa encodeURIComponent/encodeURI e decodeURIComponent/decodeURI nativos do navegador, tratando UTF-8 corretamente e avisando quando a sequência de escape é inválida.",
+    "html-entities": "Escapa os cinco caracteres especiais (& < > \" ') - opcionalmente todo não-ASCII como entidade numérica - e decodifica entidades por um textarea isolado, sem nunca executar marcação.",
+    "pdf-toolkit": "Usa o pdf-lib no navegador: lê cada PDF em memória, copia as páginas para um novo documento e salva o arquivo final - nada é enviado a um servidor."
   },
   "howToUse": {
     "background-remover": [
@@ -608,6 +621,84 @@
           "a": "Sim, use o botão Formatar para formatar o JSON antes de comparar."
         }
       ]
+    },
+    "url-encoder": {
+      "title": "Codificador e Decodificador de URL Online",
+      "description": "Codifique ou decodifique URLs e parâmetros instantaneamente. Suporta UTF-8, espaços, acentos e caracteres especiais - tudo no seu navegador.",
+      "icon": "🔗",
+      "features": [
+        "Codificar e decodificar com um clique",
+        "Modo componente ou URL completa",
+        "Compatível com UTF-8: acentos e emoji",
+        "Resultado ao vivo, sem enviar dados a servidor"
+      ],
+      "faq": [
+        {
+          "q": "Qual a diferença entre componente e URL completa?",
+          "a": "O modo componente (encodeURIComponent) também escapa caracteres reservados como / ? & =, ideal para um único valor de parâmetro. O modo URL completa (encodeURI) preserva a estrutura da URL."
+        },
+        {
+          "q": "Por que %20 vira espaço ao decodificar?",
+          "a": "%20 é a codificação percentual do espaço. Ao decodificar, ele volta a ser espaço - o sinal + só vira espaço em dados de formulário."
+        }
+      ],
+      "howToUse": [
+        "Cole o texto ou a URL na entrada.",
+        "Escolha codificar ou decodificar (e o escopo).",
+        "Copie o resultado - ele atualiza enquanto você digita."
+      ]
+    },
+    "html-entities": {
+      "title": "Codificador e Decodificador de Entidades HTML",
+      "description": "Escape caracteres HTML (& < > \" ') ou converta acentos em entidades numéricas - e decodifique qualquer entidade de volta para texto. Roda localmente.",
+      "icon": "🧩",
+      "features": [
+        "Escapa os cinco caracteres especiais do HTML",
+        "Converte não-ASCII em entidades numéricas",
+        "Decodifica entidades nomeadas e numéricas",
+        "Seguro: entidades são decodificadas como texto puro"
+      ],
+      "faq": [
+        {
+          "q": "Quando devo escapar HTML?",
+          "a": "Sempre que conteúdo do usuário for inserido em HTML: escapar & < > \" ' evita marcação quebrada e cross-site scripting (XSS)."
+        },
+        {
+          "q": "Como as entidades nomeadas são decodificadas?",
+          "a": "O texto é inserido em um <textarea> isolado e lido de volta - o navegador resolve todas as entidades nomeadas e numéricas sem executar marcação."
+        }
+      ],
+      "howToUse": [
+        "Cole o HTML ou texto na entrada.",
+        "Escolha codificar ou decodificar.",
+        "Copie o resultado - ele atualiza enquanto você digita."
+      ]
+    },
+    "pdf-toolkit": {
+      "title": "Ferramenta PDF: Juntar, Extrair Páginas e Imagem para PDF",
+      "description": "Junte PDFs, extraia intervalos de páginas e transforme imagens em PDF - grátis, sem enviar seus arquivos para nenhum servidor.",
+      "icon": "📄",
+      "features": [
+        "Junte vários PDFs em um só",
+        "Extraia páginas por intervalo (ex.: 1-3,5)",
+        "Converta imagens JPG/PNG em PDF",
+        "Arquivos processados só no seu navegador"
+      ],
+      "faq": [
+        {
+          "q": "Meus PDFs são enviados para algum lugar?",
+          "a": "Não. Os arquivos são lidos, unidos e salvos pelo pdf-lib dentro da aba do seu navegador - nada vai para um servidor."
+        },
+        {
+          "q": "Consigo abrir um PDF protegido por senha?",
+          "a": "PDFs criptografados podem falhar ao carregar ou sair corrompidos. Remova a senha em um leitor de PDF e rode aqui depois."
+        }
+      ],
+      "howToUse": [
+        "Escolha o modo: juntar, extrair páginas ou imagens para PDF.",
+        "Adicione os arquivos (ou arraste e solte).",
+        "Clique em Gerar PDF e baixe o resultado."
+      ]
     }
   },
   "blog": {
@@ -1018,6 +1109,65 @@
       "added": "adicionados",
       "removed": "removidos",
       "unchanged": "inalterados"
+    },
+    "urlEncoder": {
+      "encode": "Codificar",
+      "decode": "Decodificar",
+      "modeLabel": "Modo de conversão",
+      "scopeLabel": "Escopo",
+      "scopeComponent": "Componente (encodeURIComponent)",
+      "scopeFull": "URL completa (encodeURI)",
+      "inputLabel": "Entrada",
+      "inputPlaceholder": "Digite ou cole o texto/URL...",
+      "outputLabel": "Resultado",
+      "outputPlaceholder": "O resultado aparece aqui...",
+      "copy": "Copiar",
+      "copied": "Resultado copiado!",
+      "swap": "Inverter",
+      "clear": "Limpar",
+      "error": "Sequência de escape inválida - verifique o texto."
+    },
+    "htmlEntities": {
+      "encode": "Codificar",
+      "decode": "Decodificar",
+      "modeLabel": "Modo de conversão",
+      "scopeLabel": "Escopo",
+      "scopeSpecial": "Somente caracteres especiais (& < > \" ')",
+      "scopeAll": "Todo não-ASCII (acentos, símbolos)",
+      "inputLabel": "Entrada",
+      "inputPlaceholder": "Cole o HTML ou texto...",
+      "outputLabel": "Resultado",
+      "outputPlaceholder": "O resultado aparece aqui...",
+      "copy": "Copiar",
+      "copied": "Resultado copiado!",
+      "swap": "Inverter",
+      "clear": "Limpar"
+    },
+    "pdfToolkit": {
+      "modeLabel": "Modo",
+      "modeMerge": "Juntar PDFs",
+      "modeExtract": "Extrair páginas",
+      "modeImages": "Imagens → PDF",
+      "mergeHint": "A ordem dos arquivos define a ordem das páginas no PDF final.",
+      "extractHint": "O PDF original não é alterado: um novo arquivo é gerado com as páginas escolhidas.",
+      "imagesHint": "JPG e PNG mantêm a qualidade original; outros formatos são convertidos para PNG.",
+      "addPdfs": "Adicionar PDFs",
+      "addImages": "Adicionar imagens",
+      "dropHint": "ou arraste e solte os arquivos aqui",
+      "filesLabel": "Arquivos selecionados",
+      "pagesLabel": "{n} páginas",
+      "remove": "Remover",
+      "rangeLabel": "Páginas para extrair",
+      "rangePlaceholder": "ex.: 1-3,5,8-10",
+      "process": "Gerar PDF",
+      "processing": "Processando...",
+      "download": "Baixar PDF",
+      "resultLabel": "PDF pronto",
+      "done": "PDF gerado!",
+      "errorEmpty": "Adicione pelo menos um arquivo.",
+      "errorType": "Tipo de arquivo não suportado neste modo.",
+      "errorRange": "Intervalo de páginas inválido. Use números dentro do total, como 1-3,5.",
+      "errorLoad": "Não foi possível processar o arquivo. Ele pode estar protegido por senha ou corrompido."
     }
   },
   "privacyPage": {
@@ -1035,7 +1185,8 @@
     "section5Title": "5. Serviços de Terceiros",
     "section5": "Algumas ferramentas baixam modelos de processamento (como modelos ONNX para remoção de fundo) de CDNs de terceiros; esses downloads são anônimos. Quando anúncios estão habilitados, o Google atua como provedor de publicidade de terceiros - veja as políticas em policies.google.com/technologies/ads. Nenhum outro serviço de terceiros tem acesso aos seus dados.",
     "section6Title": "6. Contato",
-    "section6": "Se você tem dúvidas sobre esta política de privacidade, você pode nos contatar através do formulário de feedback."
+    "section6": "Se você tem dúvidas sobre esta política de privacidade, você pode nos contatar através do formulário de feedback.",
+    "description": "Política de privacidade do SLIT.IO: ferramentas processadas no seu navegador, sem envio de arquivos, e uso transparente de cookies de publicidade."
   },
   "aboutPage": {
     "title": "Sobre o SLIT.IO",

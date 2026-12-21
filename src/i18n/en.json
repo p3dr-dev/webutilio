@@ -57,7 +57,6 @@
     "description": "No data leaves your browser. Processing occurs entirely on your device using Web Crypto API, WebAssembly, and other cutting-edge modern technologies."
   },
   "howItWorks": {
-    "title": "How it works?",
     "background-remover": "Uses the 'RMBG' AI model running locally in your browser via the ONNX Runtime Web library. Image processing happens on your CPU/GPU without sending anything to external servers.",
     "file-decompressor": "Uses JSZip and js-untar libraries to read the binary structure of compressed files directly in the browser's memory, allowing individual file extraction.",
     "media-compressor": "Employs FFmpeg compiled for WebAssembly (WASM). This brings the power of the world's most used video processing tool inside your browser.",
@@ -69,7 +68,21 @@
     "image-resizer": "Uses the browser's Canvas API to redraw the image at the specified new dimensions, applying interpolation algorithms to maintain quality.",
     "json-formatter": "Uses native JSON.parse and JSON.stringify methods with custom indentation to validate and organize JSON data structures instantly.",
     "qr-generator": "Employs dot matrix generation algorithms to convert strings into visual QR Code patterns, rendering the result on a canvas for download.",
-    "exif-extractor": "Uses the exifr library to read image binary buffers and extract hidden metadata like GPS coordinates, camera model, and exposure settings."
+    "exif-extractor": "Uses the exifr library to read image binary buffers and extract hidden metadata like GPS coordinates, camera model, and exposure settings.",
+    "password-generator": "Uses crypto.getRandomValues to generate cryptographically secure passwords from the selected character sets, with adjustable length.",
+    "base64-tool": "Encodes and decodes with btoa/atob wrapped in encodeURIComponent so accents and Unicode characters (UTF-8) are preserved.",
+    "uuid-generator": "Uses crypto.randomUUID when available, falling back to crypto.getRandomValues with v4 bit masking.",
+    "timestamp-converter": "Converts Unix timestamps to ISO dates and back with the Date object, refreshing the current timestamp every second.",
+    "lorem-generator": "Builds placeholder text from a classic Latin word pool, with configurable paragraph and sentence counts.",
+    "case-converter": "Applies regular-expression transforms to produce upper, lower, title, sentence, camelCase, PascalCase, snake_case and kebab-case.",
+    "color-picker": "Combines the browser's native color input with HEX, RGB and HSL conversions computed with bit masks in the browser.",
+    "markdown-preview": "Parses Markdown into HTML with regular expressions and sanitizes the output – scripts, event handlers and dangerous URLs – before rendering.",
+    "jwt-decoder": "Splits the token into three parts, base64url-decodes the header and payload, and shows the expiry and issue dates.",
+    "regex-tester": "Compiles the pattern with the chosen flags into a RegExp object, iterates the matches and highlights them with escaped HTML.",
+    "text-diff": "Compares the texts line by line with a Longest Common Subsequence (LCS) algorithm, marking additions, removals and unchanged lines.",
+    "url-encoder": "Uses the browser's native encodeURIComponent/encodeURI and decodeURIComponent/decodeURI, handling UTF-8 correctly and warning when an escape sequence is invalid.",
+    "html-entities": "Escapes the five special characters (& < > \" ') - optionally every non-ASCII character as a numeric entity - and decodes entities through an isolated textarea, never executing markup.",
+    "pdf-toolkit": "Runs pdf-lib in the browser: each PDF is read into memory, its pages are copied into a new document and the final file is saved - nothing is sent to a server."
   },
   "howToUse": {
     "background-remover": [
@@ -608,6 +621,84 @@
           "a": "Yes, use the Format button to auto-format JSON before comparing."
         }
       ]
+    },
+    "url-encoder": {
+      "title": "URL Encoder & Decoder - Percent-Encoding Online",
+      "description": "Encode or decode URLs and query strings instantly. Handles UTF-8, spaces, accents and special characters - all in your browser.",
+      "icon": "🔗",
+      "features": [
+        "Encode and decode with one click",
+        "Component or full-URL mode",
+        "UTF-8 safe: accents and emoji",
+        "Live output, nothing leaves your device"
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between component and full URL mode?",
+          "a": "Component mode (encodeURIComponent) also escapes reserved characters like / ? & =, which is right for a single parameter value. Full URL mode (encodeURI) keeps the URL structure intact."
+        },
+        {
+          "q": "Why does %20 become a space when I decode?",
+          "a": "%20 is the percent-encoding of a space. Decoding turns it back into a space, and + only means space in form data."
+        }
+      ],
+      "howToUse": [
+        "Paste the text or URL into the input.",
+        "Choose encode or decode (and the scope).",
+        "Copy the result - it updates as you type."
+      ]
+    },
+    "html-entities": {
+      "title": "HTML Entities Encoder & Decoder",
+      "description": "Escape HTML characters (& < > \" ') or convert accents to numeric entities - and decode any named entity back to text. Runs locally.",
+      "icon": "🧩",
+      "features": [
+        "Escape the five special HTML characters",
+        "Convert non-ASCII to numeric entities",
+        "Decode named and numeric entities",
+        "Safe: entities are decoded as plain text"
+      ],
+      "faq": [
+        {
+          "q": "When should I escape HTML?",
+          "a": "Whenever user content is inserted into HTML: escaping & < > \" ' prevents broken markup and cross-site scripting (XSS)."
+        },
+        {
+          "q": "How are named entities decoded?",
+          "a": "The input is set as text content in an isolated <textarea> and read back - the browser resolves every named and numeric entity without executing any markup."
+        }
+      ],
+      "howToUse": [
+        "Paste the HTML or text into the input.",
+        "Choose encode or decode.",
+        "Copy the result - it updates as you type."
+      ]
+    },
+    "pdf-toolkit": {
+      "title": "PDF Toolkit: Merge, Split & Images to PDF",
+      "description": "Merge PDFs, extract page ranges and turn images into a PDF - free, without uploading your files to any server.",
+      "icon": "📄",
+      "features": [
+        "Merge several PDFs into one",
+        "Extract pages by range (e.g. 1-3,5)",
+        "Convert JPG/PNG images to PDF",
+        "Files processed only in your browser"
+      ],
+      "faq": [
+        {
+          "q": "Are my PDFs uploaded anywhere?",
+          "a": "No. The files are read, merged and saved by pdf-lib inside your browser tab - nothing is sent to a server."
+        },
+        {
+          "q": "Can I open a password-protected PDF?",
+          "a": "Encrypted PDFs may fail to load or come out corrupted. Remove the password in a PDF reader first, then run it here."
+        }
+      ],
+      "howToUse": [
+        "Choose the mode: merge, extract pages or images to PDF.",
+        "Add the files (or drag and drop them).",
+        "Click Generate PDF and download the result."
+      ]
     }
   },
   "blog": {
@@ -1018,6 +1109,65 @@
       "added": "added",
       "removed": "removed",
       "unchanged": "unchanged"
+    },
+    "urlEncoder": {
+      "encode": "Encode",
+      "decode": "Decode",
+      "modeLabel": "Conversion mode",
+      "scopeLabel": "Scope",
+      "scopeComponent": "Component (encodeURIComponent)",
+      "scopeFull": "Full URL (encodeURI)",
+      "inputLabel": "Input",
+      "inputPlaceholder": "Type or paste the text/URL...",
+      "outputLabel": "Result",
+      "outputPlaceholder": "The result appears here...",
+      "copy": "Copy",
+      "copied": "Result copied!",
+      "swap": "Swap",
+      "clear": "Clear",
+      "error": "Invalid escape sequence - check the text."
+    },
+    "htmlEntities": {
+      "encode": "Encode",
+      "decode": "Decode",
+      "modeLabel": "Conversion mode",
+      "scopeLabel": "Scope",
+      "scopeSpecial": "Special characters only (& < > \" ')",
+      "scopeAll": "All non-ASCII (accents, symbols)",
+      "inputLabel": "Input",
+      "inputPlaceholder": "Paste the HTML or text...",
+      "outputLabel": "Result",
+      "outputPlaceholder": "The result appears here...",
+      "copy": "Copy",
+      "copied": "Result copied!",
+      "swap": "Swap",
+      "clear": "Clear"
+    },
+    "pdfToolkit": {
+      "modeLabel": "Mode",
+      "modeMerge": "Merge PDFs",
+      "modeExtract": "Extract pages",
+      "modeImages": "Images → PDF",
+      "mergeHint": "The order of the files defines the page order in the final PDF.",
+      "extractHint": "The original PDF is untouched: a new file is generated with the chosen pages.",
+      "imagesHint": "JPG and PNG keep their original quality; other formats are converted to PNG.",
+      "addPdfs": "Add PDFs",
+      "addImages": "Add images",
+      "dropHint": "or drag and drop the files here",
+      "filesLabel": "Selected files",
+      "pagesLabel": "{n} pages",
+      "remove": "Remove",
+      "rangeLabel": "Pages to extract",
+      "rangePlaceholder": "e.g. 1-3,5,8-10",
+      "process": "Generate PDF",
+      "processing": "Processing...",
+      "download": "Download PDF",
+      "resultLabel": "PDF ready",
+      "done": "PDF generated!",
+      "errorEmpty": "Add at least one file.",
+      "errorType": "File type not supported in this mode.",
+      "errorRange": "Invalid page range. Use numbers within the total, like 1-3,5.",
+      "errorLoad": "Could not process the file. It may be password-protected or corrupted."
     }
   },
   "privacyPage": {
@@ -1035,7 +1185,8 @@
     "section5Title": "5. Third-Party Services",
     "section5": "Some tools download processing models (such as ONNX models for background removal) from third-party CDNs; those downloads are anonymous. When ads are enabled, Google acts as a third-party advertising provider - see policies.google.com/technologies/ads. No other third-party service has access to your data.",
     "section6Title": "6. Contact",
-    "section6": "If you have questions about this privacy policy, you can reach us through the feedback form."
+    "section6": "If you have questions about this privacy policy, you can reach us through the feedback form.",
+    "description": "SLIT.IO privacy policy: tools processed in your browser, no file uploads, and transparent use of advertising cookies."
   },
   "aboutPage": {
     "title": "About SLIT.IO",

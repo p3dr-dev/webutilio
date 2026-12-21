@@ -22,8 +22,7 @@ const basePath = toolBasePath[lang];
 const searchTerms = [
   title, 
   description, 
-  ...(tool.keywords || []),
-  t(`tools.${tool.id}.keywords`)
+  ...(tool.keywords || [])
 ].join(' ').toLowerCase();
 ---
 <a

@@ -50,6 +50,9 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'jwt-decoder': lazy(() => import('./text/JwtDecoder')),
   'regex-tester': lazy(() => import('./text/RegexTester')),
   'text-diff': lazy(() => import('./text/TextDiff')),
+  'url-encoder': lazy(() => import('./text/UrlEncoder')),
+  'html-entities': lazy(() => import('./text/HtmlEntities')),
+  'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),
 };
 
 // Componente de fallback para o Suspense

@@ -57,7 +57,6 @@
     "description": "Keine Daten verlassen Ihren Browser. Die Verarbeitung erfolgt vollständig auf Ihrem Gerät mithilfe der Web Crypto API, WebAssembly und anderer modernster Technologien."
   },
   "howItWorks": {
-    "title": "So funktioniert es",
     "background-remover": "Verwendet das KI-Modell „RMBG“, das lokal in Ihrem Browser über die ONNX Runtime Web-Bibliothek läuft. Die Bildverarbeitung erfolgt auf Ihrer CPU/GPU, ohne dass etwas an externe Server gesendet wird.",
     "file-decompressor": "Verwendet JSZip- und js-untar-Bibliotheken, um die Binärstruktur komprimierter Dateien direkt im Browser-Speicher zu lesen und eine einzelne Dateiextraktion zu ermöglichen.",
     "media-compressor": "Nutzt FFmpeg, das für WebAssembly (WASM) kompiliert wurde. Dies bringt die Leistung des weltweit meistgenutzten Videobearbeitungstools in Ihren Browser.",
@@ -69,7 +68,21 @@
     "image-resizer": "Verwendet die Canvas API des Browsers, um das Bild in den neuen angegebenen Abmessungen neu zu zeichnen, und wendet Interpolationsalgorithmen an, um die Qualität zu erhalten.",
     "json-formatter": "Nutzt die nativen JSON.parse- und JSON.stringify-Methoden mit benutzerdefiniertem Einzug, um JSON-Datenstrukturen sofort zu validieren und zu formatieren.",
     "qr-generator": "Verwendet Punktmatrix-Generierungsalgorithmen, um Zeichenketten in visuelle QR-Code-Muster umzuwandeln, und rendert das Ergebnis auf einem Canvas zum Download.",
-    "exif-extractor": "Verwendet die exifr-Bibliothek, um Binärpuffer von Bildern zu lesen und versteckte Metadaten wie GPS-Koordinaten, Kameramodell und Belichtungseinstellungen zu extrahieren."
+    "exif-extractor": "Verwendet die exifr-Bibliothek, um Binärpuffer von Bildern zu lesen und versteckte Metadaten wie GPS-Koordinaten, Kameramodell und Belichtungseinstellungen zu extrahieren.",
+    "password-generator": "Nutzt crypto.getRandomValues, um kryptografisch sichere Passwörter aus den gewählten Zeichensätzen mit einstellbarer Länge zu erzeugen.",
+    "base64-tool": "Kodiert und dekodiert mit btoa/atob, umschlossen von encodeURIComponent, damit Umlaute und Unicode-Zeichen (UTF-8) erhalten bleiben.",
+    "uuid-generator": "Nutzt crypto.randomUUID, wenn verfügbar, sonst crypto.getRandomValues mit v4-Bitmaskierung.",
+    "timestamp-converter": "Wandelt Unix-Timestamps in ISO-Daten um und zurück – über das Date-Objekt, mit sekündlicher Aktualisierung des aktuellen Zeitstempels.",
+    "lorem-generator": "Erzeugt Platzhaltertext aus einem klassischen lateinischen Wortschatz, mit einstellbarer Anzahl an Absätzen und Sätzen.",
+    "case-converter": "Wendet Regex-Transformationen an für Groß-/Kleinschreibung, Titel-, Satz-, camelCase-, PascalCase-, snake_case- und kebab-case-Form.",
+    "color-picker": "Kombiniert die native Farbauswahl des Browsers mit HEX-, RGB- und HSL-Umrechnungen über Bitmasken im Browser.",
+    "markdown-preview": "Wandelt Markdown per Regex in HTML um und bereinigt das Ergebnis (Skripte, Event-Handler, gefährliche URLs), bevor es angezeigt wird.",
+    "jwt-decoder": "Teilt das Token in drei Teile, dekodiert Header und Payload als base64url und zeigt Ablauf- und Ausstellungsdatum.",
+    "regex-tester": "Kompiliert das Muster mit den gewählten Flags zu einem RegExp-Objekt, geht die Treffer durch und hebt sie mit escaped HTML hervor.",
+    "text-diff": "Vergleicht die Texte Zeile für Zeile mit einem Longest-Common-Subsequence-Algorithmus (LCS) und markiert Hinzufügungen, Löschungen und unveränderte Zeilen.",
+    "url-encoder": "Nutzt die Browser-Funktionen encodeURIComponent/encodeURI und decodeURIComponent/decodeURI, behandelt UTF-8 korrekt und warnt bei ungültigen Escape-Sequenzen.",
+    "html-entities": "Maskiert die fünf Sonderzeichen (& < > \" '), optional jedes Nicht-ASCII-Zeichen als numerische Entity, und dekodiert Entities über ein isoliertes Textarea – ohne Markup auszuführen.",
+    "pdf-toolkit": "Nutzt pdf-lib im Browser: liest jede PDF in den Speicher, kopiert die Seiten in ein neues Dokument und speichert die Datei – nichts wird an einen Server gesendet."
   },
   "howToUse": {
     "background-remover": [
@@ -608,6 +621,84 @@
           "a": "Ja, verwenden Sie die Formatieren-Schaltfläche."
         }
       ]
+    },
+    "url-encoder": {
+      "title": "URL-Encoder und -Decoder online",
+      "description": "URLs und Parameter sofort kodieren oder dekodieren. Unterstützt UTF-8, Leerzeichen, Umlaute und Sonderzeichen – alles im Browser.",
+      "icon": "🔗",
+      "features": [
+        "Kodieren und Dekodieren mit einem Klick",
+        "Modus: Komponente oder vollständige URL",
+        "UTF-8-sicher: Umlaute und Emoji",
+        "Live-Ergebnis, keine Daten an Server"
+      ],
+      "faq": [
+        {
+          "q": "Was ist der Unterschied zwischen Komponente und vollständiger URL?",
+          "a": "Der Komponentenmodus (encodeURIComponent) maskiert auch reservierte Zeichen wie / ? & = – richtig für einen einzelnen Parameterwert. Der URL-Modus (encodeURI) erhält die URL-Struktur."
+        },
+        {
+          "q": "Warum wird %20 beim Dekodieren zum Leerzeichen?",
+          "a": "%20 ist die prozentuale Kodierung des Leerzeichens. Beim Dekodieren wird daraus wieder ein Leerzeichen; das Pluszeichen gilt nur in Formulardaten als Leerzeichen."
+        }
+      ],
+      "howToUse": [
+        "Text oder URL in das Eingabefeld einfügen.",
+        "Kodieren oder Dekodieren wählen (und den Umfang).",
+        "Ergebnis kopieren – es aktualisiert sich beim Tippen."
+      ]
+    },
+    "html-entities": {
+      "title": "HTML-Entities Encoder und Decoder",
+      "description": "HTML-Zeichen (& < > \" ') maskieren oder Umlaute in numerische Entities umwandeln – und jede Entity zurück in Text dekodieren. Läuft lokal.",
+      "icon": "🧩",
+      "features": [
+        "Maskiert die fünf speziellen HTML-Zeichen",
+        "Wandelt Nicht-ASCII in numerische Entities um",
+        "Dekodiert benannte und numerische Entities",
+        "Sicher: Entities werden als reiner Text dekodiert"
+      ],
+      "faq": [
+        {
+          "q": "Wann sollte ich HTML maskieren?",
+          "a": "Immer wenn Nutzerinhalte in HTML eingefügt werden: & < > \" ' zu maskieren verhindert kaputtes Markup und Cross-Site-Scripting (XSS)."
+        },
+        {
+          "q": "Wie werden benannte Entities dekodiert?",
+          "a": "Der Text wird in ein isoliertes <textarea> gesetzt und wieder ausgelesen – der Browser löst alle Entities auf, ohne Markup auszuführen."
+        }
+      ],
+      "howToUse": [
+        "HTML oder Text in das Eingabefeld einfügen.",
+        "Kodieren oder Dekodieren wählen.",
+        "Ergebnis kopieren – es aktualisiert sich beim Tippen."
+      ]
+    },
+    "pdf-toolkit": {
+      "title": "PDF-Werkzeuge: Zusammenfügen, Seiten Extrahieren und Bilder zu PDF",
+      "description": "PDFs zusammenfügen, Seitenbereiche extrahieren und Bilder in PDF umwandeln – kostenlos, ohne Ihre Dateien auf einen Server hochzuladen.",
+      "icon": "📄",
+      "features": [
+        "Mehrere PDFs zu einer zusammenfügen",
+        "Seiten nach Bereich extrahieren (z. B. 1-3,5)",
+        "JPG/PNG-Bilder in PDF umwandeln",
+        "Dateien nur im Browser verarbeitet"
+      ],
+      "faq": [
+        {
+          "q": "Werden meine PDFs irgendwohin hochgeladen?",
+          "a": "Nein. Die Dateien werden von pdf-lib im Browser-Tab gelesen, zusammengefügt und gespeichert – nichts geht an einen Server."
+        },
+        {
+          "q": "Kann ich ein passwortgeschütztes PDF öffnen?",
+          "a": "Verschlüsselte PDFs lassen sich evtl. nicht laden oder kommen beschädigt heraus. Entfernen Sie das Passwort zuerst in einem PDF-Reader."
+        }
+      ],
+      "howToUse": [
+        "Modus wählen: zusammenfügen, Seiten extrahieren oder Bilder zu PDF.",
+        "Dateien hinzufügen (oder hineinziehen).",
+        "Auf PDF erzeugen klicken und das Ergebnis herunterladen."
+      ]
     }
   },
   "blog": {
@@ -1018,6 +1109,65 @@
       "added": "hinzugefügt",
       "removed": "entfernt",
       "unchanged": "unverändert"
+    },
+    "urlEncoder": {
+      "encode": "Kodieren",
+      "decode": "Dekodieren",
+      "modeLabel": "Konvertierungsmodus",
+      "scopeLabel": "Umfang",
+      "scopeComponent": "Komponente (encodeURIComponent)",
+      "scopeFull": "Vollständige URL (encodeURI)",
+      "inputLabel": "Eingabe",
+      "inputPlaceholder": "Text/URL eingeben oder einfügen...",
+      "outputLabel": "Ergebnis",
+      "outputPlaceholder": "Das Ergebnis erscheint hier...",
+      "copy": "Kopieren",
+      "copied": "Ergebnis kopiert!",
+      "swap": "Umkehren",
+      "clear": "Leeren",
+      "error": "Ungültige Escape-Sequenz – Text prüfen."
+    },
+    "htmlEntities": {
+      "encode": "Kodieren",
+      "decode": "Dekodieren",
+      "modeLabel": "Konvertierungsmodus",
+      "scopeLabel": "Umfang",
+      "scopeSpecial": "Nur Sonderzeichen (& < > \" ')",
+      "scopeAll": "Alles Nicht-ASCII (Umlaute, Symbole)",
+      "inputLabel": "Eingabe",
+      "inputPlaceholder": "HTML oder Text einfügen...",
+      "outputLabel": "Ergebnis",
+      "outputPlaceholder": "Das Ergebnis erscheint hier...",
+      "copy": "Kopieren",
+      "copied": "Ergebnis kopiert!",
+      "swap": "Umkehren",
+      "clear": "Leeren"
+    },
+    "pdfToolkit": {
+      "modeLabel": "Modus",
+      "modeMerge": "PDFs zusammenfügen",
+      "modeExtract": "Seiten extrahieren",
+      "modeImages": "Bilder → PDF",
+      "mergeHint": "Die Reihenfolge der Dateien bestimmt die Seitenreihenfolge im fertigen PDF.",
+      "extractHint": "Das Original-PDF bleibt unverändert: Eine neue Datei mit den gewählten Seiten wird erzeugt.",
+      "imagesHint": "JPG und PNG behalten ihre Originalqualität; andere Formate werden zu PNG konvertiert.",
+      "addPdfs": "PDFs hinzufügen",
+      "addImages": "Bilder hinzufügen",
+      "dropHint": "oder Dateien hierher ziehen",
+      "filesLabel": "Ausgewählte Dateien",
+      "pagesLabel": "{n} Seiten",
+      "remove": "Entfernen",
+      "rangeLabel": "Zu extrahierende Seiten",
+      "rangePlaceholder": "z. B. 1-3,5,8-10",
+      "process": "PDF erzeugen",
+      "processing": "Verarbeitung...",
+      "download": "PDF herunterladen",
+      "resultLabel": "PDF fertig",
+      "done": "PDF erzeugt!",
+      "errorEmpty": "Fügen Sie mindestens eine Datei hinzu.",
+      "errorType": "Dateityp in diesem Modus nicht unterstützt.",
+      "errorRange": "Ungültiger Seitenbereich. Verwenden Sie Zahlen innerhalb der Gesamtseitenzahl, z. B. 1-3,5.",
+      "errorLoad": "Die Datei konnte nicht verarbeitet werden. Sie ist möglicherweise passwortgeschützt oder beschädigt."
     }
   },
   "privacyPage": {
@@ -1035,7 +1185,8 @@
     "section5Title": "5. Drittanbieter-Dienste",
     "section5": "Einige Werkzeuge laden Verarbeitungsmodelle (z. B. ONNX-Modelle zur Hintergrundentfernung) von Drittanbieter-CDN herunter; diese Downloads sind anonym. Wenn Anzeigen aktiviert sind, handelt Google als Drittanbieter für Werbung - siehe policies.google.com/technologies/ads. Kein anderer Drittanbieter hat Zugriff auf deine Daten.",
     "section6Title": "6. Kontakt",
-    "section6": "Wenn Sie Fragen zu dieser Datenschutzerklärung haben, erreichen Sie uns über das Feedbackformular."
+    "section6": "Wenn Sie Fragen zu dieser Datenschutzerklärung haben, erreichen Sie uns über das Feedbackformular.",
+    "description": "Datenschutzerklärung von SLIT.IO: Werkzeuge laufen im Browser, keine Datei-Uploads und transparenter Umgang mit Werbe-Cookies."
   },
   "aboutPage": {
     "title": "Über SLIT.IO",
