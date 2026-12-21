@@ -362,6 +362,20 @@ export const tools: Tool[] = [
     keywords: ['unit converter', 'convert units', 'km to miles', 'kg to lbs', 'converter unidades', 'unidades'],
   },
   {
+    id: 'percentage-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-porcentagem',
+      en: 'percentage-calculator',
+      es: 'calculadora-porcentaje',
+      fr: 'calculatrice-pourcentage',
+      de: 'prozentrechner',
+      ru: 'kalkulyator-protsentov',
+    },
+    icon: '🧮',
+    keywords: ['percentage calculator', 'calculadora de porcentagem', 'percent of', 'percent change', 'porcentagem'],
+  },
+  {
     id: 'html-entities',
     category: 'text',
     slugs: {

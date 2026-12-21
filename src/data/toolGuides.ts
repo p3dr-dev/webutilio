@@ -25,4 +25,5 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'pdf-toolkit': ['pdf-toolkit-guide'],
   'image-cropper': ['image-cropper-guide'],
   'unit-converter': ['unit-converter-guide'],
+  'percentage-calculator': ['percentage-calculator-guide'],
 };

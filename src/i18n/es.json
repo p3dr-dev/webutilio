@@ -84,7 +84,8 @@
     "html-entities": "Escapa los cinco caracteres especiales (& < > \" '), opcionalmente todo no-ASCII como entidad numérica, y decodifica entidades mediante un textarea aislado sin ejecutar marcado.",
     "pdf-toolkit": "Usa pdf-lib en el navegador: lee cada PDF en memoria, copia las páginas a un nuevo documento y guarda el archivo final; nada se envía a un servidor.",
     "image-cropper": "Dibuja el área elegida en un canvas al tamaño original y exporta en el formato seleccionado (PNG sin pérdida, JPEG/WebP con calidad ajustable): la imagen nunca sale del navegador.",
-    "unit-converter": "Usa factores exactos definidos internacionalmente (por ejemplo 1 milla = 1609,344 m y 1 pulgada = 2,54 cm) y fórmulas propias para temperatura (°C, °F y K), redondeando solo al mostrar."
+    "unit-converter": "Usa factores exactos definidos internacionalmente (por ejemplo 1 milla = 1609,344 m y 1 pulgada = 2,54 cm) y fórmulas propias para temperatura (°C, °F y K), redondeando solo al mostrar.",
+    "percentage-calculator": "Aplica las fórmulas clásicas ((p/100)×v, (parte/total)×100, ((nuevo−antiguo)/antiguo)×100) con aritmética de punto flotante de JavaScript, mostrando hasta 12 dígitos significativos."
   },
   "howToUse": {
     "background-remover": [
@@ -753,6 +754,32 @@
         "Escribe el valor y selecciona las unidades de origen y destino.",
         "Copia el resultado: aparece al instante."
       ]
+    },
+    "percentage-calculator": {
+      "title": "Calculadora de Porcentaje Online Gratis",
+      "description": "Calcula el porcentaje de un valor, cuántos por ciento es un número de otro, la variación porcentual y aumentos o descuentos, todo en tu navegador.",
+      "icon": "🧮",
+      "features": [
+        "Porcentaje de un valor (X% de Y)",
+        "Cuántos por ciento es X de Y",
+        "Variación porcentual entre dos valores",
+        "Aplicar aumento o descuento"
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo calculo un descuento?",
+          "a": "Usa «Aplicar porcentaje» con valor negativo: 200 con -15% = 170. O calcula 15% de 200 (30) y réstalo."
+        },
+        {
+          "q": "¿Por qué la variación puede superar 100%?",
+          "a": "Si el valor se duplica, la variación es +100%; si se cuadruplica, +300%. Mide cuánto cambió respecto al valor inicial."
+        }
+      ],
+      "howToUse": [
+        "Elige el tipo de cálculo.",
+        "Escribe los valores.",
+        "Lee el resultado, actualizado al instante."
+      ]
     }
   },
   "blog": {
@@ -1263,6 +1290,19 @@
         "time": "Tiempo",
         "data": "Datos"
       }
+    },
+    "percentage": {
+      "ofTitle": "¿Cuánto es X% de Y?",
+      "whatTitle": "¿X es qué % de Y?",
+      "changeTitle": "Variación porcentual",
+      "applyTitle": "Aplicar porcentaje (negativo = descuento)",
+      "percentLabel": "Porcentaje (%)",
+      "valueLabel": "Valor",
+      "partLabel": "Parte",
+      "wholeLabel": "Total",
+      "fromLabel": "De",
+      "toLabel": "A",
+      "resultLabel": "Resultado"
     }
   },
   "privacyPage": {

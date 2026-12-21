@@ -5,6 +5,7 @@ All notable changes to SLIT.IO will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Percentage Calculator tool (percent of a value, share, percent change, apply increase/discount) with a PT/EN guide
 - Unit Converter tool (length, mass, temperature, area, volume, speed, time, data) with exact factors and a PT/EN guide
 - AdSlot component for manual AdSense units, gated by PUBLIC_ADSENSE_SLOT_TOOL / PUBLIC_ADSENSE_SLOT_BLOG, on tool and blog pages
 - New tools: URL Encoder/Decoder, HTML Entities Encoder/Decoder, PDF Toolkit (merge, extract pages, images to PDF) and Image Cropper

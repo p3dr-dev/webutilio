@@ -84,7 +84,8 @@
     "html-entities": "Escapes the five special characters (& < > \" ') - optionally every non-ASCII character as a numeric entity - and decodes entities through an isolated textarea, never executing markup.",
     "pdf-toolkit": "Runs pdf-lib in the browser: each PDF is read into memory, its pages are copied into a new document and the final file is saved - nothing is sent to a server.",
     "image-cropper": "Draws the chosen area onto a canvas at its original size and exports it in the selected format (lossless PNG, JPEG/WebP with adjustable quality) - the image never leaves the browser.",
-    "unit-converter": "Uses internationally defined exact factors (for example 1 mile = 1609.344 m and 1 inch = 2.54 cm) plus dedicated formulas for temperature (°C, °F and K), rounding only for display."
+    "unit-converter": "Uses internationally defined exact factors (for example 1 mile = 1609.344 m and 1 inch = 2.54 cm) plus dedicated formulas for temperature (°C, °F and K), rounding only for display.",
+    "percentage-calculator": "Applies the classic formulas ((p/100)×v, (part/total)×100, ((new−old)/old)×100) with JavaScript floating-point arithmetic, showing up to 12 significant digits."
   },
   "howToUse": {
     "background-remover": [
@@ -753,6 +754,32 @@
         "Type the value and choose the source and target units.",
         "Copy the result - it appears instantly."
       ]
+    },
+    "percentage-calculator": {
+      "title": "Percentage Calculator - Free Online",
+      "description": "Find a percentage of a value, how many percent one number is of another, the percent change and increases or discounts - all in your browser.",
+      "icon": "🧮",
+      "features": [
+        "Percentage of a value (X% of Y)",
+        "How many percent X is of Y",
+        "Percent change between two values",
+        "Apply an increase or discount"
+      ],
+      "faq": [
+        {
+          "q": "How do I calculate a discount?",
+          "a": "Use 'Apply percentage' with a negative value: 200 with -15% = 170. Or compute 15% of 200 (30) and subtract."
+        },
+        {
+          "q": "Why can the percent change be above 100%?",
+          "a": "If the value doubles, the change is +100%; if it quadruples, +300%. It measures how much it changed relative to the starting value."
+        }
+      ],
+      "howToUse": [
+        "Pick the kind of calculation.",
+        "Type the values.",
+        "Read the result, updated instantly."
+      ]
     }
   },
   "blog": {
@@ -1263,6 +1290,19 @@
         "time": "Time",
         "data": "Data"
       }
+    },
+    "percentage": {
+      "ofTitle": "What is X% of Y?",
+      "whatTitle": "X is what percent of Y?",
+      "changeTitle": "Percent change",
+      "applyTitle": "Apply percentage (negative = discount)",
+      "percentLabel": "Percentage (%)",
+      "valueLabel": "Value",
+      "partLabel": "Part",
+      "wholeLabel": "Whole",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "resultLabel": "Result"
     }
   },
   "privacyPage": {

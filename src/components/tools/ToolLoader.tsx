@@ -55,6 +55,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),
   'image-cropper': lazy(() => import('./images/ImageCropper')),
   'unit-converter': lazy(() => import('./converters/UnitConverter')),
+  'percentage-calculator': lazy(() => import('./converters/PercentageCalculator')),
 };
 
 // Componente de fallback para o Suspense

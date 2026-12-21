@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { tools, type ToolCategory } from '../tools';
 
 describe('tools data', () => {
-  it('has 28 tools', () => {
-    expect(tools).toHaveLength(28);
+  it('has 29 tools', () => {
+    expect(tools).toHaveLength(29);
   });
 
   it('all tools have required fields', () => {
