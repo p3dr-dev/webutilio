@@ -6,7 +6,7 @@
  * Requires: git with push access to origin, dependencies installed.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -40,7 +40,7 @@ try {
   writeFileSync(join(worktree, '.nojekyll'), '');
   run('git', ['add', '-A'], { cwd: worktree });
   const stamp = new Date().toISOString();
-  run('git', ['commit', '-m', `deploy: SLIT.IO ${stamp}`], { cwd: worktree });
+  run('git', ['-c', 'user.name=SLIT.IO Deploy', '-c', 'user.email=deploy@slit.io', 'commit', '-m', `deploy: SLIT.IO ${stamp}`], { cwd: worktree });
   run('git', ['push', 'origin', 'HEAD:gh-pages'], { cwd: worktree });
   console.log('[deploy] publicado em', `${siteUrl}${basePath}/`);
 } finally {

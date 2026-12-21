@@ -30,6 +30,14 @@ const getTargetPath = (targetLang: LangCode): string => {
     }
   }
 
+  // Tools index: [lang]/[toolsBase]
+  if (parts.length === 2 && allLangs.includes(currentLang)) {
+    const isToolBase = Object.values(toolBasePath).includes(parts[1]);
+    if (isToolBase) {
+      return withBase(`/${targetLang}/${toolBasePath[targetLang]}/`);
+    }
+  }
+
   // Static page: [lang]/[slug] (the slug differs per language)
   if (parts.length === 2 && allLangs.includes(currentLang)) {
     const slug = parts[1];

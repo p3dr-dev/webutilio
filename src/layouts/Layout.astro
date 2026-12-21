@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import SupportFab from '../components/SupportFab.astro';
 import VercelAnalytics from '../components/VercelAnalytics.astro';
 import VercelSpeedInsights from '../components/VercelSpeedInsights.astro';
-import { type Language, langLocale, ogLocale, allLangs, pageSlugs } from '../lib/slugs';
+import { type Language, langLocale, ogLocale, allLangs, pageSlugs, toolBasePath } from '../lib/slugs';
 import { withBase, absoluteUrl } from '../lib/urls';
 
 interface Props {
@@ -45,6 +45,7 @@ const translatePageSlug = (target: Language) => {
       key => Object.values(pageSlugs[key]).includes(rest[0])
     );
     if (pageKey) rest[0] = pageSlugs[pageKey][target];
+    if (Object.values(toolBasePath).includes(rest[0])) rest[0] = toolBasePath[target];
   }
   return rest.join('/');
 };

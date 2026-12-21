@@ -15,7 +15,8 @@
     "format": "node node_modules/prettier/bin/prettier.cjs --write .",
     "check": "node node_modules/astro/astro.js check",
     "audit": "npm audit --audit-level=high",
-    "deploy:pages": "node scripts/deploy-pages.mjs"
+    "deploy:pages": "node scripts/deploy-pages.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

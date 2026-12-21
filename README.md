@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 12 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 23 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -98,6 +98,17 @@ src/
 ├── utils/               # Funções utilitárias
 └── workers/             # Web Workers (FFmpeg, compressão, criptografia)
 ```
+
+## Deploy
+
+O site de produção padrão é publicado na Vercel. Também há deploy gratuito no GitHub Pages em <https://p3dr-dev.github.io/webutilio/>:
+
+```bash
+npm run deploy:pages   # build com BASE_PATH=/webutilio e push para a branch gh-pages
+npm run indexnow       # avisa o IndexNow (Bing/Yandex) sobre as URLs publicadas
+```
+
+O workflow `.github/workflows/deploy-pages.yml` repete o deploy a cada push na `main`.
 
 ## Contribuir
 
