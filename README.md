@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 23 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 27 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -38,6 +38,10 @@ O **SLIT.IO** é uma coleção de 23 utilitários web que rodam inteiramente no 
 | Contador de Palavras | Texto | Conta palavras, caracteres e tempo de leitura |
 | Formatador de JSON | Texto | Formata e valida JSON |
 | Gerador de Hash | Texto | Gera hashes SHA-256, MD5, SHA-1 |
+| Codificador de URL | Texto | Codifica e decodifica URLs (percent-encoding) |
+| Entidades HTML | Texto | Escapa e decodifica entidades HTML |
+| Ferramenta PDF | Arquivos | Junta PDFs, extrai páginas e converte imagens em PDF |
+| Recortador de Imagem | Imagens | Recorta fotos com proporções e coordenadas exatas |
 
 ## Stack
 
