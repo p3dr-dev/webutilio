@@ -1,9 +1,9 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, e as renderComponent, f as defineScriptVars, g as renderScript, F as Fragment, h as renderSlot, r as renderHead } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations, g as getBlogPosts, a as getPostSlug } from './blog.D3GzrsFZ.js';
+import { u as useTranslations, g as getBlogPosts, a as getPostSlug } from './blog.BvUNDHT9.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
-import { $ as $$Image } from './_astro_assets.CvfsZwoS.js';
+import { $ as $$Image } from './_astro_assets.BQ4HVywP.js';
 
 const $$Astro$7 = createAstro("https://p3dr-dev.github.io");
 const $$ThemeToggle = createComponent(($$result, $$props, $$slots) => {
@@ -532,9 +532,9 @@ const $$LanguageSwitcher = createComponent(async ($$result, $$props, $$slots) =>
     const pathWithoutLang = allLangs.some((l) => logicalPath.startsWith(`/${l}`)) ? "/" + parts.slice(1).join("/") : logicalPath;
     return withBase(`/${targetLang}${pathWithoutLang}`);
   };
-  return renderTemplate`${maybeRenderHead()}<div class="flex items-center space-x-1 border border-gray-300 dark:border-gray-600 rounded-full p-1" role="group"${addAttribute(t("a11y.languageSelector"), "aria-label")}> ${allLangs.map((l) => renderTemplate`<a${addAttribute(getTargetPath(l), "href")}${addAttribute(`${t("a11y.switchTo")} ${langNames[l]}`, "aria-label")}${addAttribute(lang === l ? "page" : void 0, "aria-current")}${addAttribute([
+  return renderTemplate`${maybeRenderHead()}<div class="flex items-center space-x-1 border border-gray-300 dark:border-gray-600 rounded-full p-1" role="group"${addAttribute(t("a11y.languageSelector"), "aria-label")}> ${allLangs.map((l) => renderTemplate`<a${addAttribute(getTargetPath(l), "href")}${addAttribute(`${langNames[l]} (${langLabels[l]})`, "aria-label")}${addAttribute(lang === l ? "page" : void 0, "aria-current")}${addAttribute([
     "px-2 py-1 text-xs font-medium rounded-full transition-colors",
-    lang === l ? "bg-purple-500 text-white cursor-default" : "hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
+    lang === l ? "bg-purple-600 text-white cursor-default" : "hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400"
   ], "class:list")}> ${langLabels[l]} </a>`)} </div>`;
 }, "/home/runner/work/webutilio/webutilio/src/components/LanguageSwitcher.astro", void 0);
 
