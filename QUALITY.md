@@ -38,6 +38,8 @@ A auditoria SEO roda **depois** do build e verifica, em cada página gerada:
 
 A correção indicada pelo npm exige **Astro 7** (breaking change). A migração fica registrada como o próximo grande upgrade, a ser validado pela suíte completa e pelo Lighthouse.
 
+Levantamento do ecossistema (22/12/2026): `astro` 7.5.3, `@astrojs/react` 7.1.11, `@astrojs/tailwind` 6.0.2, `@astrojs/sitemap` 3.7.8, `@astrojs/check` 0.9.12, `@vite-pwa/astro` 2.0.5 e `@astrojs/markdown-remark` 7.4.0. O Astro 7 exige Node 22+ (os workflows já usam Node 22), tem compilador mais rígido e usa o processador Markdown Sätteri por padrão.
+
 ## Deploy
 
 Push na `main` dispara o CI e o workflow **Deploy to GitHub Pages**
