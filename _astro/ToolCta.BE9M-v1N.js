@@ -1,10 +1,10 @@
 import { d as createAstro, c as createComponent, b as renderTemplate, m as maybeRenderHead, a as addAttribute, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations, m as getRelatedPosts, a as getPostSlug } from './blog.RTe9qcKk.js';
+import { u as useTranslations, m as getRelatedPosts, a as getPostSlug } from './blog.CGTqXU1y.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
 import { T as TOOL_GUIDES } from './toolGuides.PK6bRqE4.js';
-import { a as tools, t as toolBasePath } from './Layout.Fhor8O1l.js';
+import { a as tools, t as toolBasePath } from './Layout.3nL4N1O6.js';
 
 var __freeze$1 = Object.freeze;
 var __defProp$1 = Object.defineProperty;
