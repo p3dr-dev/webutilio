@@ -91,6 +91,8 @@
       "compound-interest-calculator": "Computes the balance month by month with interest on the previous balance plus the contribution: balance = balance × (1 + rate) + contribution. The table summarizes every 12 months."
 ,
       "document-validator": "Strips the mask, checks the length (11 or 14 digits), rejects repeated sequences and recomputes the check digits with the official CPF/CNPJ weights, comparing them with the provided digits."
+,
+      "bmi-calculator": "Divides weight (kg) by height in meters squared (kg/m²) and classifies by the WHO table: below 18.5 underweight; 18.5-24.9 normal; 25-29.9 overweight; 30-39.9 obesity class I-II; 40+ class III."
   },
   "howToUse": {
     "background-remover": [
@@ -981,6 +983,33 @@
           "Check the result (valid or invalid)"
         ]
       }
+,
+      "bmi-calculator": {
+        "title": "BMI Calculator Online Free",
+        "description": "Calculate your body mass index (BMI) from height and weight, see the WHO classification and the healthy weight range - all in your browser.",
+        "icon": "⚖️",
+        "features": [
+          "BMI by the WHO table",
+          "Classification in 6 ranges",
+          "Healthy weight range for your height",
+          "Your data stays in the browser"
+        ],
+        "faq": [
+          {
+            "q": "Does BMI work for children?",
+            "a": "Not with this table: children and teens use age- and sex-specific percentiles."
+          },
+          {
+            "q": "Does BMI measure body fat?",
+            "a": "It is an approximation. Muscular athletes can show as overweight and older people can have a normal BMI with more fat."
+          }
+        ],
+        "howToUse": [
+          "Enter weight and height",
+          "See the BMI and classification",
+          "Check the healthy weight range"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1568,6 +1597,22 @@
         "invalidCnpj": "Invalid CNPJ - check the digits",
         "hint": "Validates format and check digits. It does not query the Federal Revenue.",
         "digitsHint": "Type 11 digits (CPF) or 14 (CNPJ)."
+      }
+,
+      "bmi": {
+        "weightLabel": "Weight",
+        "heightLabel": "Height",
+        "resultLabel": "Your BMI",
+        "healthyRange": "Healthy weight range",
+        "disclaimer": "BMI is a general screening and does not replace medical assessment.",
+        "categories": {
+          "underweight": "Underweight",
+          "normal": "Normal weight",
+          "overweight": "Overweight",
+          "obesity1": "Obesity class I",
+          "obesity2": "Obesity class II",
+          "obesity3": "Obesity class III"
+        }
       }
   },
   "privacyPage": {

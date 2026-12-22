@@ -91,6 +91,8 @@
       "compound-interest-calculator": "Calcula mês a mês o saldo com juros sobre o saldo anterior, somando o aporte: saldo = saldo × (1 + taxa) + aporte. A tabela mostra um resumo a cada 12 meses."
 ,
       "document-validator": "Remove a máscara, confere o tamanho (11 ou 14 dígitos), rejeita sequências repetidas e recalcula os dígitos verificadores com os pesos oficiais do CPF/CNPJ, comparando com os dígitos informados."
+,
+      "bmi-calculator": "Divide o peso (kg) pelo quadrado da altura em metros (kg/m²) e classifica pela tabela da OMS: abaixo de 18,5 baixo peso; 18,5-24,9 normal; 25-29,9 sobrepeso; 30-39,9 obesidade graus I-II; 40+ grau III."
   },
   "howToUse": {
     "background-remover": [
@@ -981,6 +983,33 @@
           "Confira o resultado (válido ou inválido)"
         ]
       }
+,
+      "bmi-calculator": {
+        "title": "Calculadora de IMC Online Grátis",
+        "description": "Calcule seu índice de massa corporal (IMC) pela altura e peso, veja a classificação da OMS e a faixa de peso saudável - tudo no navegador.",
+        "icon": "⚖️",
+        "features": [
+          "Cálculo do IMC pela tabela da OMS",
+          "Classificação em 6 faixas",
+          "Faixa de peso saudável para sua altura",
+          "Seus dados não saem do navegador"
+        ],
+        "faq": [
+          {
+            "q": "O IMC serve para crianças?",
+            "a": "Não com esta tabela: crianças e adolescentes usam percentis por idade e sexo."
+          },
+          {
+            "q": "O IMC mede gordura corporal?",
+            "a": "É uma aproximação. Atletas musculosos podem aparecer como sobrepeso e pessoas idosas podem ter IMC normal com mais gordura."
+          }
+        ],
+        "howToUse": [
+          "Informe peso e altura",
+          "Veja o IMC e a classificação",
+          "Confira a faixa de peso saudável"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1568,6 +1597,22 @@
         "invalidCnpj": "CNPJ inválido - verifique os dígitos",
         "hint": "Valida formato e dígitos verificadores. Não consulta a Receita Federal.",
         "digitsHint": "Digite 11 dígitos (CPF) ou 14 (CNPJ)."
+      }
+,
+      "bmi": {
+        "weightLabel": "Peso",
+        "heightLabel": "Altura",
+        "resultLabel": "Seu IMC",
+        "healthyRange": "Faixa de peso saudável",
+        "disclaimer": "O IMC é uma triagem geral e não substitui avaliação médica.",
+        "categories": {
+          "underweight": "Abaixo do peso",
+          "normal": "Peso normal",
+          "overweight": "Sobrepeso",
+          "obesity1": "Obesidade grau I",
+          "obesity2": "Obesidade grau II",
+          "obesity3": "Obesidade grau III"
+        }
       }
   },
   "privacyPage": {

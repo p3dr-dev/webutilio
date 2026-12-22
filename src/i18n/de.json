@@ -91,6 +91,8 @@
       "compound-interest-calculator": "Berechnet den Stand Monat für Monat mit Zinsen auf den vorherigen Stand plus Einzahlung: Stand = Stand × (1 + Zins) + Einzahlung. Die Tabelle fasst alle 12 Monate zusammen."
 ,
       "document-validator": "Entfernt die Maske, prüft die Länge (11 oder 14 Ziffern), lehnt wiederholte Folgen ab und berechnet die Prüfziffern mit den offiziellen CPF/CNPJ-Gewichten neu, verglichen mit den eingegebenen Ziffern."
+,
+      "bmi-calculator": "Teilt das Gewicht (kg) durch die Größe in Metern zum Quadrat (kg/m²) und stuft nach WHO ein: unter 18,5 Untergewicht; 18,5-24,9 normal; 25-29,9 Übergewicht; 30-39,9 Adipositas Grad I-II; 40+ Grad III."
   },
   "howToUse": {
     "background-remover": [
@@ -981,6 +983,33 @@
           "Das Ergebnis prüfen (gültig oder ungültig)"
         ]
       }
+,
+      "bmi-calculator": {
+        "title": "BMI-Rechner Online Kostenlos",
+        "description": "Berechne deinen Body-Mass-Index (BMI) aus Größe und Gewicht, sieh die WHO-Einstufung und den gesunden Gewichtsbereich - alles im Browser.",
+        "icon": "⚖️",
+        "features": [
+          "BMI nach der WHO-Tabelle",
+          "Einstufung in 6 Bereiche",
+          "Gesunder Gewichtsbereich für deine Größe",
+          "Deine Daten bleiben im Browser"
+        ],
+        "faq": [
+          {
+            "q": "Funktioniert der BMI für Kinder?",
+            "a": "Nicht mit dieser Tabelle: Kinder und Jugendliche nutzen alters- und geschlechtsspezifische Perzentile."
+          },
+          {
+            "q": "Misst der BMI Körperfett?",
+            "a": "Es ist eine Näherung. Muskulöse Sportler können als übergewichtig erscheinen, ältere Menschen normalen BMI mit mehr Fett haben."
+          }
+        ],
+        "howToUse": [
+          "Gewicht und Größe eingeben",
+          "BMI und Einstufung sehen",
+          "Gesunden Gewichtsbereich prüfen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1568,6 +1597,22 @@
         "invalidCnpj": "Ungültige CNPJ - Ziffern prüfen",
         "hint": "Prüft Format und Prüfziffern. Fragt das Finanzamt nicht ab.",
         "digitsHint": "11 Ziffern (CPF) oder 14 (CNPJ) eingeben."
+      }
+,
+      "bmi": {
+        "weightLabel": "Gewicht",
+        "heightLabel": "Größe",
+        "resultLabel": "Dein BMI",
+        "healthyRange": "Gesunder Gewichtsbereich",
+        "disclaimer": "Der BMI ist eine grobe Einordnung und ersetzt keine ärztliche Beurteilung.",
+        "categories": {
+          "underweight": "Untergewicht",
+          "normal": "Normalgewicht",
+          "overweight": "Übergewicht",
+          "obesity1": "Adipositas Grad I",
+          "obesity2": "Adipositas Grad II",
+          "obesity3": "Adipositas Grad III"
+        }
       }
   },
   "privacyPage": {

@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'bmi-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-imc',
+      en: 'bmi-calculator',
+      es: 'calculadora-imc',
+      fr: 'calculatrice-imc',
+      de: 'bmi-rechner',
+      ru: 'kalkulyator-imt',
+    },
+    icon: '⚖️',
+    keywords: ['bmi calculator', 'calculadora imc', 'body mass index', 'peso ideal', 'indice de massa corporal'],
+  },
+  {
     id: 'document-validator',
     category: 'text',
     slugs: {

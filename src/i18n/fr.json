@@ -91,6 +91,8 @@
       "compound-interest-calculator": "Calcule le solde mois par mois avec les intérêts sur le solde précédent plus le versement : solde = solde × (1 + taux) + versement. Le tableau résume tous les 12 mois."
 ,
       "document-validator": "Retire le masque, vérifie la longueur (11 ou 14 chiffres), rejette les séquences répétées et recalcule les chiffres de contrôle avec les poids officiels du CPF/CNPJ, en les comparant à ceux fournis."
+,
+      "bmi-calculator": "Divise le poids (kg) par la taille en mètres au carré (kg/m²) et classe selon la table de l'OMS : moins de 18,5 insuffisance pondérale ; 18,5-24,9 normal ; 25-29,9 surpoids ; 30-39,9 obésité classes I-II ; 40+ classe III."
   },
   "howToUse": {
     "background-remover": [
@@ -981,6 +983,33 @@
           "Vérifiez le résultat (valide ou invalide)"
         ]
       }
+,
+      "bmi-calculator": {
+        "title": "Calculatrice d'IMC en Ligne Gratuite",
+        "description": "Calculez votre indice de masse corporelle (IMC) à partir de la taille et du poids, voyez la classification de l'OMS et la plage de poids santé - tout dans le navigateur.",
+        "icon": "⚖️",
+        "features": [
+          "Calcul de l'IMC selon la table de l'OMS",
+          "Classification en 6 plages",
+          "Plage de poids santé pour votre taille",
+          "Vos données restent dans le navigateur"
+        ],
+        "faq": [
+          {
+            "q": "L'IMC marche-t-il pour les enfants ?",
+            "a": "Pas avec cette table : enfants et adolescents utilisent des percentiles selon l'âge et le sexe."
+          },
+          {
+            "q": "L'IMC mesure-t-il la masse grasse ?",
+            "a": "C'est une approximation. Des athlètes musclés peuvent apparaître en surpoids et des personnes âgées avoir un IMC normal avec plus de graisse."
+          }
+        ],
+        "howToUse": [
+          "Saisissez poids et taille",
+          "Voyez l'IMC et la classification",
+          "Vérifiez la plage de poids santé"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1568,6 +1597,22 @@
         "invalidCnpj": "CNPJ invalide - vérifiez les chiffres",
         "hint": "Valide le format et les chiffres de contrôle. Ne consulte pas le fisc.",
         "digitsHint": "Saisissez 11 chiffres (CPF) ou 14 (CNPJ)."
+      }
+,
+      "bmi": {
+        "weightLabel": "Poids",
+        "heightLabel": "Taille",
+        "resultLabel": "Votre IMC",
+        "healthyRange": "Plage de poids santé",
+        "disclaimer": "L'IMC est un dépistage général et ne remplace pas un avis médical.",
+        "categories": {
+          "underweight": "Insuffisance pondérale",
+          "normal": "Poids normal",
+          "overweight": "Surpoids",
+          "obesity1": "Obésité classe I",
+          "obesity2": "Obésité classe II",
+          "obesity3": "Obésité classe III"
+        }
       }
   },
   "privacyPage": {
