@@ -21,6 +21,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
   const [vcard, setVcard] = useState({ name: '', phone: '', email: '', org: '' });
   const [pix, setPix] = useState({ key: '', name: '', city: '', amount: '', txid: '' });
   const [qrUrl, setQrUrl] = useState<string | null>(null);
+  const [qrSvg, setQrSvg] = useState<string | null>(null);
 
   const payload = buildQrPayload({
     template,
@@ -40,6 +41,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
     let cancelled = false;
     if (!payload) {
       setQrUrl(null);
+      setQrSvg(null);
       return;
     }
     QRCode.toDataURL(payload, {
@@ -51,6 +53,17 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
         if (!cancelled) setQrUrl(url);
       })
       .catch(() => {
+        if (!cancelled) setQrSvg(null);
+      });
+    QRCode.toString(payload, {
+      type: 'svg',
+      margin: 2,
+      color: { dark: '#000000', light: '#ffffff' },
+    })
+      .then((svg) => {
+        if (!cancelled) setQrSvg(svg);
+      })
+      .catch(() => {
         if (!cancelled) {
           setQrUrl(null);
           showToast(t('components.qrGenerator.error'), 'error');
@@ -60,6 +73,17 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
       cancelled = true;
     };
   }, [payload]);
+
+  const handleDownloadSvg = () => {
+    if (!qrSvg) return;
+    const blob = new Blob([qrSvg], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `qrcode-${template}.svg`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const handleDownload = () => {
     if (!qrUrl) return;
@@ -224,12 +248,22 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
         </div>
 
         {qrUrl && (
-          <button
-            onClick={handleDownload}
-            className="mt-6 bg-purple-600 text-white font-bold py-2 px-8 rounded-md hover:bg-purple-700 transition-colors"
-          >
-            {t('components.qrGenerator.download')}
-          </button>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              onClick={handleDownload}
+              className="bg-purple-600 text-white font-bold py-2 px-8 rounded-md hover:bg-purple-700 transition-colors"
+            >
+              {t('components.qrGenerator.download')}
+            </button>
+            {qrSvg && (
+              <button
+                onClick={handleDownloadSvg}
+                className="bg-gray-700 text-white font-bold py-2 px-8 rounded-md hover:bg-gray-800 dark:bg-gray-600 dark:hover:bg-gray-500 transition-colors"
+              >
+                {t('components.qrGenerator.downloadSvg')}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>

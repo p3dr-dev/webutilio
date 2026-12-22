@@ -1314,7 +1314,9 @@
       "pixCodeLabel": "Код Pix для копирования",
       "copyPix": "Копировать",
       "pixCopied": "Код Pix скопирован!"
-    },
+,
+        "downloadSvg": "Скачать SVG (печать)"
+      },
     "exifExtractor": {
       "selectImage": "Выбрать фотографию",
       "noExif": "Метаданные EXIF не найдены в этом изображении.",

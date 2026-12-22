@@ -1314,7 +1314,9 @@
       "pixCodeLabel": "Pix copia e cola",
       "copyPix": "Copiar",
       "pixCopied": "Código Pix copiado!"
-    },
+,
+        "downloadSvg": "Baixar SVG (impressão)"
+      },
     "exifExtractor": {
       "selectImage": "Selecionar Foto",
       "noExif": "Nenhum metadado EXIF encontrado nesta imagem.",
