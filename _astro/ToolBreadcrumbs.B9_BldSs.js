@@ -1,9 +1,9 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { g as getBlogPosts, a as getPostSlug } from './blog.CNR3Q-ar.js';
+import { g as getBlogPosts, a as getPostSlug } from './blog.RVdp90Ip.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
-import { t as toolBasePath } from './Layout.CNEo5EqA.js';
+import { t as toolBasePath } from './Layout.KUUC4QyY.js';
 
 const TOOL_GUIDES = {
   "background-remover": ["remove-image-background"],
