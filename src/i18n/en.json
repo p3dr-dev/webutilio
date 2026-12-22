@@ -89,6 +89,8 @@
     "screen-recorder": "Uses getDisplayMedia to capture the screen and MediaRecorder to record WebM/MP4 into memory, producing a downloadable file without leaving the browser."
 ,
       "compound-interest-calculator": "Computes the balance month by month with interest on the previous balance plus the contribution: balance = balance × (1 + rate) + contribution. The table summarizes every 12 months."
+,
+      "document-validator": "Strips the mask, checks the length (11 or 14 digits), rejects repeated sequences and recomputes the check digits with the official CPF/CNPJ weights, comparing them with the provided digits."
   },
   "howToUse": {
     "background-remover": [
@@ -952,6 +954,33 @@
           "Compare the final balance with the total invested"
         ]
       }
+,
+      "document-validator": {
+        "title": "CPF and CNPJ Validator Online Free",
+        "description": "Validate CPF and CNPJ instantly: check the check digits, see the formatted document and avoid registration errors - all in your browser, no data sent.",
+        "icon": "🪪",
+        "features": [
+          "Validates CPF and CNPJ with check digits",
+          "Detects the type by length",
+          "Formats as you type",
+          "Nothing is sent to a server"
+        ],
+        "faq": [
+          {
+            "q": "Does validation prove the CPF exists?",
+            "a": "No. It checks the format and check digits - only the Brazilian Federal Revenue knows whether the number is active."
+          },
+          {
+            "q": "Why is 111.111.111-11 invalid?",
+            "a": "Repeated sequences pass the math but are not real documents, so they are rejected."
+          }
+        ],
+        "howToUse": [
+          "Type or paste the CPF or CNPJ",
+          "See the formatted document",
+          "Check the result (valid or invalid)"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1524,6 +1553,17 @@
         "balance": "Balance",
         "invested": "Invested",
         "interest": "Interest"
+      }
+,
+      "cpfCnpj": {
+        "label": "CPF or CNPJ",
+        "placeholder": "000.000.000-00 or 00.000.000/0000-00",
+        "validCpf": "Valid CPF",
+        "validCnpj": "Valid CNPJ",
+        "invalidCpf": "Invalid CPF - check the digits",
+        "invalidCnpj": "Invalid CNPJ - check the digits",
+        "hint": "Validates format and check digits. It does not query the Federal Revenue.",
+        "digitsHint": "Type 11 digits (CPF) or 14 (CNPJ)."
       }
   },
   "privacyPage": {

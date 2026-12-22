@@ -29,6 +29,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'unit-converter': ['unit-converter-guide'],
   'percentage-calculator': ['percentage-calculator-guide'],
   'compound-interest-calculator': ['compound-interest-guide'],
+  'document-validator': ['cpf-cnpj-validation'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],

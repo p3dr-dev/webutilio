@@ -89,6 +89,8 @@
     "screen-recorder": "Usa getDisplayMedia para capturar a tela e MediaRecorder para gravar o vídeo em WebM/MP4 na memória, gerando o arquivo para download sem sair do navegador."
 ,
       "compound-interest-calculator": "Calcula mês a mês o saldo com juros sobre o saldo anterior, somando o aporte: saldo = saldo × (1 + taxa) + aporte. A tabela mostra um resumo a cada 12 meses."
+,
+      "document-validator": "Remove a máscara, confere o tamanho (11 ou 14 dígitos), rejeita sequências repetidas e recalcula os dígitos verificadores com os pesos oficiais do CPF/CNPJ, comparando com os dígitos informados."
   },
   "howToUse": {
     "background-remover": [
@@ -952,6 +954,33 @@
           "Compare o montante final com o total investido"
         ]
       }
+,
+      "document-validator": {
+        "title": "Validador de CPF e CNPJ Online Grátis",
+        "description": "Valide CPF e CNPJ na hora: confira os dígitos verificadores, veja o documento formatado e evite erros em cadastros - tudo no navegador, sem enviar dados.",
+        "icon": "🪪",
+        "features": [
+          "Valida CPF e CNPJ pelos dígitos verificadores",
+          "Detecta o tipo pelo tamanho",
+          "Formata enquanto digita",
+          "Não envia nada para servidor"
+        ],
+        "faq": [
+          {
+            "q": "A validação garante que o CPF existe?",
+            "a": "Não. Ela confere o formato e os dígitos verificadores - apenas a Receita Federal sabe se o número está ativo."
+          },
+          {
+            "q": "Por que 111.111.111-11 é inválido?",
+            "a": "Sequências repetidas passam no cálculo matemático, mas não são documentos reais, então são rejeitadas."
+          }
+        ],
+        "howToUse": [
+          "Digite ou cole o CPF ou CNPJ",
+          "Veja o documento formatado",
+          "Confira o resultado (válido ou inválido)"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1524,6 +1553,17 @@
         "balance": "Saldo",
         "invested": "Investido",
         "interest": "Juros"
+      }
+,
+      "cpfCnpj": {
+        "label": "CPF ou CNPJ",
+        "placeholder": "000.000.000-00 ou 00.000.000/0000-00",
+        "validCpf": "CPF válido",
+        "validCnpj": "CNPJ válido",
+        "invalidCpf": "CPF inválido - verifique os dígitos",
+        "invalidCnpj": "CNPJ inválido - verifique os dígitos",
+        "hint": "Valida formato e dígitos verificadores. Não consulta a Receita Federal.",
+        "digitsHint": "Digite 11 dígitos (CPF) ou 14 (CNPJ)."
       }
   },
   "privacyPage": {

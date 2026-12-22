@@ -89,6 +89,8 @@
     "screen-recorder": "Usa getDisplayMedia para capturar la pantalla y MediaRecorder para grabar el video en WebM/MP4 en memoria, generando el archivo para descargar sin salir del navegador."
 ,
       "compound-interest-calculator": "Calcula mes a mes el saldo con interés sobre el saldo anterior más el aporte: saldo = saldo × (1 + tasa) + aporte. La tabla resume cada 12 meses."
+,
+      "document-validator": "Quita la máscara, comprueba el largo (11 o 14 dígitos), rechaza secuencias repetidas y recalcula los dígitos verificadores con los pesos oficiales del CPF/CNPJ, comparándolos con los informados."
   },
   "howToUse": {
     "background-remover": [
@@ -952,6 +954,33 @@
           "Compara el saldo final con el total invertido"
         ]
       }
+,
+      "document-validator": {
+        "title": "Validador de CPF y CNPJ Online Gratis",
+        "description": "Valida CPF y CNPJ al instante: comprueba los dígitos verificadores, ve el documento formateado y evita errores en registros - todo en el navegador, sin enviar datos.",
+        "icon": "🪪",
+        "features": [
+          "Valida CPF y CNPJ por los dígitos verificadores",
+          "Detecta el tipo por longitud",
+          "Formatea mientras escribes",
+          "Nada se envía a un servidor"
+        ],
+        "faq": [
+          {
+            "q": "¿La validación garantiza que el CPF existe?",
+            "a": "No. Comprueba el formato y los dígitos verificadores - solo la Receita Federal sabe si el número está activo."
+          },
+          {
+            "q": "¿Por qué 111.111.111-11 es inválido?",
+            "a": "Las secuencias repetidas pasan la matemática, pero no son documentos reales, por eso se rechazan."
+          }
+        ],
+        "howToUse": [
+          "Escribe o pega el CPF o CNPJ",
+          "Ve el documento formateado",
+          "Comprueba el resultado (válido o inválido)"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1524,6 +1553,17 @@
         "balance": "Saldo",
         "invested": "Invertido",
         "interest": "Intereses"
+      }
+,
+      "cpfCnpj": {
+        "label": "CPF o CNPJ",
+        "placeholder": "000.000.000-00 o 00.000.000/0000-00",
+        "validCpf": "CPF válido",
+        "validCnpj": "CNPJ válido",
+        "invalidCpf": "CPF inválido - revisa los dígitos",
+        "invalidCnpj": "CNPJ inválido - revisa los dígitos",
+        "hint": "Valida formato y dígitos verificadores. No consulta la Receita Federal.",
+        "digitsHint": "Escribe 11 dígitos (CPF) o 14 (CNPJ)."
       }
   },
   "privacyPage": {

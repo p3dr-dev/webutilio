@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'document-validator',
+    category: 'text',
+    slugs: {
+      pt: 'validador-cpf-cnpj',
+      en: 'cpf-cnpj-validator',
+      es: 'validador-cpf-cnpj',
+      fr: 'validateur-cpf-cnpj',
+      de: 'cpf-cnpj-pruefer',
+      ru: 'validator-cpf-cnpj',
+    },
+    icon: '🪪',
+    keywords: ['cpf validator', 'cnpj validator', 'validar cpf', 'validar cnpj', 'documento brasil'],
+  },
+  {
     id: 'compound-interest-calculator',
     category: 'converters',
     slugs: {

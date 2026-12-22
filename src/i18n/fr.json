@@ -89,6 +89,8 @@
     "screen-recorder": "Utilise getDisplayMedia pour capturer l'écran et MediaRecorder pour enregistrer la vidéo en WebM/MP4 en mémoire, en générant le fichier à télécharger sans quitter le navigateur."
 ,
       "compound-interest-calculator": "Calcule le solde mois par mois avec les intérêts sur le solde précédent plus le versement : solde = solde × (1 + taux) + versement. Le tableau résume tous les 12 mois."
+,
+      "document-validator": "Retire le masque, vérifie la longueur (11 ou 14 chiffres), rejette les séquences répétées et recalcule les chiffres de contrôle avec les poids officiels du CPF/CNPJ, en les comparant à ceux fournis."
   },
   "howToUse": {
     "background-remover": [
@@ -952,6 +954,33 @@
           "Comparez le solde final au total investi"
         ]
       }
+,
+      "document-validator": {
+        "title": "Validateur de CPF et CNPJ en Ligne Gratuit",
+        "description": "Validez CPF et CNPJ instantanément : vérifiez les chiffres de contrôle, voyez le document formaté et évitez les erreurs de saisie - tout dans le navigateur, sans envoi de données.",
+        "icon": "🪪",
+        "features": [
+          "Valide CPF et CNPJ par les chiffres de contrôle",
+          "Détecte le type par la longueur",
+          "Formate pendant la saisie",
+          "Rien n'est envoyé à un serveur"
+        ],
+        "faq": [
+          {
+            "q": "La validation prouve-t-elle que le CPF existe ?",
+            "a": "Non. Elle vérifie le format et les chiffres de contrôle - seul le fisc brésilien sait si le numéro est actif."
+          },
+          {
+            "q": "Pourquoi 111.111.111-11 est-il invalide ?",
+            "a": "Les séquences répétées passent le calcul mais ne sont pas de vrais documents, donc elles sont rejetées."
+          }
+        ],
+        "howToUse": [
+          "Saisissez ou collez le CPF ou CNPJ",
+          "Voyez le document formaté",
+          "Vérifiez le résultat (valide ou invalide)"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1524,6 +1553,17 @@
         "balance": "Solde",
         "invested": "Investi",
         "interest": "Intérêts"
+      }
+,
+      "cpfCnpj": {
+        "label": "CPF ou CNPJ",
+        "placeholder": "000.000.000-00 ou 00.000.000/0000-00",
+        "validCpf": "CPF valide",
+        "validCnpj": "CNPJ valide",
+        "invalidCpf": "CPF invalide - vérifiez les chiffres",
+        "invalidCnpj": "CNPJ invalide - vérifiez les chiffres",
+        "hint": "Valide le format et les chiffres de contrôle. Ne consulte pas le fisc.",
+        "digitsHint": "Saisissez 11 chiffres (CPF) ou 14 (CNPJ)."
       }
   },
   "privacyPage": {

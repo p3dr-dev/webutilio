@@ -89,6 +89,8 @@
     "screen-recorder": "Nutzt getDisplayMedia zur Bildschirmaufnahme und MediaRecorder, um das Video als WebM/MP4 im Speicher aufzunehmen und als Download bereitzustellen – ohne den Browser zu verlassen."
 ,
       "compound-interest-calculator": "Berechnet den Stand Monat für Monat mit Zinsen auf den vorherigen Stand plus Einzahlung: Stand = Stand × (1 + Zins) + Einzahlung. Die Tabelle fasst alle 12 Monate zusammen."
+,
+      "document-validator": "Entfernt die Maske, prüft die Länge (11 oder 14 Ziffern), lehnt wiederholte Folgen ab und berechnet die Prüfziffern mit den offiziellen CPF/CNPJ-Gewichten neu, verglichen mit den eingegebenen Ziffern."
   },
   "howToUse": {
     "background-remover": [
@@ -952,6 +954,33 @@
           "Endstand mit dem eingezahlten Betrag vergleichen"
         ]
       }
+,
+      "document-validator": {
+        "title": "CPF- und CNPJ-Prüfer Online Kostenlos",
+        "description": "CPF und CNPJ sofort prüfen: Prüfziffern kontrollieren, das formatierte Dokument sehen und Eingabefehler vermeiden - alles im Browser, ohne Datenversand.",
+        "icon": "🪪",
+        "features": [
+          "Prüft CPF und CNPJ über die Prüfziffern",
+          "Erkennt den Typ an der Länge",
+          "Formatiert beim Tippen",
+          "Nichts wird an einen Server gesendet"
+        ],
+        "faq": [
+          {
+            "q": "Beweist die Prüfung, dass die CPF existiert?",
+            "a": "Nein. Sie prüft Format und Prüfziffern - nur das brasilianische Finanzamt weiß, ob die Nummer aktiv ist."
+          },
+          {
+            "q": "Warum ist 111.111.111-11 ungültig?",
+            "a": "Wiederholte Folgen bestehen die Mathematik, sind aber keine echten Dokumente, daher werden sie abgelehnt."
+          }
+        ],
+        "howToUse": [
+          "CPF oder CNPJ eingeben oder einfügen",
+          "Das formatierte Dokument sehen",
+          "Das Ergebnis prüfen (gültig oder ungültig)"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1524,6 +1553,17 @@
         "balance": "Stand",
         "invested": "Eingezahlt",
         "interest": "Zinsen"
+      }
+,
+      "cpfCnpj": {
+        "label": "CPF oder CNPJ",
+        "placeholder": "000.000.000-00 oder 00.000.000/0000-00",
+        "validCpf": "Gültige CPF",
+        "validCnpj": "Gültige CNPJ",
+        "invalidCpf": "Ungültige CPF - Ziffern prüfen",
+        "invalidCnpj": "Ungültige CNPJ - Ziffern prüfen",
+        "hint": "Prüft Format und Prüfziffern. Fragt das Finanzamt nicht ab.",
+        "digitsHint": "11 Ziffern (CPF) oder 14 (CNPJ) eingeben."
       }
   },
   "privacyPage": {
