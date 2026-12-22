@@ -1,0 +1,44 @@
+---
+import { TOOL_GUIDES } from '../data/toolGuides';
+import { tools } from '../data/tools';
+import { getPostSlug, type BlogPost } from '../lib/blog';
+import { toolBasePath, type Language } from '../lib/slugs';
+import { withBase } from '../lib/urls';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  post: BlogPost;
+  lang: Language;
+}
+
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const slug = getPostSlug(post);
+const relatedTools = tools.filter((tool) => (TOOL_GUIDES[tool.id] ?? []).includes(slug));
+---
+
+{relatedTools.length > 0 && (
+  <section class="mt-10">
+    <h2 class="text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-3">
+      {t('components.toolCta.heading')}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {relatedTools.map((tool) => (
+        <a
+          href={withBase(`/${lang}/${toolBasePath[lang]}/${tool.slugs[lang]}/`)}
+          class="group flex items-center gap-4 p-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-900/40 rounded-xl hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-md transition-all"
+        >
+          <span class="text-3xl" aria-hidden="true">{tool.icon}</span>
+          <span class="min-w-0">
+            <span class="block font-semibold text-gray-800 dark:text-gray-100 text-sm leading-snug line-clamp-2 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
+              {t(`tools.${tool.id}.title`)}
+            </span>
+            <span class="block mt-1 text-xs font-bold text-purple-600 dark:text-purple-400">
+              {t('components.toolCta.open')} →
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

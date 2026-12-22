@@ -1614,6 +1614,8 @@
           "obesity3": "Adipositas Grad III"
         }
       }
+,
+    "toolCta": {"heading":"Nutze das Werkzeug","open":"Werkzeug öffnen"}
   },
   "privacyPage": {
     "title": "Datenschutzerklärung",

@@ -8,6 +8,7 @@ import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import BlogBreadcrumbs from '../../../components/BlogBreadcrumbs.astro';
 import AuthorCard from '../../../components/AuthorCard.astro';
+import ToolCta from '../../../components/ToolCta.astro';
 import { getReadingTime, getHeadings, getFaq } from '../../../lib/blog';
 import { withBase, absoluteUrl } from '../../../lib/urls';
 
@@ -78,6 +79,8 @@ const alternates = await getPostAlternates(post);
         {t('site.allTools')}
       </a>
     </div>
+    <ToolCta post={post} lang={lang} />
+
     <AuthorCard lang="de" />
 
     <RelatedPosts post={post} lang={lang} />

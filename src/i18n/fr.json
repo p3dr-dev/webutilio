@@ -1614,6 +1614,8 @@
           "obesity3": "Obésité classe III"
         }
       }
+,
+    "toolCta": {"heading":"Utilisez l'outil","open":"Ouvrir l'outil"}
   },
   "privacyPage": {
     "title": "Politique de confidentialité",

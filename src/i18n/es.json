@@ -1614,6 +1614,8 @@
           "obesity3": "Obesidad grado III"
         }
       }
+,
+    "toolCta": {"heading":"Usa la herramienta","open":"Abrir herramienta"}
   },
   "privacyPage": {
     "title": "Política de Privacidad",
