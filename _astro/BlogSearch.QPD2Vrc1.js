@@ -1,7 +1,7 @@
 import { d as createAstro, c as createComponent, b as renderTemplate, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { g as getBlogPosts, a as getPostSlug } from './blog.Barf14m5.js';
+import { g as getBlogPosts, a as getPostSlug } from './blog.D16z5bJS.js';
 import { a as absoluteUrl } from './urls.BL2V1Rhv.js';
 import { jsxs, jsx } from 'react/jsx-runtime';
 import { useState, useCallback, useEffect } from 'react';
