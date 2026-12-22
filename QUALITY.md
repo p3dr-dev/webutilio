@@ -34,11 +34,9 @@ A auditoria SEO roda **depois** do build e verifica, em cada página gerada:
 
 ## Dependências e segurança
 
-`npm audit` (22/12/2026): **52 vulnerabilidades** (3 críticas, 20 altas, 26 moderadas, 3 baixas), todas em dependências de build/dev (cadeia do Astro 5 e integrações). O site publicado é estático - nada de `node_modules` vai para o ar - então a exposição em runtime é mínima.
+`npm audit` (22/12/2026, após a migração para Astro 7): **17 vulnerabilidades** (0 críticas, 5 altas, 12 moderadas) - eram 52 (3 críticas) no Astro 5. Todas em dependências de build/dev; o site publicado é estático e nada de `node_modules` vai para o ar.
 
-A correção indicada pelo npm exige **Astro 7** (breaking change). A migração fica registrada como o próximo grande upgrade, a ser validado pela suíte completa e pelo Lighthouse.
-
-Levantamento do ecossistema (22/12/2026): `astro` 7.5.3, `@astrojs/react` 7.1.11, `@astrojs/tailwind` 6.0.2, `@astrojs/sitemap` 3.7.8, `@astrojs/check` 0.9.12, `@vite-pwa/astro` 2.0.5 e `@astrojs/markdown-remark` 7.4.0. O Astro 7 exige Node 22+ (os workflows já usam Node 22), tem compilador mais rígido e usa o processador Markdown Sätteri por padrão.
+Stack atual: **Astro 7.5 + Vite 8**, `@astrojs/react` 7, `@astrojs/sitemap` 3, `@astrojs/check` 0.9, `@vite-pwa/astro` 2 e Tailwind via PostCSS (a integração `@astrojs/tailwind` foi removida no Astro 7). Node 22+ (os workflows já usam Node 22).
 
 ## Deploy
 

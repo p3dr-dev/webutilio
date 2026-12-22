@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration } from '@vite-pwa/astro';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -48,7 +47,6 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     react(), 
-    tailwind(), 
     sitemap({
       filter: (page) => !page.includes('/404'),
       serialize: (item) => {
@@ -60,7 +58,7 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
-    AstroPWA({
+    AstroPWAIntegration({
       mode: 'production',
       base: p('/'),
       scope: p('/'),
