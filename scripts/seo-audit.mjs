@@ -92,6 +92,30 @@ const audit = (path) => {
 
 walk(root);
 
+// Sitemap and RSS coverage against the generated pages.
+const canonicalSet = new Set(pages.map((page) => page.canonical));
+const sitemapPath = join(root, 'sitemap-0.xml');
+if (existsSync(sitemapPath)) {
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => normalizeUrl(m[1]));
+  const sitemapSet = new Set(locs);
+  for (const loc of locs) if (!canonicalSet.has(loc)) problems.push(`sitemap lista URL inexistente: ${loc}`);
+  for (const page of pages) if (!sitemapSet.has(page.canonical)) problems.push(`página fora do sitemap: ${page.rel}`);
+}
+for (const lang of ['pt', 'en', 'es', 'fr', 'de', 'ru']) {
+  const rssPath = join(root, lang, 'rss.xml');
+  if (!existsSync(rssPath)) {
+    problems.push(`RSS ausente: ${lang}/rss.xml`);
+    continue;
+  }
+  const rss = readFileSync(rssPath, 'utf8');
+  if (!rss.trimEnd().endsWith('</rss>')) problems.push(`RSS malformado: ${lang}/rss.xml`);
+  for (const match of rss.matchAll(/<link>([^<]+)<\/link>/g)) {
+    const url = normalizeUrl(match[1]);
+    if (!canonicalSet.has(url)) problems.push(`RSS ${lang} aponta URL inexistente: ${url}`);
+  }
+}
+
 // International SEO: every hreflang must exist and be reciprocal.
 const byUrl = new Map();
 for (const page of pages) {

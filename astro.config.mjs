@@ -48,7 +48,16 @@ export default defineConfig({
   integrations: [
     react(), 
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // 404 pages and the root language-redirect page are noindex: keep them out.
+      filter: (page) => {
+        if (page.includes('/404')) return false;
+        try {
+          const normalize = (value) => value.replace(/\/+$/, '');
+          return normalize(new URL(page).pathname) !== normalize(base);
+        } catch {
+          return true;
+        }
+      },
       serialize: (item) => {
         const pathname = new URL(item.url).pathname;
         const withoutBase = basePrefix && pathname.startsWith(basePrefix)
