@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 36 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 37 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -56,6 +56,7 @@ O **SLIT.IO** é uma coleção de 36 utilitários web que rodam inteiramente no 
 | Codificador e Decodificador de Entidades HTML | Texto | Escape caracteres HTML (& < > " ') ou converta acentos em entidades numéricas - e decodifique qualquer enti… |
 | Ferramenta PDF: Juntar, Extrair Páginas e Imagem para PDF | Arquivos | Junte PDFs, extraia intervalos de páginas e transforme imagens em PDF - grátis, sem enviar seus arquivos pa… |
 | Recortar Imagem Online | Imagens | Recorte imagens com precisão: seleção arrastável, proporções fixas, coordenadas exatas em pixels e saída PN… |
+| Calculadora de Datas Online Grátis | Conversores | Calcule a diferença entre duas datas em dias, semanas e anos/meses/dias - e descubra a idade exata, tudo no… |
 | Conversor de Bases Numéricas Online Grátis | Conversores | Converta entre binário, octal, decimal e hexadecimal com precisão de BigInt - sem limite de 32/64 bits, tud… |
 | Calculadora de Horas Trabalhadas Online Grátis | Conversores | Calcule horas trabalhadas entre dois horários, desconte o intervalo e veja o valor a receber pela hora - tu… |
 | Calculadora de Financiamento Online Grátis | Conversores | Simule financiamento pela Tabela Price ou SAC: veja a primeira e a última parcela, juros totais e total pag… |
