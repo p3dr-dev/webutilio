@@ -1,7 +1,7 @@
 {
   "name": "web-util-io",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "scripts": {
     "dev": "node node_modules/astro/astro.js dev",
     "start": "node node_modules/astro/astro.js dev",

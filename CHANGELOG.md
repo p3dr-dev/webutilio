@@ -4,6 +4,20 @@ All notable changes to SLIT.IO will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+Primeira versão estável do SLIT.IO como portal multilíngue completo.
+
+### Destaques
+- 37 ferramentas client-side em 6 idiomas (pt, en, es, fr, de, ru)
+- PWA instalável com precache otimizado (FFmpeg e modelos de IA sob demanda)
+- Blog com SEO completo: hreflang recíproco, FAQPage, BlogPosting, BreadcrumbList, RSS por idioma, sitemap com lastmod
+- AdSense integrado e pronto (Auto ads, unidade manual do blog, ads.txt, consentimento)
+- Suíte com 272 testes, astro check e ESLint limpos, auditoria SEO própria e Lighthouse 100/100/100 em todos os templates
+- Deploy automático no GitHub Pages a cada push na main
+
+
+
 ### Added
 - Screen Recorder tool (getDisplayMedia + MediaRecorder, local WebM/MP4 download) with a PT/EN guide
 - `howToUse` step lists for all 29 tools in all 6 languages (the "How to use" section now renders on every tool page)
