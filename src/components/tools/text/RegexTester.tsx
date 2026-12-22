@@ -86,7 +86,7 @@ const RegexTester: React.FC<{ lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru' }> =
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('components.regex.pattern')}</label>
         <div className="flex gap-2">
-          <span className="flex items-center px-2 bg-gray-100 dark:bg-gray-700 border border-r-0 border-gray-300 dark:border-gray-600 rounded-l-md text-gray-500 dark:text-gray-400 font-mono text-sm">/</span>
+          <span className="flex items-center px-2 bg-gray-100 dark:bg-gray-700 border border-r-0 border-gray-300 dark:border-gray-600 rounded-l-md text-gray-500 dark:text-gray-300 font-mono text-sm">/</span>
           <input
             type="text"
             className="flex-1 p-2 border border-gray-300 rounded-r-md font-mono text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
@@ -94,7 +94,7 @@ const RegexTester: React.FC<{ lang: 'pt' | 'en' | 'es' | 'fr' | 'de' | 'ru' }> =
             value={pattern}
             onChange={(e) => setPattern(e.target.value)}
           />
-          <span className="flex items-center px-2 bg-gray-100 dark:bg-gray-700 border border-l-0 border-gray-300 dark:border-gray-600 rounded-r-md text-gray-500 dark:text-gray-400 font-mono text-sm">/{flagString}</span>
+          <span className="flex items-center px-2 bg-gray-100 dark:bg-gray-700 border border-l-0 border-gray-300 dark:border-gray-600 rounded-r-md text-gray-500 dark:text-gray-300 font-mono text-sm">/{flagString}</span>
         </div>
       </div>
 
