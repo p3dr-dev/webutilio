@@ -1,0 +1,39 @@
+# Qualidade e Verificação
+
+Este documento registra os portões de qualidade do SLIT.IO e como reproduzi-los.
+
+## Comandos
+
+```bash
+npm run test:run     # Vitest (unitários)
+npm run check        # astro check (TypeScript + templates)
+npm run lint         # ESLint
+npm run build        # build de produção
+npm run audit:seo    # auditoria estática do dist/ (SEO, a11y básica, links, hreflang)
+```
+
+A auditoria SEO roda **depois** do build e verifica, em cada página gerada:
+
+- `<title>`, meta description, canonical e `lang`
+- exatamente um `<h1>`
+- `<img>` com `alt` e links `target="_blank"` com `rel`
+- links relativos resolvendo para arquivos existentes
+- hreflang: existência do destino, auto-referência e reciprocidade
+
+## Lighthouse (GitHub Pages, 22/12/2026)
+
+| Template | Acessibilidade | Boas práticas | SEO |
+|---|---|---|---|
+| Home (`/pt/`) | 100 | 100 | 100 |
+| Hub de ferramentas (`/pt/ferramentas/`) | 100 | 100 | 100 |
+| Página de ferramenta (`/pt/ferramentas/gerador-qrcode/`) | 100 | 100 | 100 |
+| Validador CPF/CNPJ (`/pt/ferramentas/validador-cpf-cnpj/`) | 100 | 100 | 100 |
+| Índice do blog (`/pt/blog/`) | 100 | 100 | 100 |
+| Post do blog (`/pt/blog/pix-qr-code-guide/`) | 100 | 100 | 100 |
+| Página estática (`/pt/sobre/`) | 100 | 100 | 100 |
+
+## Deploy
+
+Push na `main` dispara o CI e o workflow **Deploy to GitHub Pages**
+(`.github/workflows/deploy-pages.yml`), que publica o build em
+<https://p3dr-dev.github.io/webutilio/> (branch `gh-pages`).

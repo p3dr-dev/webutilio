@@ -130,6 +130,10 @@ npm run indexnow       # avisa o IndexNow (Bing/Yandex) sobre as URLs publicadas
 
 O workflow `.github/workflows/deploy-pages.yml` repete o deploy a cada push na `main`.
 
+## Qualidade
+
+Os portões de qualidade (testes, check, lint, auditoria SEO e Lighthouse) estão documentados em [QUALITY.md](./QUALITY.md).
+
 ## Contribuir
 
 Contribuições são muito bem-vindas! Veja o [Guia de Contribuição](CONTRIBUTING.md) para mais detalhes.
