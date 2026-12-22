@@ -59,7 +59,7 @@ const ColorPicker: React.FC<{ lang: Language }> = ({ lang }) => {
 
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">HEX</span>
+            <label htmlFor="color-hex" className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">HEX</label>
             <input
               id="color-hex"
               type="text"
@@ -73,7 +73,7 @@ const ColorPicker: React.FC<{ lang: Language }> = ({ lang }) => {
           {rgb && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">RGB</span>
+                <label htmlFor="color-rgb" className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">RGB</label>
                 <input
                   id="color-rgb"
                   type="text"
@@ -86,7 +86,7 @@ const ColorPicker: React.FC<{ lang: Language }> = ({ lang }) => {
 
               {hsl && (
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">HSL</span>
+                  <label htmlFor="color-hsl" className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">HSL</label>
                   <input
                     id="color-hsl"
                     type="text"
