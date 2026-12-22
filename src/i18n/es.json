@@ -1316,6 +1316,9 @@
       "pixCopied": "¡Código Pix copiado!"
 ,
         "downloadSvg": "Descargar SVG (impresión)"
+,
+        "sizeLabel": "Tamaño (px)",
+        "levelLabel": "Corrección de error"
       },
     "exifExtractor": {
       "selectImage": "Seleccionar Foto",

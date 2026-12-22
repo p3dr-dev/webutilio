@@ -1316,6 +1316,9 @@
       "pixCopied": "Pix code copied!"
 ,
         "downloadSvg": "Download SVG (print)"
+,
+        "sizeLabel": "Size (px)",
+        "levelLabel": "Error correction"
       },
     "exifExtractor": {
       "selectImage": "Select Photo",

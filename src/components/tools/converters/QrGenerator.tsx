@@ -22,6 +22,8 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
   const [pix, setPix] = useState({ key: '', name: '', city: '', amount: '', txid: '' });
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   const [qrSvg, setQrSvg] = useState<string | null>(null);
+  const [size, setSize] = useState(1024);
+  const [level, setLevel] = useState<'L' | 'M' | 'Q' | 'H'>('M');
 
   const payload = buildQrPayload({
     template,
@@ -45,7 +47,8 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
       return;
     }
     QRCode.toDataURL(payload, {
-      width: 1024,
+      width: size,
+      errorCorrectionLevel: level,
       margin: 2,
       color: { dark: '#000000', light: '#ffffff' },
     })
@@ -57,6 +60,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
       });
     QRCode.toString(payload, {
       type: 'svg',
+      errorCorrectionLevel: level,
       margin: 2,
       color: { dark: '#000000', light: '#ffffff' },
     })
@@ -72,7 +76,7 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
     return () => {
       cancelled = true;
     };
-  }, [payload]);
+  }, [payload, size, level]);
 
   const handleDownloadSvg = () => {
     if (!qrSvg) return;
@@ -119,6 +123,41 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
             {item.label}
           </button>
         ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 mb-4 text-left">
+        <div>
+          <label htmlFor="qr-size" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
+            {t('components.qrGenerator.sizeLabel')}
+          </label>
+          <select
+            id="qr-size"
+            className={fieldClass}
+            value={size}
+            onChange={(e) => setSize(Number(e.target.value))}
+          >
+            <option value={256}>256 px</option>
+            <option value={512}>512 px</option>
+            <option value={1024}>1024 px</option>
+            <option value={2048}>2048 px</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="qr-level" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
+            {t('components.qrGenerator.levelLabel')}
+          </label>
+          <select
+            id="qr-level"
+            className={fieldClass}
+            value={level}
+            onChange={(e) => setLevel(e.target.value as 'L' | 'M' | 'Q' | 'H')}
+          >
+            <option value="L">L</option>
+            <option value="M">M</option>
+            <option value="Q">Q</option>
+            <option value="H">H</option>
+          </select>
+        </div>
       </div>
 
       {template === 'text' && (
