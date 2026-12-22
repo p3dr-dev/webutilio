@@ -32,6 +32,12 @@ A auditoria SEO roda **depois** do build e verifica, em cada página gerada:
 | Post do blog (`/pt/blog/pix-qr-code-guide/`) | 100 | 100 | 100 |
 | Página estática (`/pt/sobre/`) | 100 | 100 | 100 |
 
+## Dependências e segurança
+
+`npm audit` (22/12/2026): **52 vulnerabilidades** (3 críticas, 20 altas, 26 moderadas, 3 baixas), todas em dependências de build/dev (cadeia do Astro 5 e integrações). O site publicado é estático - nada de `node_modules` vai para o ar - então a exposição em runtime é mínima.
+
+A correção indicada pelo npm exige **Astro 7** (breaking change). A migração fica registrada como o próximo grande upgrade, a ser validado pela suíte completa e pelo Lighthouse.
+
 ## Deploy
 
 Push na `main` dispara o CI e o workflow **Deploy to GitHub Pages**
