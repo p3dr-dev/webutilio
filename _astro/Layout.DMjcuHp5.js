@@ -1,9 +1,9 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, e as renderComponent, f as defineScriptVars, g as renderScript, F as Fragment, h as renderSlot, r as renderHead } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations, g as getBlogPosts, a as getPostSlug } from './blog.DFzpM-vZ.js';
+import { u as useTranslations, g as getBlogPosts, a as getPostSlug } from './blog.Ds5F9ByW.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
-import { $ as $$Image } from './_astro_assets.BJW88SB2.js';
+import { $ as $$Image } from './_astro_assets.Bhz5Wx6e.js';
 
 const $$Astro$7 = createAstro("https://p3dr-dev.github.io");
 const $$ThemeToggle = createComponent(($$result, $$props, $$slots) => {
