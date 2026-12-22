@@ -1,7 +1,7 @@
 import { d as createAstro, c as createComponent, b as renderTemplate, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { g as getBlogPosts, a as getPostSlug } from './blog.BhL6ESvr.js';
+import { g as getBlogPosts, a as getPostSlug } from './blog.k0OAaXSO.js';
 import { a as absoluteUrl } from './urls.BL2V1Rhv.js';
 
 var __freeze = Object.freeze;
