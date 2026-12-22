@@ -119,13 +119,7 @@ export default defineConfig({
             src: p('/static/images/slit_preto.png'),
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: p('/static/images/icon-192.png'),
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'maskable'
+            purpose: 'any maskable'
           }
         ],
         screenshots: [
