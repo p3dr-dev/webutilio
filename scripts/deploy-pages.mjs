@@ -18,7 +18,7 @@ const run = (cmd, args, opts = {}) =>
   execFileSync(cmd, args, { cwd: root, stdio: 'inherit', ...opts });
 
 console.log(`[deploy] build -> ${siteUrl}${basePath}`);
-const build = spawnSync(process.execPath, ['node_modules/astro/astro.js', 'build'], {
+const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
   cwd: root,
   stdio: 'inherit',
   env: { ...process.env, SITE_URL: siteUrl, BASE_PATH: basePath },
