@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { businessDaysBetween, dateDifference, daysBetween, parseIsoDate } from '../dates';
+import { ageOn, businessDaysBetween, dateDifference, daysBetween, daysToNextBirthday, parseIsoDate } from '../dates';
 
 describe('parseIsoDate', () => {
   it('accepts real dates', () => {
@@ -55,5 +55,32 @@ describe('businessDaysBetween', () => {
   it('is symmetric and handles invalid dates', () => {
     expect(businessDaysBetween('2024-01-08', '2024-01-01')).toBe(5);
     expect(businessDaysBetween('x', '2024-01-01')).toBeNull();
+  });
+});
+
+describe('ageOn', () => {
+  it('returns years, months and days', () => {
+    expect(ageOn('2000-01-01', '2024-03-15')).toEqual({ years: 24, months: 2, days: 14 });
+    expect(ageOn('2024-02-29', '2025-02-28')).toEqual({ years: 0, months: 11, days: 30 });
+  });
+
+  it('rejects a birth date after the reference', () => {
+    expect(ageOn('2025-01-01', '2024-01-01')).toBeNull();
+    expect(ageOn('x', '2024-01-01')).toBeNull();
+  });
+});
+
+describe('daysToNextBirthday', () => {
+  it('counts days to the next birthday', () => {
+    expect(daysToNextBirthday('2000-06-10', '2024-01-01')).toBe(161);
+    expect(daysToNextBirthday('2000-06-10', '2024-06-10')).toBe(0);
+  });
+
+  it('rolls over to the next year after the date', () => {
+    expect(daysToNextBirthday('2000-01-01', '2024-01-02')).toBe(365);
+  });
+
+  it('returns null for invalid dates', () => {
+    expect(daysToNextBirthday('x', '2024-01-01')).toBeNull();
   });
 });

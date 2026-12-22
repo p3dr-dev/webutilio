@@ -35,6 +35,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'work-hours-calculator': ['work-hours-guide'],
   'base-converter': ['base-converter-guide'],
   'date-calculator': ['date-calculator-guide'],
+  'age-calculator': ['age-calculator-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'markdown-table-generator': ['markdown-table-generator-guide'],

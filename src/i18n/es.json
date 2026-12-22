@@ -103,6 +103,8 @@
       "date-calculator": "Convierte las fechas a UTC (evitando errores de zona horaria), cuenta los días corridos y descompone la diferencia en años, meses y días ajustando meses completos y el resto en días."
 ,
       "markdown-table-generator": "Divide cada línea por el delimitador, normaliza el número de columnas, escapa barras verticales y saltos de línea y arma el encabezado con la línea separadora en la alineación elegida."
+,
+      "age-calculator": "Convierte las fechas a UTC, avanza años y meses completos (ajustando al último día del mes cuando hace falta) y cuenta los días restantes; también suma los días corridos y la distancia al próximo cumpleaños."
   },
   "howToUse": {
     "background-remover": [
@@ -1155,6 +1157,33 @@
           "Copia la tabla Markdown"
         ]
       }
+,
+      "age-calculator": {
+        "title": "Calculadora de Edad Online Gratis",
+        "description": "Descubre tu edad exacta en años, meses y días, el total de días vividos y cuántos días faltan para tu próximo cumpleaños - todo en el navegador.",
+        "icon": "🎂",
+        "features": [
+          "Edad exacta en años, meses y días",
+          "Total de días vividos",
+          "Cuenta atrás para el próximo cumpleaños",
+          "Funciona con cualquier fecha"
+        ],
+        "faq": [
+          {
+            "q": "¿Cómo se calcula la edad?",
+            "a": "Por diferencia de calendario: años y meses completos más los días restantes, considerando años bisiestos."
+          },
+          {
+            "q": "¿Puedo calcular la edad en otra fecha?",
+            "a": "Sí - la 'fecha de referencia' puede ser cualquier día, útil para edades en contratos o eventos."
+          }
+        ],
+        "howToUse": [
+          "Ingresa la fecha de nacimiento",
+          "Ajusta la fecha de referencia si quieres",
+          "Mira la edad exacta, días totales y próximo cumpleaños"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1837,6 +1866,17 @@
         "copied": "¡Tabla copiada!",
         "empty": "La tabla aparece aquí...",
         "error": "No se pudo copiar"
+      }
+,
+      "ageCalculator": {
+        "birthLabel": "Fecha de nacimiento",
+        "referenceLabel": "Fecha de referencia",
+        "resultLabel": "Tu edad",
+        "yearsShort": "a",
+        "monthsShort": "m",
+        "daysShort": "d",
+        "totalDays": "Total de días",
+        "nextBirthday": "Días para el próximo cumpleaños"
       }
   },
   "privacyPage": {

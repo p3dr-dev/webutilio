@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'age-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-idade',
+      en: 'age-calculator',
+      es: 'calculadora-edad',
+      fr: 'calculatrice-age',
+      de: 'altersrechner',
+      ru: 'kalkulyator-vozrasta',
+    },
+    icon: '🎂',
+    keywords: ['age calculator', 'calculadora idade', 'how old am i', 'idade exata', 'birthday countdown'],
+  },
+  {
     id: 'markdown-table-generator',
     category: 'text',
     slugs: {

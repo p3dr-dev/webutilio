@@ -103,6 +103,8 @@
       "date-calculator": "Converts dates to UTC (avoiding timezone bugs), counts calendar days and splits the difference into years, months and days by adjusting whole months and the remainder in days."
 ,
       "markdown-table-generator": "Splits each line by the delimiter, normalizes the column count, escapes vertical bars and line breaks and builds the header with the separator line in the chosen alignment."
+,
+      "age-calculator": "Converts the dates to UTC, advances full years and months (clamping to the last day of the month when needed) and counts the remaining days; it also sums the calendar days and the distance to the next birthday."
   },
   "howToUse": {
     "background-remover": [
@@ -1155,6 +1157,33 @@
           "Copy the Markdown table"
         ]
       }
+,
+      "age-calculator": {
+        "title": "Age Calculator Online Free",
+        "description": "Find your exact age in years, months and days, the total days lived and how many days until your next birthday - all in your browser.",
+        "icon": "🎂",
+        "features": [
+          "Exact age in years, months and days",
+          "Total days lived",
+          "Countdown to the next birthday",
+          "Works with any date"
+        ],
+        "faq": [
+          {
+            "q": "How is age calculated?",
+            "a": "By calendar difference: full years and months plus the remaining days, accounting for leap years."
+          },
+          {
+            "q": "Can I compute the age on another date?",
+            "a": "Yes - the 'reference date' can be any day, useful for ages in contracts or events."
+          }
+        ],
+        "howToUse": [
+          "Enter the birth date",
+          "Adjust the reference date if you want",
+          "See the exact age, total days and next birthday"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1837,6 +1866,17 @@
         "copied": "Table copied!",
         "empty": "The table appears here...",
         "error": "Could not copy"
+      }
+,
+      "ageCalculator": {
+        "birthLabel": "Birth date",
+        "referenceLabel": "Reference date",
+        "resultLabel": "Your age",
+        "yearsShort": "y",
+        "monthsShort": "m",
+        "daysShort": "d",
+        "totalDays": "Total days",
+        "nextBirthday": "Days to the next birthday"
       }
   },
   "privacyPage": {

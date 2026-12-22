@@ -103,6 +103,8 @@
       "date-calculator": "Wandelt Daten in UTC um (vermeidet Zeitzonenfehler), zählt Kalendertage und zerlegt die Differenz in Jahre, Monate und Tage, indem ganze Monate und der Rest in Tagen angepasst werden."
 ,
       "markdown-table-generator": "Teilt jede Zeile am Trennzeichen, normalisiert die Spaltenzahl, escapt senkrechte Striche und Zeilenumbrüche und baut den Kopf mit der Trennzeile in der gewählten Ausrichtung."
+,
+      "age-calculator": "Wandelt die Daten in UTC um, rückt volle Jahre und Monate vor (bei Bedarf auf den Monatsletzten begrenzt) und zählt die restlichen Tage; es summiert auch die Kalendertage und die Entfernung zum nächsten Geburtstag."
   },
   "howToUse": {
     "background-remover": [
@@ -1155,6 +1157,33 @@
           "Markdown-Tabelle kopieren"
         ]
       }
+,
+      "age-calculator": {
+        "title": "Altersrechner Online Kostenlos",
+        "description": "Finde dein exaktes Alter in Jahren, Monaten und Tagen, die insgesamt gelebten Tage und wie viele Tage bis zum nächsten Geburtstag - alles im Browser.",
+        "icon": "🎂",
+        "features": [
+          "Exaktes Alter in Jahren, Monaten und Tagen",
+          "Gelebte Tage insgesamt",
+          "Countdown zum nächsten Geburtstag",
+          "Funktioniert mit jedem Datum"
+        ],
+        "faq": [
+          {
+            "q": "Wie wird das Alter berechnet?",
+            "a": "Per Kalenderdifferenz: volle Jahre und Monate plus die restlichen Tage, Schaltjahre berücksichtigt."
+          },
+          {
+            "q": "Kann ich das Alter zu einem anderen Datum berechnen?",
+            "a": "Ja - das 'Referenzdatum' kann jeder Tag sein, nützlich für Alter in Verträgen oder Events."
+          }
+        ],
+        "howToUse": [
+          "Geburtsdatum eingeben",
+          "Referenzdatum bei Bedarf anpassen",
+          "Exaktes Alter, Gesamttage und nächsten Geburtstag sehen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1837,6 +1866,17 @@
         "copied": "Tabelle kopiert!",
         "empty": "Die Tabelle erscheint hier...",
         "error": "Kopieren fehlgeschlagen"
+      }
+,
+      "ageCalculator": {
+        "birthLabel": "Geburtsdatum",
+        "referenceLabel": "Referenzdatum",
+        "resultLabel": "Dein Alter",
+        "yearsShort": "J",
+        "monthsShort": "M",
+        "daysShort": "T",
+        "totalDays": "Tage insgesamt",
+        "nextBirthday": "Tage bis zum nächsten Geburtstag"
       }
   },
   "privacyPage": {

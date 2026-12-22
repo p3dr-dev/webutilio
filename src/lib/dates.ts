@@ -59,3 +59,22 @@ export function businessDaysBetween(a: string, b: string): number | null {
   }
   return count;
 }
+
+/** Age (years, months, days) on a reference date; null when the birth is after it. */
+export function ageOn(birthIso: string, referenceIso: string): DateParts | null {
+  const birth = parseIsoDate(birthIso);
+  const reference = parseIsoDate(referenceIso);
+  if (!birth || !reference || birth > reference) return null;
+  return dateDifference(birthIso, referenceIso);
+}
+
+/** Days until the next birthday (0 when it is today). */
+export function daysToNextBirthday(birthIso: string, referenceIso: string): number | null {
+  const birth = parseIsoDate(birthIso);
+  const reference = parseIsoDate(referenceIso);
+  if (!birth || !reference) return null;
+  const at = (year: number) => new Date(Date.UTC(year, birth.getUTCMonth(), birth.getUTCDate()));
+  let next = at(reference.getUTCFullYear());
+  if (next < reference) next = at(reference.getUTCFullYear() + 1);
+  return Math.round((next.getTime() - reference.getTime()) / MS_PER_DAY);
+}

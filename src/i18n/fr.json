@@ -103,6 +103,8 @@
       "date-calculator": "Convertit les dates en UTC (évitant les bugs de fuseau), compte les jours calendaires et décompose la différence en années, mois et jours en ajustant les mois complets et le reste en jours."
 ,
       "markdown-table-generator": "Découpe chaque ligne par le délimiteur, normalise le nombre de colonnes, échappe les barres verticales et les retours à la ligne et construit l'en-tête avec la ligne de séparation dans l'alignement choisi."
+,
+      "age-calculator": "Convertit les dates en UTC, avance des années et mois complets (en bornant au dernier jour du mois si besoin) et compte les jours restants ; additionne aussi les jours calendaires et la distance jusqu'au prochain anniversaire."
   },
   "howToUse": {
     "background-remover": [
@@ -1155,6 +1157,33 @@
           "Copiez le tableau Markdown"
         ]
       }
+,
+      "age-calculator": {
+        "title": "Calculatrice d'Âge en Ligne Gratuite",
+        "description": "Trouvez votre âge exact en années, mois et jours, le total de jours vécus et combien de jours avant votre prochain anniversaire - tout dans le navigateur.",
+        "icon": "🎂",
+        "features": [
+          "Âge exact en années, mois et jours",
+          "Total de jours vécus",
+          "Compte à rebours du prochain anniversaire",
+          "Fonctionne avec n'importe quelle date"
+        ],
+        "faq": [
+          {
+            "q": "Comment l'âge est-il calculé ?",
+            "a": "Par différence de calendrier : années et mois complets plus les jours restants, en tenant compte des années bissextiles."
+          },
+          {
+            "q": "Puis-je calculer l'âge à une autre date ?",
+            "a": "Oui - la « date de référence » peut être n'importe quel jour, utile pour des âges dans des contrats ou événements."
+          }
+        ],
+        "howToUse": [
+          "Saisissez la date de naissance",
+          "Ajustez la date de référence si vous voulez",
+          "Voyez l'âge exact, les jours totaux et le prochain anniversaire"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1837,6 +1866,17 @@
         "copied": "Tableau copié !",
         "empty": "Le tableau apparaît ici...",
         "error": "Impossible de copier"
+      }
+,
+      "ageCalculator": {
+        "birthLabel": "Date de naissance",
+        "referenceLabel": "Date de référence",
+        "resultLabel": "Votre âge",
+        "yearsShort": "a",
+        "monthsShort": "m",
+        "daysShort": "j",
+        "totalDays": "Total de jours",
+        "nextBirthday": "Jours avant le prochain anniversaire"
       }
   },
   "privacyPage": {
