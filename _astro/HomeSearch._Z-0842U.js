@@ -1,8 +1,8 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './blog.CGTqXU1y.js';
-import { t as toolBasePath, a as tools } from './Layout.3nL4N1O6.js';
+import { u as useTranslations } from './blog.C4iymtP-.js';
+import { t as toolBasePath, a as tools } from './Layout.Bu20yMOq.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 import { jsxs, jsx } from 'react/jsx-runtime';
 import { useState, useCallback, useEffect } from 'react';
