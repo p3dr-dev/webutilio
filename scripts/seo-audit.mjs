@@ -12,6 +12,17 @@ const problems = [];
 const warnings = [];
 
 const IGNORED = /^google[a-zA-Z0-9]+\.html$/;
+const pages = [];
+
+const normalizeUrl = (url) => {
+  try {
+    const parsed = new URL(url);
+    const pathname = parsed.pathname.length > 1 ? parsed.pathname.replace(/\/+$/, '') : parsed.pathname;
+    return parsed.origin + pathname;
+  } catch {
+    return url;
+  }
+};
 
 const walk = (dir) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -32,6 +43,10 @@ const audit = (path) => {
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   const imgsWithoutAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/g) || []).length;
   const blankWithoutRel = (html.match(/<a(?![^>]*rel=)[^>]*target="_blank"[^>]*>/g) || []).length;
+  const hreflangs = Object.fromEntries(
+    [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]])
+  );
+  if (canonical && !noindex) pages.push({ rel, canonical: normalizeUrl(canonical), lang, hreflangs });
 
   const add = (msg) => problems.push(`${rel}: ${msg}`);
 
@@ -65,6 +80,33 @@ const audit = (path) => {
 };
 
 walk(root);
+
+// International SEO: every hreflang must exist and be reciprocal.
+const byUrl = new Map();
+for (const page of pages) {
+  if (byUrl.has(page.canonical)) problems.push(`${page.rel}: canonical duplicado (${page.canonical})`);
+  byUrl.set(page.canonical, page);
+}
+for (const page of pages) {
+  const langs = Object.entries(page.hreflangs);
+  if (langs.length === 0) continue;
+  if (page.lang && page.hreflangs[page.lang] && normalizeUrl(page.hreflangs[page.lang]) !== page.canonical) {
+    problems.push(`${page.rel}: hreflang de auto-referência não aponta para o canonical`);
+  }
+  for (const [lang, url] of langs) {
+    const target = byUrl.get(normalizeUrl(url));
+    if (!target) {
+      problems.push(`${page.rel}: hreflang ${lang} aponta para URL inexistente (${url})`);
+      continue;
+    }
+    if (lang === 'x-default' || !page.lang) continue;
+    const back = target.hreflangs[page.lang];
+    if (!back || normalizeUrl(back) !== page.canonical) {
+      problems.push(`${page.rel}: hreflang recíproco ausente (${lang} -> ${target.rel})`);
+    }
+  }
+}
+
 const unique = [...new Set(problems)];
 const uniqueWarnings = [...new Set(warnings)];
 if (uniqueWarnings.length > 0) {
