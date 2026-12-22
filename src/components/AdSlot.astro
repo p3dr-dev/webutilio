@@ -2,10 +2,13 @@
 // Manual AdSense unit. Renders only when the client and a slot id are
 // configured at build time (PUBLIC_ADSENSE_CLIENT + PUBLIC_ADSENSE_SLOT_*).
 // With auto ads enabled in the AdSense console this is optional.
+import type { Language } from '../lib/slugs';
+
 interface Props {
   placement?: 'tool' | 'blog';
   format?: string;
   className?: string;
+  lang?: Language;
 }
 
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
@@ -16,6 +19,14 @@ const slots: Record<string, string | undefined> = {
 const { placement = 'tool', format = 'auto', className = '', lang = 'pt' } = Astro.props;
 const slot = slots[placement];
 const enabled = Boolean(client && slot);
+const adLabel: Record<Language, string> = {
+  pt: 'Publicidade',
+  en: 'Advertisement',
+  es: 'Publicidad',
+  fr: 'Publicité',
+  de: 'Werbung',
+  ru: 'Реклама',
+};
 ---
 
 {enabled && (
