@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ToolCard from './ToolCard.astro';
+import HomeSearch from './HomeSearch';
 import { tools, type Language } from '../data/tools';
 import { useTranslations } from '../i18n/utils';
 import { toolBasePath } from '../lib/slugs';
-import { absoluteUrl } from '../lib/urls';
+import { absoluteUrl, withBase } from '../lib/urls';
+import { pageSlugs } from '../lib/slugs';
 
 interface Props {
   lang: Language;
@@ -40,6 +42,16 @@ const grouped = categoryOrder
     <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-gray-100 mb-4">{t('site.allTools')}</h1>
     <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">{t('site.description')}</p>
   </section>
+
+  <HomeSearch
+    client:idle
+    placeholder={t('home.searchPlaceholder')}
+    noResultsText={t('home.noResults')}
+    clearText={t('search.clear')}
+    lang={lang}
+    feedbackUrl={withBase(`/${lang}/${pageSlugs.feedback[lang]}`)}
+    noResultsFeedbackText={t('search.suggestTool')}
+  />
 
   <nav class="flex flex-wrap justify-center gap-2 mb-10" aria-label={t('site.allTools')}>
     {grouped.map(group => (
