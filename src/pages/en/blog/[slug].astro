@@ -94,6 +94,7 @@ const alternates = await getPostAlternates(post);
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": post.data.title,
+      "image": absoluteUrl('/og-image.png'),
       "description": post.data.description,
       "datePublished": post.data.pubDate.toISOString(),
       "dateModified": (post.data.updatedDate || post.data.pubDate).toISOString(),
