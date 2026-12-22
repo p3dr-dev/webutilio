@@ -95,6 +95,8 @@
       "bmi-calculator": "Divide o peso (kg) pelo quadrado da altura em metros (kg/m²) e classifica pela tabela da OMS: abaixo de 18,5 baixo peso; 18,5-24,9 normal; 25-29,9 sobrepeso; 30-39,9 obesidade graus I-II; 40+ grau III."
 ,
       "loan-calculator": "Calcula a evolução do saldo devedor mês a mês: na Price a parcela é fixa e a amortização cresce; na SAC a amortização é constante e a parcela cai. Juros de cada mês = saldo devedor × taxa."
+,
+      "work-hours-calculator": "Converte os horários em minutos desde a meia-noite, calcula a diferença (somando 24h quando cruza a meia-noite), subtrai o intervalo e converte para horas decimais para o valor por hora."
   },
   "howToUse": {
     "background-remover": [
@@ -1039,6 +1041,33 @@
           "Compare parcelas, juros e total pago"
         ]
       }
+,
+      "work-hours-calculator": {
+        "title": "Calculadora de Horas Trabalhadas Online Grátis",
+        "description": "Calcule horas trabalhadas entre dois horários, desconte o intervalo e veja o valor a receber pela hora - tudo no navegador.",
+        "icon": "⏰",
+        "features": [
+          "Horas entre entrada e saída",
+          "Desconta intervalo",
+          "Horas decimais para folha",
+          "Valor a receber por hora"
+        ],
+        "faq": [
+          {
+            "q": "Turnos que passam da meia-noite?",
+            "a": "Funciona: se a saída for menor que a entrada, o cálculo assume o dia seguinte."
+          },
+          {
+            "q": "O valor por hora considera minutos?",
+            "a": "Sim, usa as horas decimais (ex.: 8h30 = 8,5h)."
+          }
+        ],
+        "howToUse": [
+          "Informe entrada e saída",
+          "Digite o intervalo em minutos",
+          "Veja total, horas decimais e valor"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1664,6 +1693,17 @@
         "interest": "Juros",
         "amortization": "Amortização",
         "balance": "Saldo devedor"
+      }
+,
+      "workHours": {
+        "startLabel": "Entrada",
+        "endLabel": "Saída",
+        "breakLabel": "Intervalo",
+        "rateLabel": "Valor por hora",
+        "hint": "Use HH:MM (ex.: 09:00). Turnos que passam da meia-noite são calculados no dia seguinte.",
+        "totalLabel": "Total trabalhado",
+        "decimalLabel": "Horas decimais",
+        "payLabel": "Valor a receber"
       }
   },
   "privacyPage": {

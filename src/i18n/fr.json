@@ -95,6 +95,8 @@
       "bmi-calculator": "Divise le poids (kg) par la taille en mètres au carré (kg/m²) et classe selon la table de l'OMS : moins de 18,5 insuffisance pondérale ; 18,5-24,9 normal ; 25-29,9 surpoids ; 30-39,9 obésité classes I-II ; 40+ classe III."
 ,
       "loan-calculator": "Calcule l'évolution du solde mois par mois : en Price, l'échéance est fixe et l'amortissement augmente ; en SAC, l'amortissement est constant et l'échéance baisse. Intérêts du mois = solde × taux."
+,
+      "work-hours-calculator": "Convertit les horaires en minutes depuis minuit, calcule la différence (en ajoutant 24h lors du passage à minuit), soustrait la pause et convertit en heures décimales pour le taux horaire."
   },
   "howToUse": {
     "background-remover": [
@@ -1039,6 +1041,33 @@
           "Comparez échéances, intérêts et total payé"
         ]
       }
+,
+      "work-hours-calculator": {
+        "title": "Calculatrice d'Heures Travaillées en Ligne Gratuite",
+        "description": "Calculez les heures travaillées entre deux horaires, déduisez la pause et voyez la paie selon votre taux horaire - tout dans le navigateur.",
+        "icon": "⏰",
+        "features": [
+          "Heures entre arrivée et départ",
+          "Déduit la pause",
+          "Heures décimales pour la paie",
+          "Paie selon le taux horaire"
+        ],
+        "faq": [
+          {
+            "q": "Les postes après minuit ?",
+            "a": "Cela fonctionne : si le départ est plus tôt que l'arrivée, le calcul suppose le lendemain."
+          },
+          {
+            "q": "La paie tient-elle compte des minutes ?",
+            "a": "Oui, elle utilise les heures décimales (ex. : 8h30 = 8,5h)."
+          }
+        ],
+        "howToUse": [
+          "Saisissez départ et fin",
+          "Indiquez la pause en minutes",
+          "Voyez le total, les heures décimales et la paie"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1664,6 +1693,17 @@
         "interest": "Intérêts",
         "amortization": "Amortissement",
         "balance": "Solde restant"
+      }
+,
+      "workHours": {
+        "startLabel": "Début",
+        "endLabel": "Fin",
+        "breakLabel": "Pause",
+        "rateLabel": "Taux horaire",
+        "hint": "Utilisez HH:MM (ex. : 09:00). Les postes après minuit sont calculés le lendemain.",
+        "totalLabel": "Total travaillé",
+        "decimalLabel": "Heures décimales",
+        "payLabel": "Paie"
       }
   },
   "privacyPage": {

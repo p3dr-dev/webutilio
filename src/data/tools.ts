@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'work-hours-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-horas',
+      en: 'work-hours-calculator',
+      es: 'calculadora-horas',
+      fr: 'calculatrice-heures',
+      de: 'arbeitsstunden-rechner',
+      ru: 'kalkulyator-chasov',
+    },
+    icon: '⏰',
+    keywords: ['work hours calculator', 'calculadora horas', 'horas trabalhadas', 'timesheet', 'valor hora'],
+  },
+  {
     id: 'loan-calculator',
     category: 'converters',
     slugs: {

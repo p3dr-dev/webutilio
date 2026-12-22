@@ -95,6 +95,8 @@
       "bmi-calculator": "Teilt das Gewicht (kg) durch die Größe in Metern zum Quadrat (kg/m²) und stuft nach WHO ein: unter 18,5 Untergewicht; 18,5-24,9 normal; 25-29,9 Übergewicht; 30-39,9 Adipositas Grad I-II; 40+ Grad III."
 ,
       "loan-calculator": "Berechnet die Restschuld Monat für Monat: bei Price ist die Rate fest und die Tilgung wächst; bei SAC ist die Tilgung konstant und die Rate fällt. Monatszinsen = Restschuld × Zins."
+,
+      "work-hours-calculator": "Wandelt die Zeiten in Minuten seit Mitternacht um, berechnet die Differenz (plus 24h bei Mitternachtsübergang), zieht die Pause ab und wandelt in Dezimalstunden für den Stundenlohn um."
   },
   "howToUse": {
     "background-remover": [
@@ -1039,6 +1041,33 @@
           "Raten, Zinsen und Gesamtzahlung vergleichen"
         ]
       }
+,
+      "work-hours-calculator": {
+        "title": "Arbeitsstunden-Rechner Online Kostenlos",
+        "description": "Berechne Arbeitsstunden zwischen zwei Zeiten, ziehe die Pause ab und sieh den Lohn zum Stundenlohn - alles im Browser.",
+        "icon": "⏰",
+        "features": [
+          "Stunden zwischen Kommen und Gehen",
+          "Zieht die Pause ab",
+          "Dezimalstunden für die Lohnabrechnung",
+          "Lohn zum Stundenlohn"
+        ],
+        "faq": [
+          {
+            "q": "Schichten über Mitternacht?",
+            "a": "Funktioniert: ist das Ende früher als der Beginn, rechnet er mit dem Folgetag."
+          },
+          {
+            "q": "Berücksichtigt der Lohn Minuten?",
+            "a": "Ja, er nutzt Dezimalstunden (z. B. 8h30 = 8,5h)."
+          }
+        ],
+        "howToUse": [
+          "Beginn und Ende eingeben",
+          "Pause in Minuten angeben",
+          "Gesamt, Dezimalstunden und Lohn sehen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1664,6 +1693,17 @@
         "interest": "Zinsen",
         "amortization": "Tilgung",
         "balance": "Restschuld"
+      }
+,
+      "workHours": {
+        "startLabel": "Beginn",
+        "endLabel": "Ende",
+        "breakLabel": "Pause",
+        "rateLabel": "Stundenlohn",
+        "hint": "Nutze HH:MM (z. B. 09:00). Schichten über Mitternacht werden am Folgetag berechnet.",
+        "totalLabel": "Gesamt gearbeitet",
+        "decimalLabel": "Dezimalstunden",
+        "payLabel": "Lohn"
       }
   },
   "privacyPage": {

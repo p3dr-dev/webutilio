@@ -54,6 +54,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'document-validator': lazy(() => import('./text/CpfCnpjValidator')),
   'bmi-calculator': lazy(() => import('./converters/BmiCalculator')),
   'loan-calculator': lazy(() => import('./converters/LoanCalculator')),
+  'work-hours-calculator': lazy(() => import('./converters/WorkHoursCalculator')),
   'url-encoder': lazy(() => import('./text/UrlEncoder')),
   'html-entities': lazy(() => import('./text/HtmlEntities')),
   'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),

@@ -95,6 +95,8 @@
       "bmi-calculator": "Divides weight (kg) by height in meters squared (kg/m²) and classifies by the WHO table: below 18.5 underweight; 18.5-24.9 normal; 25-29.9 overweight; 30-39.9 obesity class I-II; 40+ class III."
 ,
       "loan-calculator": "Computes the balance month by month: in Price, the payment is fixed and amortization grows; in SAC, amortization is constant and the payment falls. Monthly interest = balance × rate."
+,
+      "work-hours-calculator": "Converts the times to minutes since midnight, computes the difference (adding 24h when it crosses midnight), subtracts the break and converts to decimal hours for the hourly pay."
   },
   "howToUse": {
     "background-remover": [
@@ -1039,6 +1041,33 @@
           "Compare payments, interest and total paid"
         ]
       }
+,
+      "work-hours-calculator": {
+        "title": "Work Hours Calculator Online Free",
+        "description": "Calculate hours worked between two times, subtract the break and see the pay at your hourly rate - all in your browser.",
+        "icon": "⏰",
+        "features": [
+          "Hours between clock-in and clock-out",
+          "Subtracts the break",
+          "Decimal hours for payroll",
+          "Pay at your hourly rate"
+        ],
+        "faq": [
+          {
+            "q": "Shifts past midnight?",
+            "a": "It works: if the end is earlier than the start, the calculation assumes the next day."
+          },
+          {
+            "q": "Does the pay consider minutes?",
+            "a": "Yes, it uses decimal hours (e.g. 8h30 = 8.5h)."
+          }
+        ],
+        "howToUse": [
+          "Enter start and end",
+          "Type the break in minutes",
+          "See total, decimal hours and pay"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1664,6 +1693,17 @@
         "interest": "Interest",
         "amortization": "Amortization",
         "balance": "Balance"
+      }
+,
+      "workHours": {
+        "startLabel": "Start",
+        "endLabel": "End",
+        "breakLabel": "Break",
+        "rateLabel": "Hourly rate",
+        "hint": "Use HH:MM (e.g. 09:00). Shifts past midnight are computed on the next day.",
+        "totalLabel": "Total worked",
+        "decimalLabel": "Decimal hours",
+        "payLabel": "Pay"
       }
   },
   "privacyPage": {

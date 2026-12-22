@@ -95,6 +95,8 @@
       "bmi-calculator": "Divide el peso (kg) por el cuadrado de la altura en metros (kg/m²) y clasifica con la tabla de la OMS: menos de 18,5 bajo peso; 18,5-24,9 normal; 25-29,9 sobrepeso; 30-39,9 obesidad grados I-II; 40+ grado III."
 ,
       "loan-calculator": "Calcula la evolución del saldo mes a mes: en Price la cuota es fija y la amortización crece; en SAC la amortización es constante y la cuota baja. Intereses del mes = saldo × tasa."
+,
+      "work-hours-calculator": "Convierte los horarios en minutos desde medianoche, calcula la diferencia (sumando 24h al cruzar medianoche), resta el descanso y convierte a horas decimales para el valor por hora."
   },
   "howToUse": {
     "background-remover": [
@@ -1039,6 +1041,33 @@
           "Compara cuotas, intereses y total pagado"
         ]
       }
+,
+      "work-hours-calculator": {
+        "title": "Calculadora de Horas Trabajadas Online Gratis",
+        "description": "Calcula las horas trabajadas entre dos horarios, descuenta el descanso y mira el valor a recibir por hora - todo en el navegador.",
+        "icon": "⏰",
+        "features": [
+          "Horas entre entrada y salida",
+          "Descuenta el descanso",
+          "Horas decimales para nómina",
+          "Valor a recibir por hora"
+        ],
+        "faq": [
+          {
+            "q": "¿Turnos que pasan de medianoche?",
+            "a": "Funciona: si la salida es menor que la entrada, el cálculo asume el día siguiente."
+          },
+          {
+            "q": "¿El valor por hora considera minutos?",
+            "a": "Sí, usa las horas decimales (ej.: 8h30 = 8,5h)."
+          }
+        ],
+        "howToUse": [
+          "Ingresa entrada y salida",
+          "Escribe el descanso en minutos",
+          "Mira total, horas decimales y valor"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1664,6 +1693,17 @@
         "interest": "Intereses",
         "amortization": "Amortización",
         "balance": "Saldo deudor"
+      }
+,
+      "workHours": {
+        "startLabel": "Entrada",
+        "endLabel": "Salida",
+        "breakLabel": "Descanso",
+        "rateLabel": "Valor por hora",
+        "hint": "Usa HH:MM (ej.: 09:00). Los turnos que pasan de medianoche se calculan al día siguiente.",
+        "totalLabel": "Total trabajado",
+        "decimalLabel": "Horas decimales",
+        "payLabel": "Valor a recibir"
       }
   },
   "privacyPage": {

@@ -32,6 +32,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'document-validator': ['cpf-cnpj-validation'],
   'bmi-calculator': ['bmi-calculator-guide'],
   'loan-calculator': ['loan-amortization-guide'],
+  'work-hours-calculator': ['work-hours-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],
