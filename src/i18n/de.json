@@ -1078,6 +1078,10 @@
       "pixCity": "Stadt",
       "pixAmount": "Betrag (optional)",
       "pixTxid": "Kennung (txid)"
+,
+      "pixCodeLabel": "Pix-Code zum Kopieren",
+      "copyPix": "Kopieren",
+      "pixCopied": "Pix-Code kopiert!"
     },
     "exifExtractor": {
       "selectImage": "Foto auswählen",

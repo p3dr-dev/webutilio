@@ -183,6 +183,37 @@ const QrGenerator: React.FC<{ lang: Language }> = ({ lang }) => {
         </div>
       )}
 
+      {template === 'pix' && payload && (
+        <div className="mt-6 text-left">
+          <label htmlFor="qr-pix-code" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
+            {t('components.qrGenerator.pixCodeLabel')}
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="qr-pix-code"
+              type="text"
+              readOnly
+              value={payload}
+              className="w-full p-2 border border-gray-300 rounded-md font-mono text-xs text-gray-600 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300"
+            />
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(payload);
+                  showToast(t('components.qrGenerator.pixCopied'), 'success');
+                } catch {
+                  showToast(t('components.qrGenerator.error'), 'error');
+                }
+              }}
+              className="shrink-0 bg-green-600 text-white text-sm font-bold px-4 rounded-md hover:bg-green-700 transition-colors"
+            >
+              {t('components.qrGenerator.copyPix')}
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="mt-8 flex flex-col items-center">
         <div className="bg-white p-4 rounded-lg shadow-inner dark:bg-gray-200 min-h-[200px] min-w-[200px] flex items-center justify-center">
           {qrUrl ? (

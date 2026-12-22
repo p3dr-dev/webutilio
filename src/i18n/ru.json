@@ -1078,6 +1078,10 @@
       "pixCity": "Город",
       "pixAmount": "Сумма (необязательно)",
       "pixTxid": "Идентификатор (txid)"
+,
+      "pixCodeLabel": "Код Pix для копирования",
+      "copyPix": "Копировать",
+      "pixCopied": "Код Pix скопирован!"
     },
     "exifExtractor": {
       "selectImage": "Выбрать фотографию",
