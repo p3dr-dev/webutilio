@@ -97,6 +97,8 @@
       "loan-calculator": "Calcula a evolução do saldo devedor mês a mês: na Price a parcela é fixa e a amortização cresce; na SAC a amortização é constante e a parcela cai. Juros de cada mês = saldo devedor × taxa."
 ,
       "work-hours-calculator": "Converte os horários em minutos desde a meia-noite, calcula a diferença (somando 24h quando cruza a meia-noite), subtrai o intervalo e converte para horas decimais para o valor por hora."
+,
+      "base-converter": "Converte caractere a caractere para BigInt na base escolhida e formata o resultado nas bases 2, 8, 10 e 16 - sem estourar o limite de 53 bits do Number."
   },
   "howToUse": {
     "background-remover": [
@@ -1068,6 +1070,33 @@
           "Veja total, horas decimais e valor"
         ]
       }
+,
+      "base-converter": {
+        "title": "Conversor de Bases Numéricas Online Grátis",
+        "description": "Converta entre binário, octal, decimal e hexadecimal com precisão de BigInt - sem limite de 32/64 bits, tudo no navegador.",
+        "icon": "🔟",
+        "features": [
+          "Binário, octal, decimal e hexadecimal",
+          "Números enormes com BigInt",
+          "Negativos e letras em qualquer caixa",
+          "Não envia nada para servidor"
+        ],
+        "faq": [
+          {
+            "q": "Para que serve hexadecimal?",
+            "a": "É compacto e alinha com bytes (2 dígitos = 1 byte), por isso aparece em cores CSS, permissões, endereços IPv6 e dump de memória."
+          },
+          {
+            "q": "Por que 0x e 0b aparecem no código?",
+            "a": "São prefixos de linguagem (0x = hex, 0b = binário, 0o = octal). Este conversor aceita o número sem prefixo."
+          }
+        ],
+        "howToUse": [
+          "Cole o número",
+          "Escolha a base de entrada",
+          "Veja as quatro representações"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1707,6 +1736,17 @@
       }
 ,
     "blogSearch": {"placeholder":"Pesquisar artigos...","noResults":"Nenhum artigo encontrado.","clear":"Limpar"}
+,
+      "baseConverter": {
+        "label": "Número",
+        "placeholder": "ex.: 255, ff, 1010",
+        "inputBase": "Base de entrada",
+        "base2": "Binário",
+        "base8": "Octal",
+        "base10": "Decimal",
+        "base16": "Hexadecimal",
+        "invalid": "Número inválido para a base escolhida."
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidade",

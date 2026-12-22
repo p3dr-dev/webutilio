@@ -97,6 +97,8 @@
       "loan-calculator": "Berechnet die Restschuld Monat für Monat: bei Price ist die Rate fest und die Tilgung wächst; bei SAC ist die Tilgung konstant und die Rate fällt. Monatszinsen = Restschuld × Zins."
 ,
       "work-hours-calculator": "Wandelt die Zeiten in Minuten seit Mitternacht um, berechnet die Differenz (plus 24h bei Mitternachtsübergang), zieht die Pause ab und wandelt in Dezimalstunden für den Stundenlohn um."
+,
+      "base-converter": "Konvertiert Zeichen für Zeichen in BigInt in der gewählten Basis und formatiert das Ergebnis in den Basen 2, 8, 10 und 16 - ohne das 53-Bit-Limit von Number zu treffen."
   },
   "howToUse": {
     "background-remover": [
@@ -1068,6 +1070,33 @@
           "Gesamt, Dezimalstunden und Lohn sehen"
         ]
       }
+,
+      "base-converter": {
+        "title": "Basis-Konverter Online Kostenlos",
+        "description": "Konvertiere zwischen Binär, Oktal, Dezimal und Hexadezimal mit BigInt-Präzision - ohne 32/64-Bit-Grenze, alles im Browser.",
+        "icon": "🔟",
+        "features": [
+          "Binär, Oktal, Dezimal und Hexadezimal",
+          "Riesige Zahlen mit BigInt",
+          "Negative und Buchstaben in beliebiger Schreibweise",
+          "Nichts wird an einen Server gesendet"
+        ],
+        "faq": [
+          {
+            "q": "Wofür ist Hexadezimal?",
+            "a": "Es ist kompakt und an Bytes ausgerichtet (2 Ziffern = 1 Byte), daher erscheint es in CSS-Farben, Rechten, IPv6-Adressen und Speicherauszügen."
+          },
+          {
+            "q": "Warum stehen 0x und 0b im Code?",
+            "a": "Das sind Sprachpräfixe (0x = Hex, 0b = Binär, 0o = Oktal). Dieser Konverter nimmt die Zahl ohne Präfix."
+          }
+        ],
+        "howToUse": [
+          "Füge die Zahl ein",
+          "Wähle die Eingabebasis",
+          "Sieh die vier Darstellungen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1707,6 +1736,17 @@
       }
 ,
     "blogSearch": {"placeholder":"Artikel durchsuchen...","noResults":"Keine Artikel gefunden.","clear":"Leeren"}
+,
+      "baseConverter": {
+        "label": "Zahl",
+        "placeholder": "z. B. 255, ff, 1010",
+        "inputBase": "Eingabebasis",
+        "base2": "Binär",
+        "base8": "Oktal",
+        "base10": "Dezimal",
+        "base16": "Hexadezimal",
+        "invalid": "Ungültige Zahl für die gewählte Basis."
+      }
   },
   "privacyPage": {
     "title": "Datenschutzerklärung",

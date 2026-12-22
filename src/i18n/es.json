@@ -97,6 +97,8 @@
       "loan-calculator": "Calcula la evolución del saldo mes a mes: en Price la cuota es fija y la amortización crece; en SAC la amortización es constante y la cuota baja. Intereses del mes = saldo × tasa."
 ,
       "work-hours-calculator": "Convierte los horarios en minutos desde medianoche, calcula la diferencia (sumando 24h al cruzar medianoche), resta el descanso y convierte a horas decimales para el valor por hora."
+,
+      "base-converter": "Convierte carácter a carácter a BigInt en la base elegida y formatea el resultado en bases 2, 8, 10 y 16 - sin chocar con el límite de 53 bits de Number."
   },
   "howToUse": {
     "background-remover": [
@@ -1068,6 +1070,33 @@
           "Mira total, horas decimales y valor"
         ]
       }
+,
+      "base-converter": {
+        "title": "Convertidor de Bases Numéricas Online Gratis",
+        "description": "Convierte entre binario, octal, decimal y hexadecimal con precisión BigInt - sin límite de 32/64 bits, todo en el navegador.",
+        "icon": "🔟",
+        "features": [
+          "Binario, octal, decimal y hexadecimal",
+          "Números enormes con BigInt",
+          "Negativos y letras en cualquier caso",
+          "Nada se envía a un servidor"
+        ],
+        "faq": [
+          {
+            "q": "¿Para qué sirve el hexadecimal?",
+            "a": "Es compacto y se alinea con bytes (2 dígitos = 1 byte), por eso aparece en colores CSS, permisos, direcciones IPv6 y volcados de memoria."
+          },
+          {
+            "q": "¿Por qué aparecen 0x y 0b en el código?",
+            "a": "Son prefijos del lenguaje (0x = hex, 0b = binario, 0o = octal). Este convertidor recibe el número sin prefijo."
+          }
+        ],
+        "howToUse": [
+          "Pega el número",
+          "Elige la base de entrada",
+          "Mira las cuatro representaciones"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1707,6 +1736,17 @@
       }
 ,
     "blogSearch": {"placeholder":"Buscar artículos...","noResults":"Ningún artículo encontrado.","clear":"Limpiar"}
+,
+      "baseConverter": {
+        "label": "Número",
+        "placeholder": "ej.: 255, ff, 1010",
+        "inputBase": "Base de entrada",
+        "base2": "Binario",
+        "base8": "Octal",
+        "base10": "Decimal",
+        "base16": "Hexadecimal",
+        "invalid": "Número inválido para la base elegida."
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidad",

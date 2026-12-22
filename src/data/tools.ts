@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'base-converter',
+    category: 'converters',
+    slugs: {
+      pt: 'conversor-bases',
+      en: 'base-converter',
+      es: 'convertidor-bases',
+      fr: 'convertisseur-bases',
+      de: 'basis-konverter',
+      ru: 'konverter-sistem-schisleniya',
+    },
+    icon: '🔟',
+    keywords: ['base converter', 'binary to decimal', 'hex to decimal', 'conversor de bases', 'binário hexadecimal'],
+  },
+  {
     id: 'work-hours-calculator',
     category: 'converters',
     slugs: {

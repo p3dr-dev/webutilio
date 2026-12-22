@@ -97,6 +97,8 @@
       "loan-calculator": "Computes the balance month by month: in Price, the payment is fixed and amortization grows; in SAC, amortization is constant and the payment falls. Monthly interest = balance × rate."
 ,
       "work-hours-calculator": "Converts the times to minutes since midnight, computes the difference (adding 24h when it crosses midnight), subtracts the break and converts to decimal hours for the hourly pay."
+,
+      "base-converter": "Converts character by character into BigInt in the chosen base and formats the result in bases 2, 8, 10 and 16 - without hitting Number's 53-bit limit."
   },
   "howToUse": {
     "background-remover": [
@@ -1068,6 +1070,33 @@
           "See total, decimal hours and pay"
         ]
       }
+,
+      "base-converter": {
+        "title": "Base Converter Online Free",
+        "description": "Convert between binary, octal, decimal and hexadecimal with BigInt precision - no 32/64-bit limit, all in your browser.",
+        "icon": "🔟",
+        "features": [
+          "Binary, octal, decimal and hexadecimal",
+          "Huge numbers with BigInt",
+          "Negatives and letters in any case",
+          "Nothing is sent to a server"
+        ],
+        "faq": [
+          {
+            "q": "What is hexadecimal for?",
+            "a": "It is compact and aligns with bytes (2 digits = 1 byte), so it shows up in CSS colors, permissions, IPv6 addresses and memory dumps."
+          },
+          {
+            "q": "Why do 0x and 0b appear in code?",
+            "a": "They are language prefixes (0x = hex, 0b = binary, 0o = octal). This converter takes the number without a prefix."
+          }
+        ],
+        "howToUse": [
+          "Paste the number",
+          "Choose the input base",
+          "See the four representations"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1707,6 +1736,17 @@
       }
 ,
     "blogSearch": {"placeholder":"Search articles...","noResults":"No articles found.","clear":"Clear"}
+,
+      "baseConverter": {
+        "label": "Number",
+        "placeholder": "e.g. 255, ff, 1010",
+        "inputBase": "Input base",
+        "base2": "Binary",
+        "base8": "Octal",
+        "base10": "Decimal",
+        "base16": "Hexadecimal",
+        "invalid": "Invalid number for the chosen base."
+      }
   },
   "privacyPage": {
     "title": "Privacy Policy",

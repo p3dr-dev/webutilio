@@ -33,6 +33,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'bmi-calculator': ['bmi-calculator-guide'],
   'loan-calculator': ['loan-amortization-guide'],
   'work-hours-calculator': ['work-hours-guide'],
+  'base-converter': ['base-converter-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],
