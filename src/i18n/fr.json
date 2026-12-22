@@ -101,6 +101,8 @@
       "base-converter": "Convertit caractère par caractère en BigInt dans la base choisie et formate le résultat en bases 2, 8, 10 et 16 - sans buter sur la limite de 53 bits de Number."
 ,
       "date-calculator": "Convertit les dates en UTC (évitant les bugs de fuseau), compte les jours calendaires et décompose la différence en années, mois et jours en ajustant les mois complets et le reste en jours."
+,
+      "markdown-table-generator": "Découpe chaque ligne par le délimiteur, normalise le nombre de colonnes, échappe les barres verticales et les retours à la ligne et construit l'en-tête avec la ligne de séparation dans l'alignement choisi."
   },
   "howToUse": {
     "background-remover": [
@@ -1126,6 +1128,33 @@
           "Voyez jours, semaines et la différence en années/mois/jours"
         ]
       }
+,
+      "markdown-table-generator": {
+        "title": "Générateur de Tableau Markdown en Ligne Gratuit",
+        "description": "Collez du CSV, TSV ou du texte délimité et obtenez un tableau Markdown prêt pour un README, un wiki ou de la doc - avec alignement et échappement des colonnes, tout dans le navigateur.",
+        "icon": "🧾",
+        "features": [
+          "Convertit CSV/TSV en tableau Markdown",
+          "Choisissez le délimiteur et l'alignement",
+          "Échappe les barres et les retours à la ligne",
+          "Aucune donnée envoyée à un serveur"
+        ],
+        "faq": [
+          {
+            "q": "Ça marche sur GitHub ?",
+            "a": "Oui - la sortie est du GitHub Flavored Markdown (GFM), utilisé dans les README, issues, wikis et beaucoup d'éditeurs."
+          },
+          {
+            "q": "Et si les lignes ont un nombre de colonnes différent ?",
+            "a": "L'outil complète les cellules manquantes par des vides pour garder le tableau valide."
+          }
+        ],
+        "howToUse": [
+          "Collez les données",
+          "Choisissez le délimiteur et l'alignement",
+          "Copiez le tableau Markdown"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1786,6 +1815,26 @@
         "yearsShort": "a",
         "monthsShort": "m",
         "daysShort": "j"
+      }
+,
+      "mdTable": {
+        "inputLabel": "Données",
+        "placeholder": "Nom,Âge\nAna,30",
+        "delimiterLabel": "Délimiteur",
+        "comma": "Virgule (,)",
+        "semicolon": "Point-virgule (;)",
+        "tab": "Tabulation",
+        "pipe": "Barre verticale (|)",
+        "alignLabel": "Alignement",
+        "alignNone": "Par défaut",
+        "alignLeft": "Gauche",
+        "alignCenter": "Centre",
+        "alignRight": "Droite",
+        "outputLabel": "Tableau Markdown",
+        "copy": "Copier",
+        "copied": "Tableau copié !",
+        "empty": "Le tableau apparaît ici...",
+        "error": "Impossible de copier"
       }
   },
   "privacyPage": {

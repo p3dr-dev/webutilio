@@ -101,6 +101,8 @@
       "base-converter": "Converts character by character into BigInt in the chosen base and formats the result in bases 2, 8, 10 and 16 - without hitting Number's 53-bit limit."
 ,
       "date-calculator": "Converts dates to UTC (avoiding timezone bugs), counts calendar days and splits the difference into years, months and days by adjusting whole months and the remainder in days."
+,
+      "markdown-table-generator": "Splits each line by the delimiter, normalizes the column count, escapes vertical bars and line breaks and builds the header with the separator line in the chosen alignment."
   },
   "howToUse": {
     "background-remover": [
@@ -1126,6 +1128,33 @@
           "See days, weeks and the difference in years/months/days"
         ]
       }
+,
+      "markdown-table-generator": {
+        "title": "Markdown Table Generator Online Free",
+        "description": "Paste CSV, TSV or delimited text and get a Markdown table ready for a README, wiki or docs - with alignment and column escaping, all in your browser.",
+        "icon": "🧾",
+        "features": [
+          "Turns CSV/TSV into a Markdown table",
+          "Choose the delimiter and alignment",
+          "Escapes pipes and line breaks",
+          "No data sent to a server"
+        ],
+        "faq": [
+          {
+            "q": "Does it work on GitHub?",
+            "a": "Yes - the output is GitHub Flavored Markdown (GFM), used in READMEs, issues, wikis and many editors."
+          },
+          {
+            "q": "What if rows have different column counts?",
+            "a": "The tool pads missing cells with empty values so the table stays valid."
+          }
+        ],
+        "howToUse": [
+          "Paste the data",
+          "Choose the delimiter and alignment",
+          "Copy the Markdown table"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1786,6 +1815,26 @@
         "yearsShort": "y",
         "monthsShort": "m",
         "daysShort": "d"
+      }
+,
+      "mdTable": {
+        "inputLabel": "Data",
+        "placeholder": "Name,Age\nAna,30",
+        "delimiterLabel": "Delimiter",
+        "comma": "Comma (,)",
+        "semicolon": "Semicolon (;)",
+        "tab": "Tab",
+        "pipe": "Pipe (|)",
+        "alignLabel": "Alignment",
+        "alignNone": "Default",
+        "alignLeft": "Left",
+        "alignCenter": "Center",
+        "alignRight": "Right",
+        "outputLabel": "Markdown table",
+        "copy": "Copy",
+        "copied": "Table copied!",
+        "empty": "The table appears here...",
+        "error": "Could not copy"
       }
   },
   "privacyPage": {

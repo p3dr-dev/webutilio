@@ -101,6 +101,8 @@
       "base-converter": "Converte caractere a caractere para BigInt na base escolhida e formata o resultado nas bases 2, 8, 10 e 16 - sem estourar o limite de 53 bits do Number."
 ,
       "date-calculator": "Converte as datas em UTC (evitando erro de fuso horário), conta os dias corridos e decompõe a diferença em anos, meses e dias ajustando os meses completos e o resto em dias."
+,
+      "markdown-table-generator": "Divide cada linha pelo delimitador, normaliza a quantidade de colunas, escapa barras verticais e quebras de linha e monta o cabeçalho com a linha de separação no alinhamento escolhido."
   },
   "howToUse": {
     "background-remover": [
@@ -1126,6 +1128,33 @@
           "Veja dias, semanas e a diferença em anos/meses/dias"
         ]
       }
+,
+      "markdown-table-generator": {
+        "title": "Gerador de Tabela Markdown Online Grátis",
+        "description": "Cole CSV, TSV ou texto delimitado e gere uma tabela Markdown pronta para README, wiki ou documentação - com alinhamento e escape de colunas, tudo no navegador.",
+        "icon": "🧾",
+        "features": [
+          "Converte CSV/TSV em tabela Markdown",
+          "Escolhe o delimitador e o alinhamento",
+          "Escapa pipes e quebras de linha",
+          "Não envia dados para servidor"
+        ],
+        "faq": [
+          {
+            "q": "Funciona no GitHub?",
+            "a": "Sim - a saída é GitHub Flavored Markdown (GFM), usada em README, issues, wikis e muitos editores."
+          },
+          {
+            "q": "E se as linhas tiverem colunas diferentes?",
+            "a": "A ferramenta completa as células faltantes com vazios para a tabela ficar válida."
+          }
+        ],
+        "howToUse": [
+          "Cole os dados",
+          "Escolha o delimitador e o alinhamento",
+          "Copie a tabela Markdown"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1786,6 +1815,26 @@
         "yearsShort": "a",
         "monthsShort": "m",
         "daysShort": "d"
+      }
+,
+      "mdTable": {
+        "inputLabel": "Dados",
+        "placeholder": "Nome,Idade\nAna,30",
+        "delimiterLabel": "Delimitador",
+        "comma": "Vírgula (,)",
+        "semicolon": "Ponto e vírgula (;)",
+        "tab": "Tabulação",
+        "pipe": "Barra vertical (|)",
+        "alignLabel": "Alinhamento",
+        "alignNone": "Padrão",
+        "alignLeft": "Esquerda",
+        "alignCenter": "Centro",
+        "alignRight": "Direita",
+        "outputLabel": "Tabela Markdown",
+        "copy": "Copiar",
+        "copied": "Tabela copiada!",
+        "empty": "A tabela aparece aqui...",
+        "error": "Não foi possível copiar"
       }
   },
   "privacyPage": {

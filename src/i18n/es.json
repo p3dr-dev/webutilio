@@ -101,6 +101,8 @@
       "base-converter": "Convierte carácter a carácter a BigInt en la base elegida y formatea el resultado en bases 2, 8, 10 y 16 - sin chocar con el límite de 53 bits de Number."
 ,
       "date-calculator": "Convierte las fechas a UTC (evitando errores de zona horaria), cuenta los días corridos y descompone la diferencia en años, meses y días ajustando meses completos y el resto en días."
+,
+      "markdown-table-generator": "Divide cada línea por el delimitador, normaliza el número de columnas, escapa barras verticales y saltos de línea y arma el encabezado con la línea separadora en la alineación elegida."
   },
   "howToUse": {
     "background-remover": [
@@ -1126,6 +1128,33 @@
           "Mira días, semanas y la diferencia en años/meses/días"
         ]
       }
+,
+      "markdown-table-generator": {
+        "title": "Generador de Tabla Markdown Online Gratis",
+        "description": "Pega CSV, TSV o texto delimitado y genera una tabla Markdown lista para README, wiki o documentación - con alineación y escape de columnas, todo en el navegador.",
+        "icon": "🧾",
+        "features": [
+          "Convierte CSV/TSV en tabla Markdown",
+          "Elige el delimitador y la alineación",
+          "Escapa pipes y saltos de línea",
+          "No envía datos a un servidor"
+        ],
+        "faq": [
+          {
+            "q": "¿Funciona en GitHub?",
+            "a": "Sí - la salida es GitHub Flavored Markdown (GFM), usada en README, issues, wikis y muchos editores."
+          },
+          {
+            "q": "¿Y si las filas tienen distinto número de columnas?",
+            "a": "La herramienta rellena las celdas faltantes con vacíos para que la tabla sea válida."
+          }
+        ],
+        "howToUse": [
+          "Pega los datos",
+          "Elige el delimitador y la alineación",
+          "Copia la tabla Markdown"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1786,6 +1815,26 @@
         "yearsShort": "a",
         "monthsShort": "m",
         "daysShort": "d"
+      }
+,
+      "mdTable": {
+        "inputLabel": "Datos",
+        "placeholder": "Nombre,Edad\nAna,30",
+        "delimiterLabel": "Delimitador",
+        "comma": "Coma (,)",
+        "semicolon": "Punto y coma (;)",
+        "tab": "Tabulación",
+        "pipe": "Barra vertical (|)",
+        "alignLabel": "Alineación",
+        "alignNone": "Predeterminada",
+        "alignLeft": "Izquierda",
+        "alignCenter": "Centro",
+        "alignRight": "Derecha",
+        "outputLabel": "Tabla Markdown",
+        "copy": "Copiar",
+        "copied": "¡Tabla copiada!",
+        "empty": "La tabla aparece aquí...",
+        "error": "No se pudo copiar"
       }
   },
   "privacyPage": {

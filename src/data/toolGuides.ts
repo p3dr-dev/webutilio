@@ -37,6 +37,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'date-calculator': ['date-calculator-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
+  'markdown-table-generator': ['markdown-table-generator-guide'],
   'color-picker': ['color-picker-guide'],
   'lorem-generator': ['lorem-generator-guide'],
   'case-converter': ['case-converter-guide'],

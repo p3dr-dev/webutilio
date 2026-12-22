@@ -101,6 +101,8 @@
       "base-converter": "Konvertiert Zeichen für Zeichen in BigInt in der gewählten Basis und formatiert das Ergebnis in den Basen 2, 8, 10 und 16 - ohne das 53-Bit-Limit von Number zu treffen."
 ,
       "date-calculator": "Wandelt Daten in UTC um (vermeidet Zeitzonenfehler), zählt Kalendertage und zerlegt die Differenz in Jahre, Monate und Tage, indem ganze Monate und der Rest in Tagen angepasst werden."
+,
+      "markdown-table-generator": "Teilt jede Zeile am Trennzeichen, normalisiert die Spaltenzahl, escapt senkrechte Striche und Zeilenumbrüche und baut den Kopf mit der Trennzeile in der gewählten Ausrichtung."
   },
   "howToUse": {
     "background-remover": [
@@ -1126,6 +1128,33 @@
           "Tage, Wochen und die Differenz in Jahren/Monaten/Tagen sehen"
         ]
       }
+,
+      "markdown-table-generator": {
+        "title": "Markdown-Tabellen-Generator Online Kostenlos",
+        "description": "Füge CSV, TSV oder getrennten Text ein und erhalte eine Markdown-Tabelle für README, Wiki oder Doku - mit Ausrichtung und Spalten-Escaping, alles im Browser.",
+        "icon": "🧾",
+        "features": [
+          "Wandelt CSV/TSV in eine Markdown-Tabelle",
+          "Trennzeichen und Ausrichtung wählen",
+          "Escapt Pipes und Zeilenumbrüche",
+          "Keine Daten an einen Server"
+        ],
+        "faq": [
+          {
+            "q": "Funktioniert es auf GitHub?",
+            "a": "Ja - die Ausgabe ist GitHub Flavored Markdown (GFM), genutzt in READMEs, Issues, Wikis und vielen Editoren."
+          },
+          {
+            "q": "Und wenn Zeilen unterschiedlich viele Spalten haben?",
+            "a": "Das Werkzeug füllt fehlende Zellen mit leeren Werten auf, damit die Tabelle gültig bleibt."
+          }
+        ],
+        "howToUse": [
+          "Daten einfügen",
+          "Trennzeichen und Ausrichtung wählen",
+          "Markdown-Tabelle kopieren"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1786,6 +1815,26 @@
         "yearsShort": "J",
         "monthsShort": "M",
         "daysShort": "T"
+      }
+,
+      "mdTable": {
+        "inputLabel": "Daten",
+        "placeholder": "Name,Alter\nAna,30",
+        "delimiterLabel": "Trennzeichen",
+        "comma": "Komma (,)",
+        "semicolon": "Semikolon (;)",
+        "tab": "Tabulator",
+        "pipe": "Senkrechter Strich (|)",
+        "alignLabel": "Ausrichtung",
+        "alignNone": "Standard",
+        "alignLeft": "Links",
+        "alignCenter": "Mitte",
+        "alignRight": "Rechts",
+        "outputLabel": "Markdown-Tabelle",
+        "copy": "Kopieren",
+        "copied": "Tabelle kopiert!",
+        "empty": "Die Tabelle erscheint hier...",
+        "error": "Kopieren fehlgeschlagen"
       }
   },
   "privacyPage": {

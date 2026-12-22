@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'markdown-table-generator',
+    category: 'text',
+    slugs: {
+      pt: 'gerador-tabela-markdown',
+      en: 'markdown-table-generator',
+      es: 'generador-tabla-markdown',
+      fr: 'generateur-tableau-markdown',
+      de: 'markdown-tabellen-generator',
+      ru: 'generator-markdown-tablits',
+    },
+    icon: '🧾',
+    keywords: ['markdown table', 'tabela markdown', 'csv to markdown', 'generator table', 'tabela md'],
+  },
+  {
     id: 'date-calculator',
     category: 'converters',
     slugs: {
