@@ -5,6 +5,7 @@ import { useTranslations } from '../../../i18n/utils';
 import { withBase } from '../../../lib/urls';
 import BlogIndexSchema from '../../../components/BlogIndexSchema.astro';
 import BlogSearch from '../../../components/BlogSearch';
+import ProductCta from '../../../components/ProductCta.astro';
 
 const lang = 'ru';
 const t = useTranslations(lang);
@@ -74,4 +75,5 @@ const alternates = {
       ))}
     </div>
   </div>
+  <ProductCta lang="ru" />
 </Layout>
