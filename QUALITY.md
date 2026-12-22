@@ -36,6 +36,8 @@ A auditoria SEO roda **depois** do build e verifica, em cada página gerada:
 
 `npm audit` (22/12/2026, após a migração para Astro 7): **17 vulnerabilidades** (0 críticas, 5 altas, 12 moderadas) - eram 52 (3 críticas) no Astro 5. Todas em dependências de build/dev; o site publicado é estático e nada de `node_modules` vai para o ar.
 
+Backlog de atualizações (`npm outdated`, 22/12/2026 - todas major, exigem teste próprio): React 18→19, Tailwind 3→4, TypeScript 5→7, ESLint 9→10, Vitest 4→5, jsdom 24→31, pdfjs-dist 5→6, @ffmpeg/* 0.12→0.13, @vercel/analytics 1→2, @vercel/speed-insights 1→2, prettier plugins e eslint-plugin-astro. Nenhuma é urgente: o site é estático e a suíte atual cobre o comportamento.
+
 Stack atual: **Astro 7.5 + Vite 8**, `@astrojs/react` 7, `@astrojs/sitemap` 3, `@astrojs/check` 0.9, `@vite-pwa/astro` 2 e Tailwind via PostCSS (a integração `@astrojs/tailwind` foi removida no Astro 7). Node 22+ (os workflows já usam Node 22).
 
 ## Deploy
