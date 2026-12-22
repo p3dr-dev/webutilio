@@ -14,6 +14,15 @@ const labels: Record<Language, string> = {
   de: 'App installieren',
   ru: 'Установить приложение',
 };
+
+const iosHint: Record<Language, string> = {
+  pt: 'iPhone: toque em Compartilhar → Adicionar à Tela de Início',
+  en: 'iPhone: tap Share → Add to Home Screen',
+  es: 'iPhone: toca Compartir → Añadir a pantalla de inicio',
+  fr: "iPhone : touchez Partager → Sur l'écran d'accueil",
+  de: 'iPhone: Teilen → Zum Home-Bildschirm',
+  ru: 'iPhone: Поделиться → На экран «Домой»',
+};
 ---
 
 <button
@@ -27,7 +36,7 @@ const labels: Record<Language, string> = {
   <span>{labels[lang]}</span>
 </button>
 
-<p id="pwa-ios-hint" class="hidden text-xs text-gray-500 dark:text-gray-400">{labels[lang]}</p>
+<p id="pwa-ios-hint" class="hidden text-xs text-gray-500 dark:text-gray-400">{iosHint[lang]}</p>
 
 <script is:inline>
   (() => {
