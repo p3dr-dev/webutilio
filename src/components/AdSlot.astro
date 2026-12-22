@@ -13,13 +13,13 @@ const slots: Record<string, string | undefined> = {
   tool: import.meta.env.PUBLIC_ADSENSE_SLOT_TOOL as string | undefined,
   blog: import.meta.env.PUBLIC_ADSENSE_SLOT_BLOG as string | undefined,
 };
-const { placement = 'tool', format = 'auto', className = '' } = Astro.props;
+const { placement = 'tool', format = 'auto', className = '', lang = 'pt' } = Astro.props;
 const slot = slots[placement];
 const enabled = Boolean(client && slot);
 ---
 
 {enabled && (
-  <aside class:list={['my-8', className]} aria-label="Advertisement">
+  <aside class:list={['my-8', className]} aria-label={adLabel[lang]}>
     <ins
       class="adsbygoogle block"
       style="display:block"
