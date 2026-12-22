@@ -101,7 +101,8 @@ const alternates = await getPostAlternates(post);
       "dateModified": (post.data.updatedDate || post.data.pubDate).toISOString(),
       "author": {
         "@type": "Organization",
-        "name": "SLIT.IO"
+        "name": "SLIT.IO",
+        "url": absoluteUrl('/')
       },
       "publisher": {
         "@type": "Organization",
