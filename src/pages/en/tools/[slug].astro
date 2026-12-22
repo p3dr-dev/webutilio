@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import ToolLoader from '../../../components/tools/ToolLoader';
 import ToolGuides from '../../../components/ToolGuides.astro';
+import { seoTitle } from '../../../lib/seo';
 import ToolBreadcrumbs from '../../../components/ToolBreadcrumbs.astro';
 import { tools as toolsData, type Tool } from '../../../data/tools';
 import { useTranslations } from '../../../i18n/utils';
@@ -40,7 +41,7 @@ const alternates = {
 ---
 
 <Layout
-  title={`${title} - SLIT.IO`}
+  title={seoTitle(title)}
   description={description}
   lang={lang}
   alternates={alternates}

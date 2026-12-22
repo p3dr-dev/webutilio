@@ -7,6 +7,7 @@ import { useTranslations } from '../../../i18n/utils';
 import BlogTableOfContents from '../../../components/BlogTableOfContents.astro';
 import RelatedPosts from '../../../components/RelatedPosts.astro';
 import BlogBreadcrumbs from '../../../components/BlogBreadcrumbs.astro';
+import { seoTitle } from '../../../lib/seo';
 import AuthorCard from '../../../components/AuthorCard.astro';
 import ToolCta from '../../../components/ToolCta.astro';
 import { getReadingTime, getHeadings, getFaq } from '../../../lib/blog';
@@ -35,7 +36,7 @@ const alternates = await getPostAlternates(post);
 ---
 
 <Layout
-  title={`${post.data.title} - SLIT.IO`}
+  title={seoTitle(post.data.title)}
   description={post.data.description}
   lang={lang}
   alternates={alternates}
