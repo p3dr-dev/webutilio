@@ -1,5 +1,6 @@
 ---
 import type { Language } from '../lib/slugs';
+import { tools } from '../data/tools';
 
 interface Props {
   lang: Language;
@@ -10,48 +11,49 @@ const { lang } = Astro.props;
 const copy: Record<Language, { title: string; description: string; cta: string; note: string }> = {
   pt: {
     title: 'Este site é um template',
-    description: 'Gostou do SLIT.IO? Ele está à venda: Astro + React + PWA, 35 ferramentas, 6 idiomas, blog e SEO prontos. Use como base para o seu projeto.',
+    description: 'Gostou do SLIT.IO? Ele está à venda: Astro + React + PWA, {count} ferramentas, 6 idiomas, blog e SEO prontos. Use como base para o seu projeto.',
     cta: 'Ver o template - R$ 67',
     note: 'Compra segura pela Hotmart · acesso imediato',
   },
   en: {
     title: 'This site is a template',
-    description: 'Liked SLIT.IO? It is for sale: Astro + React + PWA, 35 tools, 6 languages, ready blog and SEO. Use it as the base for your project.',
+    description: 'Liked SLIT.IO? It is for sale: Astro + React + PWA, {count} tools, 6 languages, ready blog and SEO. Use it as the base for your project.',
     cta: 'See the template - R$ 67',
     note: 'Secure checkout via Hotmart · instant access',
   },
   es: {
     title: 'Este sitio es una plantilla',
-    description: '¿Te gustó SLIT.IO? Está a la venta: Astro + React + PWA, 35 herramientas, 6 idiomas, blog y SEO listos. Úsalo como base para tu proyecto.',
+    description: '¿Te gustó SLIT.IO? Está a la venta: Astro + React + PWA, {count} herramientas, 6 idiomas, blog y SEO listos. Úsalo como base para tu proyecto.',
     cta: 'Ver la plantilla - R$ 67',
     note: 'Compra segura por Hotmart · acceso inmediato',
   },
   fr: {
     title: 'Ce site est un template',
-    description: 'Vous avez aimé SLIT.IO ? Il est à vendre : Astro + React + PWA, 35 outils, 6 langues, blog et SEO prêts. Utilisez-le comme base pour votre projet.',
+    description: 'Vous avez aimé SLIT.IO ? Il est à vendre : Astro + React + PWA, {count} outils, 6 langues, blog et SEO prêts. Utilisez-le comme base pour votre projet.',
     cta: 'Voir le template - R$ 67',
     note: 'Achat sécurisé via Hotmart · accès immédiat',
   },
   de: {
     title: 'Diese Seite ist ein Template',
-    description: 'Gefällt dir SLIT.IO? Es ist zu kaufen: Astro + React + PWA, 35 Werkzeuge, 6 Sprachen, Blog und SEO fertig. Nutze es als Basis für dein Projekt.',
+    description: 'Gefällt dir SLIT.IO? Es ist zu kaufen: Astro + React + PWA, {count} Werkzeuge, 6 Sprachen, Blog und SEO fertig. Nutze es als Basis für dein Projekt.',
     cta: 'Template ansehen - R$ 67',
     note: 'Sicherer Kauf über Hotmart · sofortiger Zugang',
   },
   ru: {
     title: 'Этот сайт - шаблон',
-    description: 'Понравился SLIT.IO? Он продаётся: Astro + React + PWA, 35 инструментов, 6 языков, готовый блог и SEO. Используйте как основу для своего проекта.',
+    description: 'Понравился SLIT.IO? Он продаётся: Astro + React + PWA, {count} инструментов, 6 языков, готовый блог и SEO. Используйте как основу для своего проекта.',
     cta: 'Посмотреть шаблон - R$ 67',
     note: 'Безопасная покупка через Hotmart · мгновенный доступ',
   },
 };
 
 const t = copy[lang];
+const description = t.description.replace('{count}', String(tools.length));
 ---
 
 <section class="mb-16 rounded-2xl border border-purple-100 dark:border-purple-900/40 bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 p-8 md:p-10 text-center">
   <h2 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-3">{t.title}</h2>
-  <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-6 leading-relaxed">{t.description}</p>
+  <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-6 leading-relaxed">{description}</p>
   <a
     href="https://p3dr-dev.github.io/slitio/"
     target="_blank"
