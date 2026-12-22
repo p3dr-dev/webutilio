@@ -73,7 +73,7 @@ export default defineConfig({
         // Do not precache the heavy on-demand payloads (FFmpeg core, AI models):
         // they made the service worker download ~115 MB in the background.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
-        globIgnores: ['ffmpeg/**', 'models/**', 'favicon.svg', 'static/images/icon-192.png'],
+        globIgnores: ['ffmpeg/**', 'models/**', 'favicon.svg', 'static/images/icon-192.png', '**/blog/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [
           {
@@ -90,6 +90,17 @@ export default defineConfig({
             options: {
               cacheName: 'ai-models',
               expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            // Blog posts are cached as they are visited instead of being
+            // precached (they are hundreds of HTML pages and rarely read offline).
+            urlPattern: /\/blog\//,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'blog-pages',
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
             },
           },
         ],
