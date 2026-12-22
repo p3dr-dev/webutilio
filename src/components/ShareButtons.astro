@@ -1,0 +1,51 @@
+---
+import type { Language } from '../lib/slugs';
+
+interface Props {
+  lang: Language;
+  title: string;
+  url: string;
+}
+
+const { lang, title, url } = Astro.props;
+
+const labels: Record<Language, { share: string; copy: string; copied: string }> = {
+  pt: { share: 'Compartilhar', copy: 'Copiar link', copied: 'Link copiado!' },
+  en: { share: 'Share', copy: 'Copy link', copied: 'Link copied!' },
+  es: { share: 'Compartir', copy: 'Copiar enlace', copied: '¡Enlace copiado!' },
+  fr: { share: 'Partager', copy: 'Copier le lien', copied: 'Lien copié !' },
+  de: { share: 'Teilen', copy: 'Link kopieren', copied: 'Link kopiert!' },
+  ru: { share: 'Поделиться', copy: 'Копировать ссылку', copied: 'Ссылка скопирована!' },
+};
+const t = labels[lang];
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+
+const buttonClass =
+  'inline-flex items-center rounded-full border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-gray-300 hover:border-purple-300 dark:hover:border-purple-700 hover:text-purple-600 dark:hover:text-purple-400 transition-colors';
+---
+
+<div class="mt-8 flex flex-wrap items-center gap-2">
+  <span class="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mr-1">{t.share}</span>
+  <a class={buttonClass} href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class={buttonClass} href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a class={buttonClass} href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`} target="_blank" rel="noopener noreferrer">X</a>
+  <button type="button" data-copy-link data-copied={t.copied} class={buttonClass}>{t.copy}</button>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const original = btn.textContent;
+        btn.textContent = btn.dataset.copied;
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      } catch {
+        // clipboard unavailable
+      }
+    });
+  });
+</script>

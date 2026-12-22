@@ -10,6 +10,7 @@ import BlogBreadcrumbs from '../../../components/BlogBreadcrumbs.astro';
 import { seoTitle } from '../../../lib/seo';
 import AuthorCard from '../../../components/AuthorCard.astro';
 import ToolCta from '../../../components/ToolCta.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
 import { getReadingTime, getHeadings, getFaq } from '../../../lib/blog';
 import { withBase, absoluteUrl } from '../../../lib/urls';
 
@@ -80,6 +81,8 @@ const alternates = await getPostAlternates(post);
         {t('site.allTools')}
       </a>
     </div>
+    <ShareButtons lang={lang} title={post.data.title} url={absoluteUrl(`/${lang}/blog/${slug}/`)} />
+
     <ToolCta post={post} lang={lang} />
 
     <AuthorCard lang="de" />
