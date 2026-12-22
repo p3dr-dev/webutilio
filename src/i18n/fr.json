@@ -105,6 +105,8 @@
       "markdown-table-generator": "Découpe chaque ligne par le délimiteur, normalise le nombre de colonnes, échappe les barres verticales et les retours à la ligne et construit l'en-tête avec la ligne de séparation dans l'alignement choisi."
 ,
       "age-calculator": "Convertit les dates en UTC, avance des années et mois complets (en bornant au dernier jour du mois si besoin) et compte les jours restants ; additionne aussi les jours calendaires et la distance jusqu'au prochain anniversaire."
+,
+      "json-diff": "Aplatit les deux documents en paires chemin/valeur, compare chaque chemin et liste ce qui a été ajouté, supprimé ou modifié - les tableaux deviennent des index numériques."
   },
   "howToUse": {
     "background-remover": [
@@ -1184,6 +1186,33 @@
           "Voyez l'âge exact, les jours totaux et le prochain anniversaire"
         ]
       }
+,
+      "json-diff": {
+        "title": "Comparateur de JSON en Ligne Gratuit",
+        "description": "Comparez deux JSON et voyez exactement ce qui a changé : champs ajoutés, supprimés ou modifiés, avec chemin et valeurs - tout dans le navigateur.",
+        "icon": "🔀",
+        "features": [
+          "Détecte champs ajoutés, supprimés et modifiés",
+          "Affiche le chemin exact (ex. : user.address.city)",
+          "Valide le JSON et signale l'erreur",
+          "Aucune donnée envoyée à un serveur"
+        ],
+        "faq": [
+          {
+            "q": "Quelle différence entre comparer du texte et du JSON ?",
+            "a": "En JSON l'ordre des clés n'importe pas : le comparateur regarde la structure, donc {\\\"a\\\":1,\\\"b\\\":2} et {\\\"b\\\":2,\\\"a\\\":1} sont égaux."
+          },
+          {
+            "q": "Affiche-t-il tout le JSON ?",
+            "a": "Il affiche seulement les chemins modifiés, bien plus lisible sur de gros documents."
+          }
+        ],
+        "howToUse": [
+          "Collez le JSON d'origine",
+          "Collez la nouvelle version",
+          "Lisez la liste des différences"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1877,6 +1906,17 @@
         "daysShort": "j",
         "totalDays": "Total de jours",
         "nextBirthday": "Jours avant le prochain anniversaire"
+      }
+,
+      "jsonDiff": {
+        "leftLabel": "JSON d'origine",
+        "rightLabel": "Nouveau JSON",
+        "added": "ajouté",
+        "removed": "supprimé",
+        "changed": "modifié",
+        "differences": "Différences",
+        "noDifferences": "Aucune différence - les documents sont égaux.",
+        "invalid": "Corrigez le JSON invalide pour comparer."
       }
   },
   "privacyPage": {

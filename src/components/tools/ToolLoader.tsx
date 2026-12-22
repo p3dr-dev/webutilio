@@ -59,6 +59,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'date-calculator': lazy(() => import('./converters/DateCalculator')),
   'markdown-table-generator': lazy(() => import('./text/MarkdownTableGenerator')),
   'age-calculator': lazy(() => import('./converters/AgeCalculator')),
+  'json-diff': lazy(() => import('./text/JsonDiff')),
   'url-encoder': lazy(() => import('./text/UrlEncoder')),
   'html-entities': lazy(() => import('./text/HtmlEntities')),
   'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),

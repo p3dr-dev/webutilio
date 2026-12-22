@@ -105,6 +105,8 @@
       "markdown-table-generator": "Teilt jede Zeile am Trennzeichen, normalisiert die Spaltenzahl, escapt senkrechte Striche und Zeilenumbrüche und baut den Kopf mit der Trennzeile in der gewählten Ausrichtung."
 ,
       "age-calculator": "Wandelt die Daten in UTC um, rückt volle Jahre und Monate vor (bei Bedarf auf den Monatsletzten begrenzt) und zählt die restlichen Tage; es summiert auch die Kalendertage und die Entfernung zum nächsten Geburtstag."
+,
+      "json-diff": "Flacht beide Dokumente zu Pfad/Wert-Paaren ab, vergleicht jeden Pfad und listet, was hinzugefügt, entfernt oder geändert wurde - Arrays werden zu numerischen Indizes."
   },
   "howToUse": {
     "background-remover": [
@@ -1184,6 +1186,33 @@
           "Exaktes Alter, Gesamttage und nächsten Geburtstag sehen"
         ]
       }
+,
+      "json-diff": {
+        "title": "JSON-Vergleich Online Kostenlos",
+        "description": "Vergleiche zwei JSON-Dokumente und sieh genau, was sich geändert hat: hinzugefügte, entfernte oder geänderte Felder, mit Pfad und Werten - alles im Browser.",
+        "icon": "🔀",
+        "features": [
+          "Erkennt hinzugefügte, entfernte und geänderte Felder",
+          "Zeigt den exakten Pfad (z. B. user.address.city)",
+          "Validiert das JSON und zeigt den Fehler",
+          "Keine Daten an einen Server"
+        ],
+        "faq": [
+          {
+            "q": "Was ist der Unterschied zwischen Text- und JSON-Vergleich?",
+            "a": "Bei JSON spielt die Schlüsselreihenfolge keine Rolle: Der Vergleicher betrachtet die Struktur, also sind {\\\"a\\\":1,\\\"b\\\":2} und {\\\"b\\\":2,\\\"a\\\":1} gleich."
+          },
+          {
+            "q": "Zeigt er das ganze JSON?",
+            "a": "Er zeigt nur die geänderten Pfade - viel lesbarer bei großen Dokumenten."
+          }
+        ],
+        "howToUse": [
+          "Original-JSON einfügen",
+          "Neue Version einfügen",
+          "Die Liste der Unterschiede lesen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1877,6 +1906,17 @@
         "daysShort": "T",
         "totalDays": "Tage insgesamt",
         "nextBirthday": "Tage bis zum nächsten Geburtstag"
+      }
+,
+      "jsonDiff": {
+        "leftLabel": "Original-JSON",
+        "rightLabel": "Neues JSON",
+        "added": "hinzugefügt",
+        "removed": "entfernt",
+        "changed": "geändert",
+        "differences": "Unterschiede",
+        "noDifferences": "Keine Unterschiede - die Dokumente sind gleich.",
+        "invalid": "Korrigiere das ungültige JSON zum Vergleichen."
       }
   },
   "privacyPage": {

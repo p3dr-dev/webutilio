@@ -7,6 +7,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'media-compressor': ['compress-media-in-browser'],
   'hash-generator': ['hash-generator-guide'],
   'json-formatter': ['json-formatter-guide'],
+  'json-diff': ['json-diff-guide'],
   'qr-generator': ['qr-code-generator-guide'],
   'password-generator': ['password-generator-guide'],
   'jwt-decoder': ['jwt-decoder-guide'],

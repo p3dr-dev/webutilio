@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'json-diff',
+    category: 'text',
+    slugs: {
+      pt: 'comparador-json',
+      en: 'json-diff',
+      es: 'comparador-json',
+      fr: 'comparateur-json',
+      de: 'json-vergleich',
+      ru: 'sravnenie-json',
+    },
+    icon: '🔀',
+    keywords: ['json diff', 'compare json', 'comparar json', 'json comparator', 'diff json online'],
+  },
+  {
     id: 'age-calculator',
     category: 'converters',
     slugs: {

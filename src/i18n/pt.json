@@ -105,6 +105,8 @@
       "markdown-table-generator": "Divide cada linha pelo delimitador, normaliza a quantidade de colunas, escapa barras verticais e quebras de linha e monta o cabeçalho com a linha de separação no alinhamento escolhido."
 ,
       "age-calculator": "Converte as datas em UTC, avança anos e meses completos (ajustando ao último dia do mês quando necessário) e conta os dias restantes; também soma os dias corridos e a distância até o próximo aniversário."
+,
+      "json-diff": "Achata os dois documentos em pares caminho/valor, compara cada caminho e lista o que foi adicionado, removido ou alterado - arrays viram índices numéricos."
   },
   "howToUse": {
     "background-remover": [
@@ -1184,6 +1186,33 @@
           "Veja a idade exata, dias totais e próximo aniversário"
         ]
       }
+,
+      "json-diff": {
+        "title": "Comparador de JSON Online Grátis",
+        "description": "Compare dois JSONs e veja exatamente o que mudou: campos adicionados, removidos ou alterados, com caminho e valores - tudo no navegador.",
+        "icon": "🔀",
+        "features": [
+          "Detecta campos adicionados, removidos e alterados",
+          "Mostra o caminho exato (ex.: user.address.city)",
+          "Valida o JSON e aponta o erro",
+          "Não envia dados para servidor"
+        ],
+        "faq": [
+          {
+            "q": "Qual a diferença de comparar texto e JSON?",
+            "a": "No JSON a ordem das chaves não importa: o comparador olha a estrutura, então {\\\"a\\\":1,\\\"b\\\":2} e {\\\"b\\\":2,\\\"a\\\":1} são iguais."
+          },
+          {
+            "q": "Ele mostra o JSON inteiro?",
+            "a": "Mostra só os caminhos que mudaram, o que é muito mais legível em documentos grandes."
+          }
+        ],
+        "howToUse": [
+          "Cole o JSON original",
+          "Cole a versão nova",
+          "Leia a lista de diferenças"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1877,6 +1906,17 @@
         "daysShort": "d",
         "totalDays": "Total de dias",
         "nextBirthday": "Dias até o próximo aniversário"
+      }
+,
+      "jsonDiff": {
+        "leftLabel": "JSON original",
+        "rightLabel": "JSON novo",
+        "added": "adicionado",
+        "removed": "removido",
+        "changed": "alterado",
+        "differences": "Diferenças",
+        "noDifferences": "Nenhuma diferença - os documentos são iguais.",
+        "invalid": "Corrija o JSON inválido para comparar."
       }
   },
   "privacyPage": {
