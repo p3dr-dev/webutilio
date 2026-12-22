@@ -29,6 +29,13 @@ const $$AdSlot = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate`${enabled && renderTemplate(_a || (_a = __template(["", "<aside", "", '><ins class="adsbygoogle block" style="display:block"', "", "", ' data-full-width-responsive="true"></ins><script>\n      (adsbygoogle = window.adsbygoogle || []).push({});\n    </script></aside>'])), maybeRenderHead(), addAttribute(["my-8", className], "class:list"), addAttribute(adLabel[lang], "aria-label"), addAttribute(client, "data-ad-client"), addAttribute(slot, "data-ad-slot"), addAttribute(format, "data-ad-format"))}`;
 }, "/home/runner/work/webutilio/webutilio/src/components/AdSlot.astro", void 0);
 
+const BRAND = "SLIT.IO";
+function seoTitle(base, brand = BRAND, max = 60) {
+  const clean = base.trim();
+  if (!clean) return brand;
+  return clean.length + 3 + brand.length <= max ? `${clean} - ${brand}` : clean;
+}
+
 const TOOL_GUIDES = {
   "background-remover": ["remove-image-background"],
   "media-compressor": ["compress-media-in-browser"],
@@ -70,4 +77,4 @@ const TOOL_GUIDES = {
   "case-converter": ["case-converter-guide"]
 };
 
-export { $$AdSlot as $, TOOL_GUIDES as T };
+export { $$AdSlot as $, TOOL_GUIDES as T, seoTitle as s };
