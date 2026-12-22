@@ -1,1 +1,0 @@
-import{a as e,t}from"./react.B1l79p13.js";var n=e(t(),1);function r(e,t){let[r,i]=n.useState(t[0]||``),a=n.useRef(t);return a.current=t,n.useEffect(()=>{if(e&&a.current.length>0){i(a.current[Math.floor(Math.random()*a.current.length)]);let e=setInterval(()=>{i(a.current[Math.floor(Math.random()*a.current.length)])},3e3);return()=>clearInterval(e)}},[e]),r}export{r as t};
