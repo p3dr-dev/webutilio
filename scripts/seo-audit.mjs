@@ -69,6 +69,17 @@ const audit = (path) => {
       add(`link relativo quebrado: ${match[1]}`);
     }
   }
+  const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  const cssLinks = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
+  let hasTailwindCss = inlineStyles.includes('--tw-');
+  for (const href of cssLinks) {
+    const marker = href.indexOf('_astro/');
+    if (marker < 0) continue;
+    const cssPath = join(root, href.slice(marker));
+    if (existsSync(cssPath) && readFileSync(cssPath, 'utf8').includes('--tw-')) hasTailwindCss = true;
+  }
+  if (!hasTailwindCss) add('sem CSS do Tailwind (página sem estilo)');
+
   if (!title) add('sem <title>');
   else if (title.length > 70) warnings.push(`${rel}: title longo (${title.length})`);
   if (!noindex && !description) add('sem meta description');
