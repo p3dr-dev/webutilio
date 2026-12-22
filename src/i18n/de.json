@@ -1815,6 +1815,8 @@
         "yearsShort": "J",
         "monthsShort": "M",
         "daysShort": "T"
+,
+        "businessDaysLabel": "Werktage"
       }
 ,
       "mdTable": {

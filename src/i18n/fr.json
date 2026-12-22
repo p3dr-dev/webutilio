@@ -1815,6 +1815,8 @@
         "yearsShort": "a",
         "monthsShort": "m",
         "daysShort": "j"
+,
+        "businessDaysLabel": "Jours ouvrés"
       }
 ,
       "mdTable": {

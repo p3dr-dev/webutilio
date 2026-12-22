@@ -43,3 +43,19 @@ export function dateDifference(a: string, b: string): DateParts | null {
   const days = Math.round((to.getTime() - anchor) / MS_PER_DAY);
   return { years: Math.floor(months / 12), months: months % 12, days };
 }
+
+/** Weekdays (Mon-Fri) from the earlier date (inclusive) to the later one (exclusive). */
+export function businessDaysBetween(a: string, b: string): number | null {
+  const first = parseIsoDate(a);
+  const second = parseIsoDate(b);
+  if (!first || !second) return null;
+  const [from, to] = first <= second ? [first, second] : [second, first];
+  let count = 0;
+  const cursor = new Date(from.getTime());
+  while (cursor < to) {
+    const day = cursor.getUTCDay();
+    if (day !== 0 && day !== 6) count++;
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return count;
+}

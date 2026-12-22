@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateDifference, daysBetween, parseIsoDate } from '../dates';
+import { businessDaysBetween, dateDifference, daysBetween, parseIsoDate } from '../dates';
 
 describe('parseIsoDate', () => {
   it('accepts real dates', () => {
@@ -41,5 +41,19 @@ describe('dateDifference', () => {
   it('is always positive and null for invalid input', () => {
     expect(dateDifference('2024-03-15', '2000-01-01')).toEqual({ years: 24, months: 2, days: 14 });
     expect(dateDifference('2024-02-30', '2024-01-01')).toBeNull();
+  });
+});
+
+describe('businessDaysBetween', () => {
+  it('counts weekdays excluding weekends', () => {
+    // 2024-01-01 (Mon) -> 2024-01-08 (Mon): one full week = 5 business days
+    expect(businessDaysBetween('2024-01-01', '2024-01-08')).toBe(5);
+    // Friday to Monday: only Friday counts (Saturday/Sunday skipped)
+    expect(businessDaysBetween('2024-01-05', '2024-01-08')).toBe(1);
+  });
+
+  it('is symmetric and handles invalid dates', () => {
+    expect(businessDaysBetween('2024-01-08', '2024-01-01')).toBe(5);
+    expect(businessDaysBetween('x', '2024-01-01')).toBeNull();
   });
 });

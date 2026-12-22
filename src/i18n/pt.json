@@ -1815,6 +1815,8 @@
         "yearsShort": "a",
         "monthsShort": "m",
         "daysShort": "d"
+,
+        "businessDaysLabel": "Dias úteis"
       }
 ,
       "mdTable": {

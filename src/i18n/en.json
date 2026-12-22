@@ -1815,6 +1815,8 @@
         "yearsShort": "y",
         "monthsShort": "m",
         "daysShort": "d"
+,
+        "businessDaysLabel": "Business days"
       }
 ,
       "mdTable": {

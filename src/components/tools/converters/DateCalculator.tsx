@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslations } from '../../../i18n/utils';
 import type { Language } from '../../../data/tools';
-import { dateDifference, daysBetween } from '../../../lib/dates';
+import { businessDaysBetween, dateDifference, daysBetween } from '../../../lib/dates';
 
 const DateCalculator: React.FC<{ lang: Language }> = ({ lang }) => {
   const t = useTranslations(lang);
@@ -12,6 +12,7 @@ const DateCalculator: React.FC<{ lang: Language }> = ({ lang }) => {
   const days = daysBetween(start, end);
   const parts = dateDifference(start, end);
   const weeks = days !== null ? Math.floor(days / 7) : null;
+  const businessDays = businessDaysBetween(start, end);
 
   const fieldClass =
     'w-full p-2 border border-gray-300 rounded-md text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200';
@@ -43,6 +44,10 @@ const DateCalculator: React.FC<{ lang: Language }> = ({ lang }) => {
         <div className="flex items-baseline justify-between border-b border-gray-100 dark:border-gray-700 pb-2">
           <span className="text-sm text-gray-500 dark:text-gray-400">{t('components.dateCalculator.weeksLabel')}</span>
           <output className="text-lg font-bold font-mono text-blue-600 dark:text-blue-400">{weeks !== null ? weeks : '-'}</output>
+        </div>
+        <div className="flex items-baseline justify-between border-b border-gray-100 dark:border-gray-700 pb-2">
+          <span className="text-sm text-gray-500 dark:text-gray-400">{t('components.dateCalculator.businessDaysLabel')}</span>
+          <output className="text-lg font-bold font-mono text-green-600 dark:text-green-400">{businessDays !== null ? businessDays : '-'}</output>
         </div>
         <div className="flex items-baseline justify-between">
           <span className="text-sm text-gray-500 dark:text-gray-400">{t('components.dateCalculator.partsLabel')}</span>

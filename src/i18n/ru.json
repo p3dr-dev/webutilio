@@ -1815,6 +1815,8 @@
         "yearsShort": "г",
         "monthsShort": "м",
         "daysShort": "д"
+,
+        "businessDaysLabel": "Рабочие дни"
       }
 ,
       "mdTable": {
