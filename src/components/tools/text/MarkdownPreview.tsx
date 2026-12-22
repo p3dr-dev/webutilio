@@ -18,20 +18,54 @@ function sanitizeHtml(html: string): string {
     .replace(/<\/(iframe|object|embed|form|input|button|select|textarea)>/gi, '');
 }
 
+function renderLists(text: string): string {
+  const lines = text.split('\n');
+  const out: string[] = [];
+  let current: 'ul' | 'ol' | null = null;
+  const close = () => {
+    if (current) {
+      out.push(`</${current}>`);
+      current = null;
+    }
+  };
+  for (const line of lines) {
+    const unordered = line.match(/^- (.*)$/);
+    const ordered = line.match(/^\d+\. (.*)$/);
+    if (unordered || ordered) {
+      const type = unordered ? 'ul' : 'ol';
+      if (current !== type) {
+        close();
+        out.push(`<${type}>`);
+        current = type;
+      }
+      out.push(`<li>${(unordered ?? ordered)![1]}</li>`);
+    } else {
+      close();
+      out.push(line);
+    }
+  }
+  close();
+  return out.join('\n');
+}
+
 function renderMarkdown(text: string): string {
-  const html = text
-    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-    .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-purple-600 underline">$1</a>')
-    .replace(/^- (.*$)/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `<ul>${match}</ul>`)
-    .replace(/^\d+\. (.*$)/gm, '<li>$1</li>')
+  const withLists = renderLists(
+    text
+      .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+      .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+      .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-purple-600 underline">$1</a>')
+  );
+  const html = withLists
     .replace(/\n\n/g, '</p><p>')
-    .replace(/\n/g, '<br/>');
+    .replace(/\n/g, '<br/>')
+    // A <br/> directly inside a list is invalid; drop it.
+    .replace(/<(ul|ol)>([\s\S]*?)<\/(ul|ol)>/g, (_match, open: string, inner: string, close: string) =>
+      `<${open}>${inner.replace(/<br\/>/g, '')}</${close}>`
+    );
   return sanitizeHtml(html);
 }
 
