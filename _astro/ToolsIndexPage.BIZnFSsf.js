@@ -1,8 +1,8 @@
 import { d as createAstro, c as createComponent, e as renderComponent, b as renderTemplate, a as addAttribute, m as maybeRenderHead, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
-import { t as toolBasePath, a as tools, $ as $$Layout, p as pageSlugs } from './Layout.DkU0yaMz.js';
-import { $ as $$ToolCard, H as HomeSearch } from './HomeSearch.CJXJES1g.js';
-import { u as useTranslations } from './blog.e_LDeegu.js';
+import { t as toolBasePath, a as tools, $ as $$Layout, p as pageSlugs } from './Layout.YF1jj27n.js';
+import { $ as $$ToolCard, H as HomeSearch } from './HomeSearch.CHt4zRq7.js';
+import { u as useTranslations } from './blog.PH3FkPlI.js';
 import { a as absoluteUrl, w as withBase } from './urls.BL2V1Rhv.js';
 
 var __freeze = Object.freeze;
@@ -32,7 +32,7 @@ const $$ToolsIndexPage = createComponent(($$result, $$props, $$slots) => {
       "applicationCategory": "UtilitiesApplication"
     }))
   })), maybeRenderHead(), t("site.allTools"), t("site.description"), renderComponent($$result2, "HomeSearch", HomeSearch, { "client:idle": true, "placeholder": t("home.searchPlaceholder"), "noResultsText": t("home.noResults"), "clearText": t("search.clear"), "lang": lang, "feedbackUrl": withBase(`/${lang}/${pageSlugs.feedback[lang]}`), "noResultsFeedbackText": t("search.suggestTool"), "client:component-hydration": "idle", "client:component-path": "/home/runner/work/webutilio/webutilio/src/components/HomeSearch", "client:component-export": "default" }), addAttribute(t("site.allTools"), "aria-label"), grouped.map((group) => renderTemplate`<a${addAttribute(`#${group.category}`, "href")} class="px-4 py-2 rounded-full text-sm font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 dark:bg-purple-900/30 dark:text-purple-300 dark:hover:bg-purple-900/50 transition-colors"> ${t(`categories.${group.category}`)} (${group.items.length})
-</a>`), grouped.map((group) => renderTemplate`<section${addAttribute(group.category, "id")} class="mb-14 scroll-mt-24"> <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6 border-b border-gray-100 dark:border-gray-700 pb-3"> ${t(`categories.${group.category}`)} </h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10"> ${group.items.map((tool) => renderTemplate`${renderComponent($$result2, "ToolCard", $$ToolCard, { "tool": tool, "lang": lang })}`)} </div> </section>`)) })}`;
+</a>`), grouped.map((group) => renderTemplate`<section${addAttribute(group.category, "id")} data-tool-section class="mb-14 scroll-mt-24"> <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6 border-b border-gray-100 dark:border-gray-700 pb-3"> ${t(`categories.${group.category}`)} </h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10"> ${group.items.map((tool) => renderTemplate`${renderComponent($$result2, "ToolCard", $$ToolCard, { "tool": tool, "lang": lang })}`)} </div> </section>`)) })}`;
 }, "/home/runner/work/webutilio/webutilio/src/components/ToolsIndexPage.astro", void 0);
 
 export { $$ToolsIndexPage as $ };

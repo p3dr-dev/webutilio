@@ -1,8 +1,8 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './blog.e_LDeegu.js';
-import { t as toolBasePath, a as tools } from './Layout.DkU0yaMz.js';
+import { u as useTranslations } from './blog.PH3FkPlI.js';
+import { t as toolBasePath, a as tools } from './Layout.YF1jj27n.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 import { jsxs, jsx } from 'react/jsx-runtime';
 import { useState, useCallback, useEffect } from 'react';
@@ -65,6 +65,12 @@ function HomeSearch({ initialQuery = "", placeholder, noResultsText, clearText, 
       } else {
         card.style.display = "none";
       }
+    });
+    document.querySelectorAll("[data-tool-section]").forEach((section) => {
+      const hasVisible = [...section.querySelectorAll("[data-tool-card]")].some(
+        (card) => card.style.display !== "none"
+      );
+      section.style.display = hasVisible ? "" : "none";
     });
     setMatchCount(count);
   }, [toolIndex]);
