@@ -56,6 +56,7 @@ const toolComponentMap: { [key: string]: React.LazyExoticComponent<React.Compone
   'loan-calculator': lazy(() => import('./converters/LoanCalculator')),
   'work-hours-calculator': lazy(() => import('./converters/WorkHoursCalculator')),
   'base-converter': lazy(() => import('./converters/BaseConverter')),
+  'date-calculator': lazy(() => import('./converters/DateCalculator')),
   'url-encoder': lazy(() => import('./text/UrlEncoder')),
   'html-entities': lazy(() => import('./text/HtmlEntities')),
   'pdf-toolkit': lazy(() => import('./files/PdfToolkit')),

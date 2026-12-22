@@ -99,6 +99,8 @@
       "work-hours-calculator": "Wandelt die Zeiten in Minuten seit Mitternacht um, berechnet die Differenz (plus 24h bei Mitternachtsübergang), zieht die Pause ab und wandelt in Dezimalstunden für den Stundenlohn um."
 ,
       "base-converter": "Konvertiert Zeichen für Zeichen in BigInt in der gewählten Basis und formatiert das Ergebnis in den Basen 2, 8, 10 und 16 - ohne das 53-Bit-Limit von Number zu treffen."
+,
+      "date-calculator": "Wandelt Daten in UTC um (vermeidet Zeitzonenfehler), zählt Kalendertage und zerlegt die Differenz in Jahre, Monate und Tage, indem ganze Monate und der Rest in Tagen angepasst werden."
   },
   "howToUse": {
     "background-remover": [
@@ -1097,6 +1099,33 @@
           "Sieh die vier Darstellungen"
         ]
       }
+,
+      "date-calculator": {
+        "title": "Datumsrechner Online Kostenlos",
+        "description": "Berechne die Differenz zwischen zwei Daten in Tagen, Wochen und Jahren/Monaten/Tagen - und finde das exakte Alter, alles im Browser.",
+        "icon": "📅",
+        "features": [
+          "Differenz in Tagen und Wochen",
+          "Alter in Jahren, Monaten und Tagen",
+          "Funktioniert mit jedem Datum",
+          "Zeitzonensicher (UTC)"
+        ],
+        "faq": [
+          {
+            "q": "Wie werden Schaltjahre behandelt?",
+            "a": "Die Berechnung nutzt echte Kalendertage: Der 29. Februar zählt, wenn er existiert."
+          },
+          {
+            "q": "Ist die Reihenfolge der Daten wichtig?",
+            "a": "Nein - das Ergebnis ist immer positiv; das frühere Datum gilt als Start."
+          }
+        ],
+        "howToUse": [
+          "Startdatum wählen",
+          "Enddatum wählen",
+          "Tage, Wochen und die Differenz in Jahren/Monaten/Tagen sehen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1746,6 +1775,17 @@
         "base10": "Dezimal",
         "base16": "Hexadezimal",
         "invalid": "Ungültige Zahl für die gewählte Basis."
+      }
+,
+      "dateCalculator": {
+        "startLabel": "Startdatum",
+        "endLabel": "Enddatum",
+        "daysLabel": "Tage",
+        "weeksLabel": "Wochen",
+        "partsLabel": "Jahre/Monate/Tage",
+        "yearsShort": "J",
+        "monthsShort": "M",
+        "daysShort": "T"
       }
   },
   "privacyPage": {

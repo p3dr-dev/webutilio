@@ -34,6 +34,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'loan-calculator': ['loan-amortization-guide'],
   'work-hours-calculator': ['work-hours-guide'],
   'base-converter': ['base-converter-guide'],
+  'date-calculator': ['date-calculator-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],

@@ -99,6 +99,8 @@
       "work-hours-calculator": "Converte os horários em minutos desde a meia-noite, calcula a diferença (somando 24h quando cruza a meia-noite), subtrai o intervalo e converte para horas decimais para o valor por hora."
 ,
       "base-converter": "Converte caractere a caractere para BigInt na base escolhida e formata o resultado nas bases 2, 8, 10 e 16 - sem estourar o limite de 53 bits do Number."
+,
+      "date-calculator": "Converte as datas em UTC (evitando erro de fuso horário), conta os dias corridos e decompõe a diferença em anos, meses e dias ajustando os meses completos e o resto em dias."
   },
   "howToUse": {
     "background-remover": [
@@ -1097,6 +1099,33 @@
           "Veja as quatro representações"
         ]
       }
+,
+      "date-calculator": {
+        "title": "Calculadora de Datas Online Grátis",
+        "description": "Calcule a diferença entre duas datas em dias, semanas e anos/meses/dias - e descubra a idade exata, tudo no navegador.",
+        "icon": "📅",
+        "features": [
+          "Diferença em dias e semanas",
+          "Idade em anos, meses e dias",
+          "Funciona com qualquer data",
+          "Cálculo seguro de fuso (UTC)"
+        ],
+        "faq": [
+          {
+            "q": "Como conta anos bissextos?",
+            "a": "O cálculo usa dias reais do calendário: 29 de fevereiro conta quando existe."
+          },
+          {
+            "q": "A ordem das datas importa?",
+            "a": "Não - o resultado é sempre positivo; a conta usa a mais antiga como início."
+          }
+        ],
+        "howToUse": [
+          "Escolha a data inicial",
+          "Escolha a data final",
+          "Veja dias, semanas e a diferença em anos/meses/dias"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1746,6 +1775,17 @@
         "base10": "Decimal",
         "base16": "Hexadecimal",
         "invalid": "Número inválido para a base escolhida."
+      }
+,
+      "dateCalculator": {
+        "startLabel": "Data inicial",
+        "endLabel": "Data final",
+        "daysLabel": "Dias",
+        "weeksLabel": "Semanas",
+        "partsLabel": "Anos/meses/dias",
+        "yearsShort": "a",
+        "monthsShort": "m",
+        "daysShort": "d"
       }
   },
   "privacyPage": {

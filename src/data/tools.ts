@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'date-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-datas',
+      en: 'date-calculator',
+      es: 'calculadora-fechas',
+      fr: 'calculatrice-dates',
+      de: 'datumsrechner',
+      ru: 'kalkulyator-dat',
+    },
+    icon: '📅',
+    keywords: ['date difference', 'days between dates', 'idade', 'diferença entre datas', 'date calculator'],
+  },
+  {
     id: 'base-converter',
     category: 'converters',
     slugs: {

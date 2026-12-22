@@ -99,6 +99,8 @@
       "work-hours-calculator": "Convierte los horarios en minutos desde medianoche, calcula la diferencia (sumando 24h al cruzar medianoche), resta el descanso y convierte a horas decimales para el valor por hora."
 ,
       "base-converter": "Convierte carácter a carácter a BigInt en la base elegida y formatea el resultado en bases 2, 8, 10 y 16 - sin chocar con el límite de 53 bits de Number."
+,
+      "date-calculator": "Convierte las fechas a UTC (evitando errores de zona horaria), cuenta los días corridos y descompone la diferencia en años, meses y días ajustando meses completos y el resto en días."
   },
   "howToUse": {
     "background-remover": [
@@ -1097,6 +1099,33 @@
           "Mira las cuatro representaciones"
         ]
       }
+,
+      "date-calculator": {
+        "title": "Calculadora de Fechas Online Gratis",
+        "description": "Calcula la diferencia entre dos fechas en días, semanas y años/meses/días - y descubre la edad exacta, todo en el navegador.",
+        "icon": "📅",
+        "features": [
+          "Diferencia en días y semanas",
+          "Edad en años, meses y días",
+          "Funciona con cualquier fecha",
+          "Cálculo seguro de zona horaria (UTC)"
+        ],
+        "faq": [
+          {
+            "q": "¿Cómo cuenta años bisiestos?",
+            "a": "El cálculo usa días reales del calendario: el 29 de febrero cuenta cuando existe."
+          },
+          {
+            "q": "¿Importa el orden de las fechas?",
+            "a": "No - el resultado siempre es positivo; usa la más antigua como inicio."
+          }
+        ],
+        "howToUse": [
+          "Elige la fecha inicial",
+          "Elige la fecha final",
+          "Mira días, semanas y la diferencia en años/meses/días"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1746,6 +1775,17 @@
         "base10": "Decimal",
         "base16": "Hexadecimal",
         "invalid": "Número inválido para la base elegida."
+      }
+,
+      "dateCalculator": {
+        "startLabel": "Fecha inicial",
+        "endLabel": "Fecha final",
+        "daysLabel": "Días",
+        "weeksLabel": "Semanas",
+        "partsLabel": "Años/meses/días",
+        "yearsShort": "a",
+        "monthsShort": "m",
+        "daysShort": "d"
       }
   },
   "privacyPage": {

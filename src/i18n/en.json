@@ -99,6 +99,8 @@
       "work-hours-calculator": "Converts the times to minutes since midnight, computes the difference (adding 24h when it crosses midnight), subtracts the break and converts to decimal hours for the hourly pay."
 ,
       "base-converter": "Converts character by character into BigInt in the chosen base and formats the result in bases 2, 8, 10 and 16 - without hitting Number's 53-bit limit."
+,
+      "date-calculator": "Converts dates to UTC (avoiding timezone bugs), counts calendar days and splits the difference into years, months and days by adjusting whole months and the remainder in days."
   },
   "howToUse": {
     "background-remover": [
@@ -1097,6 +1099,33 @@
           "See the four representations"
         ]
       }
+,
+      "date-calculator": {
+        "title": "Date Calculator Online Free",
+        "description": "Calculate the difference between two dates in days, weeks and years/months/days - and find the exact age, all in your browser.",
+        "icon": "📅",
+        "features": [
+          "Difference in days and weeks",
+          "Age in years, months and days",
+          "Works with any date",
+          "Timezone-safe (UTC) calculation"
+        ],
+        "faq": [
+          {
+            "q": "How are leap years handled?",
+            "a": "The calculation uses real calendar days: February 29 counts when it exists."
+          },
+          {
+            "q": "Does the order of the dates matter?",
+            "a": "No - the result is always positive; it uses the earlier date as the start."
+          }
+        ],
+        "howToUse": [
+          "Pick the start date",
+          "Pick the end date",
+          "See days, weeks and the difference in years/months/days"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1746,6 +1775,17 @@
         "base10": "Decimal",
         "base16": "Hexadecimal",
         "invalid": "Invalid number for the chosen base."
+      }
+,
+      "dateCalculator": {
+        "startLabel": "Start date",
+        "endLabel": "End date",
+        "daysLabel": "Days",
+        "weeksLabel": "Weeks",
+        "partsLabel": "Years/months/days",
+        "yearsShort": "y",
+        "monthsShort": "m",
+        "daysShort": "d"
       }
   },
   "privacyPage": {

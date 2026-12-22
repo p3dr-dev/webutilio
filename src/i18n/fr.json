@@ -99,6 +99,8 @@
       "work-hours-calculator": "Convertit les horaires en minutes depuis minuit, calcule la différence (en ajoutant 24h lors du passage à minuit), soustrait la pause et convertit en heures décimales pour le taux horaire."
 ,
       "base-converter": "Convertit caractère par caractère en BigInt dans la base choisie et formate le résultat en bases 2, 8, 10 et 16 - sans buter sur la limite de 53 bits de Number."
+,
+      "date-calculator": "Convertit les dates en UTC (évitant les bugs de fuseau), compte les jours calendaires et décompose la différence en années, mois et jours en ajustant les mois complets et le reste en jours."
   },
   "howToUse": {
     "background-remover": [
@@ -1097,6 +1099,33 @@
           "Voyez les quatre représentations"
         ]
       }
+,
+      "date-calculator": {
+        "title": "Calculatrice de Dates en Ligne Gratuite",
+        "description": "Calculez la différence entre deux dates en jours, semaines et années/mois/jours - et découvrez l'âge exact, tout dans le navigateur.",
+        "icon": "📅",
+        "features": [
+          "Différence en jours et semaines",
+          "Âge en années, mois et jours",
+          "Fonctionne avec n'importe quelle date",
+          "Calcul sûr en fuseau (UTC)"
+        ],
+        "faq": [
+          {
+            "q": "Comment sont gérées les années bissextiles ?",
+            "a": "Le calcul utilise les jours réels du calendrier : le 29 février compte quand il existe."
+          },
+          {
+            "q": "L'ordre des dates compte-t-il ?",
+            "a": "Non - le résultat est toujours positif ; il utilise la plus ancienne comme départ."
+          }
+        ],
+        "howToUse": [
+          "Choisissez la date de début",
+          "Choisissez la date de fin",
+          "Voyez jours, semaines et la différence en années/mois/jours"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1746,6 +1775,17 @@
         "base10": "Décimal",
         "base16": "Hexadécimal",
         "invalid": "Nombre invalide pour la base choisie."
+      }
+,
+      "dateCalculator": {
+        "startLabel": "Date de début",
+        "endLabel": "Date de fin",
+        "daysLabel": "Jours",
+        "weeksLabel": "Semaines",
+        "partsLabel": "Années/mois/jours",
+        "yearsShort": "a",
+        "monthsShort": "m",
+        "daysShort": "j"
       }
   },
   "privacyPage": {
