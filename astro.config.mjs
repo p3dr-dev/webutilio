@@ -62,19 +62,18 @@ export default defineConfig({
       mode: 'production',
       base: p('/'),
       scope: p('/'),
-      includeAssets: ['favicon.svg'],
       registerType: 'autoUpdate',
       injectRegister: 'script',
       manifestFilename: 'manifest.json',
       devOptions: {
         enabled: true,
       },
-      workbox: {
+      generateSW: {
         navigateFallback: p('/'),
         // Do not precache the heavy on-demand payloads (FFmpeg core, AI models):
         // they made the service worker download ~115 MB in the background.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
-        globIgnores: ['ffmpeg/**', 'models/**'],
+        globIgnores: ['ffmpeg/**', 'models/**', 'favicon.svg', 'static/images/icon-192.png'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         runtimeCaching: [
           {
