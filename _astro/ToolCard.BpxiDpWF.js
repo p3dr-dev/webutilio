@@ -1,8 +1,8 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { u as useTranslations } from './blog.CekeSVaI.js';
-import { t as toolBasePath } from './Layout.DIjTpEFY.js';
+import { u as useTranslations } from './blog.CJWQ-tHm.js';
+import { t as toolBasePath } from './Layout.kzO3jAiq.js';
 import { w as withBase } from './urls.BL2V1Rhv.js';
 
 const $$Astro = createAstro("https://p3dr-dev.github.io");
