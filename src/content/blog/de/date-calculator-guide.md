@@ -61,7 +61,7 @@ Alles wird im Browser in UTC berechnet (kein Zeitzonenfehler).
 Nein - das Ergebnis ist immer positiv.
 
 ### Wie zählt man Werktage?
-Der Rechner zählt Kalendertage. Für Werktage Wochenenden und Feiertage abziehen - das hängt vom lokalen Kalender ab.
+Der Rechner zeigt die Werktage (Montag bis Freitag) zwischen den Daten. Feiertage werden nicht abgezogen - dafür den offiziellen Kalender nutzen.
 
 ### Werden Schaltjahre berücksichtigt?
 Ja, das ist einer der Gründe, warum die Zählung einen 29. Februar enthält.

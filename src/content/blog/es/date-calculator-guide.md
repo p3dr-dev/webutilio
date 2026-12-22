@@ -61,7 +61,7 @@ Todo se calcula en tu navegador, en UTC (sin error de zona).
 No - el resultado es siempre positivo.
 
 ### ¿Cómo contar días hábiles?
-La calculadora cuenta días corridos. Para días hábiles, descuenta fines de semana y feriados - depende del calendario local.
+La calculadora muestra los días hábiles (lunes a viernes) entre las fechas. No descuenta feriados - para eso, usa el calendario oficial.
 
 ### ¿Se consideran años bisiestos?
 Sí, es una de las razones por las que la cuenta tiene un 29 de febrero.

@@ -61,7 +61,7 @@ Tudo é calculado no seu navegador, em UTC (sem erro de fuso).
 Não - o resultado é sempre positivo.
 
 ### Como contar dias úteis?
-A calculadora conta dias corridos. Para dias úteis, desconte fins de semana e feriados - depende do calendário local.
+A calculadora mostra os dias úteis (segunda a sexta) entre as datas. Feriados não são descontados - para isso, use o calendário oficial.
 
 ### Anos bissextos são considerados?
 Sim, é uma das razões para a conta ter 29 de fevereiro.

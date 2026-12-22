@@ -61,7 +61,7 @@ Everything is computed in your browser, in UTC (no timezone bug).
 No - the result is always positive.
 
 ### How do I count business days?
-The calculator counts calendar days. For business days, discount weekends and holidays - it depends on the local calendar.
+The calculator shows the business days (Monday to Friday) between the dates. Holidays are not discounted - use the official calendar for that.
 
 ### Are leap years considered?
 Yes, that is one reason the count has a February 29.

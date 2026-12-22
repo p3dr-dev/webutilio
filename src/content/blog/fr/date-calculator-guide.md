@@ -61,7 +61,7 @@ Tout est calculé dans votre navigateur, en UTC (sans bug de fuseau).
 Non - le résultat est toujours positif.
 
 ### Comment compter les jours ouvrés ?
-La calculatrice compte les jours calendaires. Pour les jours ouvrés, retirez week-ends et jours fériés - cela dépend du calendrier local.
+La calculatrice affiche les jours ouvrés (du lundi au vendredi) entre les dates. Les jours fériés ne sont pas déduits - utilisez le calendrier officiel pour cela.
 
 ### Les années bissextiles sont-elles prises en compte ?
 Oui, c'est l'une des raisons pour lesquelles le compte a un 29 février.
