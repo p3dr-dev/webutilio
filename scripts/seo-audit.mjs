@@ -78,7 +78,7 @@ const audit = (path) => {
     const cssPath = join(root, href.slice(marker));
     if (existsSync(cssPath) && readFileSync(cssPath, 'utf8').includes('--tw-')) hasTailwindCss = true;
   }
-  if (!hasTailwindCss) add('sem CSS do Tailwind (página sem estilo)');
+  if (!hasTailwindCss && !noindex) add('sem CSS do Tailwind (página sem estilo)');
 
   if (!title) add('sem <title>');
   else if (title.length > 70) warnings.push(`${rel}: title longo (${title.length})`);
