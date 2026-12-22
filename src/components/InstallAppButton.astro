@@ -27,6 +27,8 @@ const labels: Record<Language, string> = {
   <span>{labels[lang]}</span>
 </button>
 
+<p id="pwa-ios-hint" class="hidden text-xs text-gray-500 dark:text-gray-400">{labels[lang]}</p>
+
 <script is:inline>
   (() => {
     const button = document.getElementById('pwa-install');
@@ -47,5 +49,10 @@ const labels: Record<Language, string> = {
     });
 
     window.addEventListener('appinstalled', () => button?.classList.add('hidden'));
+
+    // iOS never fires beforeinstallprompt: show the manual instructions instead.
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (isIos && !standalone) document.getElementById('pwa-ios-hint')?.classList.remove('hidden');
   })();
 </script>
