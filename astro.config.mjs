@@ -3,6 +3,8 @@ import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import AstroPWA from '@vite-pwa/astro';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -13,6 +15,27 @@ const rawBase = process.env.BASE_PATH && process.env.BASE_PATH !== '/' ? process
 const base = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
 const basePrefix = base === '/' ? '' : base;
 const p = (path) => `${basePrefix}${path}`;
+
+// Last modification date per blog post, taken from the frontmatter, so the
+// sitemap tells crawlers what actually changed.
+const blogLastmod = new Map();
+for (const lang of ['pt', 'en', 'es', 'fr', 'de', 'ru']) {
+  const dir = join(process.cwd(), 'src', 'content', 'blog', lang);
+  let files = [];
+  try {
+    files = readdirSync(dir).filter((file) => file.endsWith('.md'));
+  } catch {
+    continue;
+  }
+  for (const file of files) {
+    const source = readFileSync(join(dir, file), 'utf8');
+    const date = source.match(/^updatedDate:\s*(.+)$/m)?.[1] ?? source.match(/^pubDate:\s*(.+)$/m)?.[1];
+    const parsed = date ? new Date(date.trim()) : null;
+    if (parsed && !Number.isNaN(parsed.valueOf())) {
+      blogLastmod.set(`/${lang}/blog/${file.replace(/\.md$/, '')}/`, parsed.toISOString());
+    }
+  }
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,6 +51,14 @@ export default defineConfig({
     tailwind(), 
     sitemap({
       filter: (page) => !page.includes('/404'),
+      serialize: (item) => {
+        const pathname = new URL(item.url).pathname;
+        const withoutBase = basePrefix && pathname.startsWith(basePrefix)
+          ? pathname.slice(basePrefix.length)
+          : pathname;
+        const lastmod = blogLastmod.get(withoutBase.endsWith('/') ? withoutBase : withoutBase + '/');
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
     AstroPWA({
       mode: 'production',
