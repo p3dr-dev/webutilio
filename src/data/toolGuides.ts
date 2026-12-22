@@ -31,6 +31,7 @@ export const TOOL_GUIDES: Record<string, string[]> = {
   'compound-interest-calculator': ['compound-interest-guide'],
   'document-validator': ['cpf-cnpj-validation'],
   'bmi-calculator': ['bmi-calculator-guide'],
+  'loan-calculator': ['loan-amortization-guide'],
   'screen-recorder': ['screen-recorder-guide'],
   'markdown-preview': ['markdown-preview-guide'],
   'color-picker': ['color-picker-guide'],

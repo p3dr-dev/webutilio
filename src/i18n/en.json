@@ -93,6 +93,8 @@
       "document-validator": "Strips the mask, checks the length (11 or 14 digits), rejects repeated sequences and recomputes the check digits with the official CPF/CNPJ weights, comparing them with the provided digits."
 ,
       "bmi-calculator": "Divides weight (kg) by height in meters squared (kg/m²) and classifies by the WHO table: below 18.5 underweight; 18.5-24.9 normal; 25-29.9 overweight; 30-39.9 obesity class I-II; 40+ class III."
+,
+      "loan-calculator": "Computes the balance month by month: in Price, the payment is fixed and amortization grows; in SAC, amortization is constant and the payment falls. Monthly interest = balance × rate."
   },
   "howToUse": {
     "background-remover": [
@@ -1010,6 +1012,33 @@
           "Check the healthy weight range"
         ]
       }
+,
+      "loan-calculator": {
+        "title": "Loan Calculator Online Free",
+        "description": "Simulate a loan with the Price table or SAC: see the first and last payment, total interest and total paid - all in your browser.",
+        "icon": "🏦",
+        "features": [
+          "Compares Price and SAC",
+          "First and last payment",
+          "Total interest and total paid",
+          "Year-by-year table"
+        ],
+        "faq": [
+          {
+            "q": "Which system is better?",
+            "a": "SAC usually has lower total interest but starts with larger payments. Price has a fixed, predictable payment. It depends on your cash flow."
+          },
+          {
+            "q": "Does the simulation include insurance and fees?",
+            "a": "No - only interest and amortization of the financed amount. Insurance, fees and indexation vary by contract."
+          }
+        ],
+        "howToUse": [
+          "Enter amount, monthly rate and term",
+          "Choose Price or SAC",
+          "Compare payments, interest and total paid"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1616,6 +1645,26 @@
       }
 ,
     "toolCta": {"heading":"Use the tool","open":"Open tool"}
+,
+      "loan": {
+        "principalLabel": "Financed amount",
+        "rateLabel": "Monthly rate",
+        "monthsLabel": "Term (months)",
+        "systemLabel": "Amortization system",
+        "priceLabel": "Price table (fixed payment)",
+        "sacLabel": "SAC (decreasing payment)",
+        "firstPayment": "First payment",
+        "lastPayment": "Last payment",
+        "totalInterest": "Total interest",
+        "totalPaid": "Total paid",
+        "compare": "Total interest: Price {price} · SAC {sac} - SAC usually costs less interest but starts with larger payments.",
+        "tableTitle": "Year-by-year schedule",
+        "year": "Year",
+        "payment": "Payment",
+        "interest": "Interest",
+        "amortization": "Amortization",
+        "balance": "Balance"
+      }
   },
   "privacyPage": {
     "title": "Privacy Policy",

@@ -93,6 +93,8 @@
       "document-validator": "Quita la máscara, comprueba el largo (11 o 14 dígitos), rechaza secuencias repetidas y recalcula los dígitos verificadores con los pesos oficiales del CPF/CNPJ, comparándolos con los informados."
 ,
       "bmi-calculator": "Divide el peso (kg) por el cuadrado de la altura en metros (kg/m²) y clasifica con la tabla de la OMS: menos de 18,5 bajo peso; 18,5-24,9 normal; 25-29,9 sobrepeso; 30-39,9 obesidad grados I-II; 40+ grado III."
+,
+      "loan-calculator": "Calcula la evolución del saldo mes a mes: en Price la cuota es fija y la amortización crece; en SAC la amortización es constante y la cuota baja. Intereses del mes = saldo × tasa."
   },
   "howToUse": {
     "background-remover": [
@@ -1010,6 +1012,33 @@
           "Comprueba el rango de peso saludable"
         ]
       }
+,
+      "loan-calculator": {
+        "title": "Calculadora de Financiamiento Online Gratis",
+        "description": "Simula un financiamiento con la Tabla Price o SAC: mira la primera y la última cuota, los intereses totales y el total pagado - todo en el navegador.",
+        "icon": "🏦",
+        "features": [
+          "Compara Price y SAC",
+          "Primera y última cuota",
+          "Intereses totales y total pagado",
+          "Tabla año a año"
+        ],
+        "faq": [
+          {
+            "q": "¿Qué sistema es mejor?",
+            "a": "La SAC suele tener menos intereses totales, pero empieza con cuotas más altas. La Price tiene cuota fija y previsible. Depende de tu flujo de caja."
+          },
+          {
+            "q": "¿La simulación incluye seguros y comisiones?",
+            "a": "No - solo intereses y amortización del monto financiado. Seguros, tarifas y corrección varían por contrato."
+          }
+        ],
+        "howToUse": [
+          "Ingresa monto, tasa mensual y plazo",
+          "Elige Price o SAC",
+          "Compara cuotas, intereses y total pagado"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1616,6 +1645,26 @@
       }
 ,
     "toolCta": {"heading":"Usa la herramienta","open":"Abrir herramienta"}
+,
+      "loan": {
+        "principalLabel": "Monto financiado",
+        "rateLabel": "Tasa mensual",
+        "monthsLabel": "Plazo (meses)",
+        "systemLabel": "Sistema de amortización",
+        "priceLabel": "Tabla Price (cuota fija)",
+        "sacLabel": "SAC (cuota decreciente)",
+        "firstPayment": "1.ª cuota",
+        "lastPayment": "Última cuota",
+        "totalInterest": "Intereses totales",
+        "totalPaid": "Total pagado",
+        "compare": "Intereses totales: Price {price} · SAC {sac} - la SAC suele costar menos intereses, pero empieza con cuotas mayores.",
+        "tableTitle": "Evolución año a año",
+        "year": "Año",
+        "payment": "Cuota",
+        "interest": "Intereses",
+        "amortization": "Amortización",
+        "balance": "Saldo deudor"
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidad",

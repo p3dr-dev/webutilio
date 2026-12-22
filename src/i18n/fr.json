@@ -93,6 +93,8 @@
       "document-validator": "Retire le masque, vérifie la longueur (11 ou 14 chiffres), rejette les séquences répétées et recalcule les chiffres de contrôle avec les poids officiels du CPF/CNPJ, en les comparant à ceux fournis."
 ,
       "bmi-calculator": "Divise le poids (kg) par la taille en mètres au carré (kg/m²) et classe selon la table de l'OMS : moins de 18,5 insuffisance pondérale ; 18,5-24,9 normal ; 25-29,9 surpoids ; 30-39,9 obésité classes I-II ; 40+ classe III."
+,
+      "loan-calculator": "Calcule l'évolution du solde mois par mois : en Price, l'échéance est fixe et l'amortissement augmente ; en SAC, l'amortissement est constant et l'échéance baisse. Intérêts du mois = solde × taux."
   },
   "howToUse": {
     "background-remover": [
@@ -1010,6 +1012,33 @@
           "Vérifiez la plage de poids santé"
         ]
       }
+,
+      "loan-calculator": {
+        "title": "Calculateur de Prêt en Ligne Gratuit",
+        "description": "Simulez un prêt avec la table Price ou la SAC : voyez la première et la dernière échéance, les intérêts totaux et le total payé - tout dans le navigateur.",
+        "icon": "🏦",
+        "features": [
+          "Compare Price et SAC",
+          "Première et dernière échéance",
+          "Intérêts totaux et total payé",
+          "Tableau année par année"
+        ],
+        "faq": [
+          {
+            "q": "Quel système est meilleur ?",
+            "a": "La SAC a généralement moins d'intérêts totaux mais commence par des échéances plus élevées. La Price a une échéance fixe et prévisible. Cela dépend de votre trésorerie."
+          },
+          {
+            "q": "La simulation inclut-elle assurances et frais ?",
+            "a": "Non - seulement intérêts et amortissement du montant financé. Assurances, frais et indexation varient selon le contrat."
+          }
+        ],
+        "howToUse": [
+          "Saisissez montant, taux mensuel et durée",
+          "Choisissez Price ou SAC",
+          "Comparez échéances, intérêts et total payé"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1616,6 +1645,26 @@
       }
 ,
     "toolCta": {"heading":"Utilisez l'outil","open":"Ouvrir l'outil"}
+,
+      "loan": {
+        "principalLabel": "Montant financé",
+        "rateLabel": "Taux mensuel",
+        "monthsLabel": "Durée (mois)",
+        "systemLabel": "Système d'amortissement",
+        "priceLabel": "Table Price (échéance fixe)",
+        "sacLabel": "SAC (échéance décroissante)",
+        "firstPayment": "1re échéance",
+        "lastPayment": "Dernière échéance",
+        "totalInterest": "Intérêts totaux",
+        "totalPaid": "Total payé",
+        "compare": "Intérêts totaux : Price {price} · SAC {sac} - la SAC coûte généralement moins d'intérêts mais commence par des échéances plus élevées.",
+        "tableTitle": "Évolution année par année",
+        "year": "Année",
+        "payment": "Échéance",
+        "interest": "Intérêts",
+        "amortization": "Amortissement",
+        "balance": "Solde restant"
+      }
   },
   "privacyPage": {
     "title": "Politique de confidentialité",

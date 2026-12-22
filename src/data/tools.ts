@@ -432,6 +432,20 @@ export const tools: Tool[] = [
     keywords: ['crop image', 'image cropper', 'recortar imagem', 'cortar foto', 'crop photo online'],
   },
   {
+    id: 'loan-calculator',
+    category: 'converters',
+    slugs: {
+      pt: 'calculadora-financiamento',
+      en: 'loan-calculator',
+      es: 'calculadora-financiamiento',
+      fr: 'calculateur-pret',
+      de: 'kreditrechner',
+      ru: 'kreditnyy-kalkulyator',
+    },
+    icon: '🏦',
+    keywords: ['loan calculator', 'calculadora financiamento', 'tabela price', 'sac', 'amortização'],
+  },
+  {
     id: 'bmi-calculator',
     category: 'converters',
     slugs: {

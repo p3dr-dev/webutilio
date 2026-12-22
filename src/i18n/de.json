@@ -93,6 +93,8 @@
       "document-validator": "Entfernt die Maske, prüft die Länge (11 oder 14 Ziffern), lehnt wiederholte Folgen ab und berechnet die Prüfziffern mit den offiziellen CPF/CNPJ-Gewichten neu, verglichen mit den eingegebenen Ziffern."
 ,
       "bmi-calculator": "Teilt das Gewicht (kg) durch die Größe in Metern zum Quadrat (kg/m²) und stuft nach WHO ein: unter 18,5 Untergewicht; 18,5-24,9 normal; 25-29,9 Übergewicht; 30-39,9 Adipositas Grad I-II; 40+ Grad III."
+,
+      "loan-calculator": "Berechnet die Restschuld Monat für Monat: bei Price ist die Rate fest und die Tilgung wächst; bei SAC ist die Tilgung konstant und die Rate fällt. Monatszinsen = Restschuld × Zins."
   },
   "howToUse": {
     "background-remover": [
@@ -1010,6 +1012,33 @@
           "Gesunden Gewichtsbereich prüfen"
         ]
       }
+,
+      "loan-calculator": {
+        "title": "Kreditrechner Online Kostenlos",
+        "description": "Simuliere einen Kredit mit Price-Tabelle oder SAC: sieh die erste und letzte Rate, Gesamtzinsen und Gesamtzahlung - alles im Browser.",
+        "icon": "🏦",
+        "features": [
+          "Vergleicht Price und SAC",
+          "Erste und letzte Rate",
+          "Gesamtzinsen und Gesamtzahlung",
+          "Tabelle Jahr für Jahr"
+        ],
+        "faq": [
+          {
+            "q": "Welches System ist besser?",
+            "a": "SAC hat meist weniger Gesamtzinsen, startet aber mit höheren Raten. Price hat eine feste, planbare Rate. Es hängt vom Cashflow ab."
+          },
+          {
+            "q": "Enthält die Simulation Versicherungen und Gebühren?",
+            "a": "Nein - nur Zinsen und Tilgung des finanzierten Betrags. Versicherungen, Gebühren und Indexierung hängen vom Vertrag ab."
+          }
+        ],
+        "howToUse": [
+          "Betrag, Monatszins und Laufzeit eingeben",
+          "Price oder SAC wählen",
+          "Raten, Zinsen und Gesamtzahlung vergleichen"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1616,6 +1645,26 @@
       }
 ,
     "toolCta": {"heading":"Nutze das Werkzeug","open":"Werkzeug öffnen"}
+,
+      "loan": {
+        "principalLabel": "Finanzierter Betrag",
+        "rateLabel": "Monatlicher Zins",
+        "monthsLabel": "Laufzeit (Monate)",
+        "systemLabel": "Tilgungssystem",
+        "priceLabel": "Price-Tabelle (feste Rate)",
+        "sacLabel": "SAC (fallende Rate)",
+        "firstPayment": "1. Rate",
+        "lastPayment": "Letzte Rate",
+        "totalInterest": "Gesamtzinsen",
+        "totalPaid": "Gesamtzahlung",
+        "compare": "Gesamtzinsen: Price {price} · SAC {sac} - SAC kostet meist weniger Zinsen, startet aber mit höheren Raten.",
+        "tableTitle": "Entwicklung Jahr für Jahr",
+        "year": "Jahr",
+        "payment": "Rate",
+        "interest": "Zinsen",
+        "amortization": "Tilgung",
+        "balance": "Restschuld"
+      }
   },
   "privacyPage": {
     "title": "Datenschutzerklärung",

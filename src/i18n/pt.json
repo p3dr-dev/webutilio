@@ -93,6 +93,8 @@
       "document-validator": "Remove a máscara, confere o tamanho (11 ou 14 dígitos), rejeita sequências repetidas e recalcula os dígitos verificadores com os pesos oficiais do CPF/CNPJ, comparando com os dígitos informados."
 ,
       "bmi-calculator": "Divide o peso (kg) pelo quadrado da altura em metros (kg/m²) e classifica pela tabela da OMS: abaixo de 18,5 baixo peso; 18,5-24,9 normal; 25-29,9 sobrepeso; 30-39,9 obesidade graus I-II; 40+ grau III."
+,
+      "loan-calculator": "Calcula a evolução do saldo devedor mês a mês: na Price a parcela é fixa e a amortização cresce; na SAC a amortização é constante e a parcela cai. Juros de cada mês = saldo devedor × taxa."
   },
   "howToUse": {
     "background-remover": [
@@ -1010,6 +1012,33 @@
           "Confira a faixa de peso saudável"
         ]
       }
+,
+      "loan-calculator": {
+        "title": "Calculadora de Financiamento Online Grátis",
+        "description": "Simule financiamento pela Tabela Price ou SAC: veja a primeira e a última parcela, juros totais e total pago - tudo no navegador.",
+        "icon": "🏦",
+        "features": [
+          "Compara Price e SAC",
+          "Primeira e última parcela",
+          "Juros totais e total pago",
+          "Tabela ano a ano"
+        ],
+        "faq": [
+          {
+            "q": "Qual sistema é melhor?",
+            "a": "A SAC costuma ter juros totais menores, mas começa com parcelas maiores. A Price tem parcela fixa e previsível. Depende do seu fluxo de caixa."
+          },
+          {
+            "q": "A simulação inclui seguros e taxas?",
+            "a": "Não - apenas juros e amortização do valor financiado. Seguros, tarifas e correção monetária variam por contrato."
+          }
+        ],
+        "howToUse": [
+          "Informe valor, taxa mensal e prazo",
+          "Escolha Price ou SAC",
+          "Compare parcelas, juros e total pago"
+        ]
+      }
   },
   "blog": {
     "title": "Blog",
@@ -1616,6 +1645,26 @@
       }
 ,
     "toolCta": {"heading":"Use a ferramenta","open":"Abrir ferramenta"}
+,
+      "loan": {
+        "principalLabel": "Valor financiado",
+        "rateLabel": "Taxa mensal",
+        "monthsLabel": "Prazo (meses)",
+        "systemLabel": "Sistema de amortização",
+        "priceLabel": "Tabela Price (parcela fixa)",
+        "sacLabel": "SAC (parcela decrescente)",
+        "firstPayment": "1ª parcela",
+        "lastPayment": "Última parcela",
+        "totalInterest": "Juros totais",
+        "totalPaid": "Total pago",
+        "compare": "Juros totais: Price {price} · SAC {sac} - a SAC costuma custar menos juros, mas começa com parcelas maiores.",
+        "tableTitle": "Evolução ano a ano",
+        "year": "Ano",
+        "payment": "Parcela",
+        "interest": "Juros",
+        "amortization": "Amortização",
+        "balance": "Saldo devedor"
+      }
   },
   "privacyPage": {
     "title": "Política de Privacidade",
