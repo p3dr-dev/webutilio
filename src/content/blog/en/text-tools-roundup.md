@@ -15,6 +15,7 @@ Text is the most common form of sensitive data: logs, tokens, contracts, emails,
 
 | Task | Tool |
 |---|---|
+| Validate CPF/CNPJ | [open](../../tools/cpf-cnpj-validator/) |
 | Count words, characters and reading time | [Word Counter](../../tools/word-counter/) |
 | Format/validate JSON | [JSON Formatter](../../tools/json-formatter/) |
 | Encode/decode Base64 | [Base64](../../tools/base64/) |

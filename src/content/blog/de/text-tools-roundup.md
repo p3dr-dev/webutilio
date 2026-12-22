@@ -15,6 +15,7 @@ Text ist die häufigste Form sensibler Daten: Logs, Tokens, Verträge, E-Mails, 
 
 | Aufgabe | Werkzeug |
 |---|---|
+| CPF/CNPJ prüfen | [öffnen](../../werkzeuge/cpf-cnpj-pruefer/) |
 | Wörter, Zeichen und Lesezeit zählen | [öffnen](../../werkzeuge/wort-zaehler/) |
 | JSON formatieren/validieren | [öffnen](../../werkzeuge/json-formatter/) |
 | Base64 kodieren/dekodieren | [öffnen](../../werkzeuge/base64/) |

@@ -15,6 +15,7 @@ tags: ["инструменты", "текст", "разработчик", "при
 
 | Задача | Инструмент |
 |---|---|
+| Проверить CPF/CNPJ | [открыть](../../instrumenty/validator-cpf-cnpj/) |
 | Считать слова, символы и время чтения | [открыть](../../instrumenty/schyotchik-slov/) |
 | Форматировать/проверять JSON | [открыть](../../instrumenty/json-formatirovshchik/) |
 | Кодировать/декодировать Base64 | [открыть](../../instrumenty/base64-instrument/) |

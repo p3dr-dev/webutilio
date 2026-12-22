@@ -15,6 +15,7 @@ Le texte est le format le plus courant des données sensibles : logs, tokens, co
 
 | Tâche | Outil |
 |---|---|
+| Valider CPF/CNPJ | [ouvrir](../../outils/validateur-cpf-cnpj/) |
 | Compter mots, caractères et temps de lecture | [ouvrir](../../outils/compteur-mots/) |
 | Formater/valider du JSON | [ouvrir](../../outils/formatteur-json/) |
 | Encoder/décoder du Base64 | [ouvrir](../../outils/base64/) |

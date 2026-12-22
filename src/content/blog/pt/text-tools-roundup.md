@@ -15,6 +15,7 @@ Texto é o formato mais comum de dados sensíveis: logs, tokens, contratos, e-ma
 
 | Tarefa | Ferramenta |
 |---|---|
+| Validar CPF/CNPJ | [abrir](../../ferramentas/validador-cpf-cnpj/) |
 | Contar palavras, caracteres e tempo de leitura | [Contador de Palavras](../../ferramentas/contador-palavras/) |
 | Formatar/validar JSON | [Formatador de JSON](../../ferramentas/formatador-json/) |
 | Codificar/decodificar Base64 | [Base64](../../ferramentas/base64/) |
