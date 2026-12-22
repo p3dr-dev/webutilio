@@ -1,10 +1,10 @@
 import { d as createAstro, c as createComponent, m as maybeRenderHead, a as addAttribute, b as renderTemplate, u as unescapeHTML } from './astro/server.Bpa0z71p.js';
 import 'piccolore';
 import 'clsx';
-import { g as getBlogPosts, a as getPostSlug } from './blog.BcsE-ZEr.js';
+import { g as getBlogPosts, a as getPostSlug } from './blog.DrcJi1uE.js';
 import { w as withBase, a as absoluteUrl } from './urls.BL2V1Rhv.js';
 import { T as TOOL_GUIDES } from './toolGuides.Ck0WSnln.js';
-import { t as toolBasePath } from './Layout.3lJ2U5gd.js';
+import { t as toolBasePath } from './Layout.D2emCK9h.js';
 
 const $$Astro$1 = createAstro("https://p3dr-dev.github.io");
 const $$ToolGuides = createComponent(async ($$result, $$props, $$slots) => {
