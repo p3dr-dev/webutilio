@@ -53,7 +53,7 @@ Não. Sequências repetidas passam na matemática, mas não são documentos reai
 Não. Só confere formato e dígitos verificadores.
 
 ### Serve para CNPJ alfanumérico?
-O CNPJ tradicional é numérico; a Receita anunciou um formato alfanumérico em transição, que exige validação específica.
+Sim. O novo formato da Receita (letras nas 12 primeiras posições e 2 dígitos verificadores numéricos) é aceito - o validador converte cada caractere pelo valor ASCII menos 48, como o padrão oficial.
 
 ### Posso gerar CPF válido para testes?
 Use dados fictícios marcados claramente como teste; gerar documentos para se passar por outra pessoa pode ser fraude.

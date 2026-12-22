@@ -53,7 +53,7 @@ No. Las secuencias repetidas pasan la matemática, pero no son documentos reales
 No. Solo verifica formato y dígitos verificadores.
 
 ### ¿Sirve para CNPJ alfanumérico?
-El CNPJ tradicional es numérico; la Receita anunció un formato alfanumérico en transición, que exige validación específica.
+Sí. El nuevo formato de la Receita (letras en las 12 primeras posiciones y 2 dígitos verificadores numéricos) se acepta - el validador convierte cada carácter por su valor ASCII menos 48, como el estándar oficial.
 
 ### ¿Puedo generar un CPF válido para pruebas?
 Usa datos ficticios claramente marcados como prueba; generar documentos para hacerse pasar por otra persona puede ser fraude.

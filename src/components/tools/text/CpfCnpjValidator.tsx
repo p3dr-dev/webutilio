@@ -31,7 +31,7 @@ const CpfCnpjValidator: React.FC<{ lang: Language }> = ({ lang }) => {
       <input
         id="doc-input"
         type="text"
-        inputMode="numeric"
+        inputMode="text"
         autoComplete="off"
         className="w-full p-4 border border-gray-300 rounded-md font-mono text-lg focus:ring-2 focus:ring-purple-500 transition-shadow dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
         placeholder={t('components.cpfCnpj.placeholder')}

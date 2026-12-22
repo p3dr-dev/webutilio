@@ -24,6 +24,12 @@ describe('isValidCnpj', () => {
     expect(isValidCnpj('00000000000000')).toBe(false);
     expect(isValidCnpj('11222333000180')).toBe(false);
   });
+
+  it('accepts the alphanumeric CNPJ format (official example)', () => {
+    expect(isValidCnpj('12.ABC.345/01DE-35')).toBe(true);
+    expect(isValidCnpj('12abc34501de35')).toBe(true);
+    expect(isValidCnpj('12.ABC.345/01DE-34')).toBe(false);
+  });
 });
 
 describe('formatDocument', () => {
@@ -31,6 +37,7 @@ describe('formatDocument', () => {
     expect(formatDocument('52998224725')).toBe('529.982.247-25');
     expect(formatDocument('11222333000181')).toBe('11.222.333/0001-81');
     expect(formatDocument('12345')).toBe('123.45');
+    expect(formatDocument('12ABC34501DE35')).toBe('12.ABC.345/01DE-35');
   });
 });
 
@@ -42,5 +49,9 @@ describe('validateDocument', () => {
 
   it('returns type null for unsupported lengths', () => {
     expect(validateDocument('123')).toMatchObject({ type: null, valid: false });
+  });
+
+  it('validates an alphanumeric CNPJ', () => {
+    expect(validateDocument('12.ABC.345/01DE-35')).toMatchObject({ type: 'cnpj', valid: true, formatted: '12.ABC.345/01DE-35' });
   });
 });

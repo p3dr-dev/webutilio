@@ -53,7 +53,7 @@ Non. Les séquences répétées passent les calculs, mais ce ne sont pas de vrai
 Non. Elle vérifie seulement le format et les chiffres de contrôle.
 
 ### Gère-t-elle le CNPJ alphanumérique ?
-Le CNPJ traditionnel est numérique ; le fisc a annoncé un format alphanumérique en transition, qui demande une validation spécifique.
+Oui. Le nouveau format du fisc (lettres aux 12 premières positions et 2 chiffres de contrôle numériques) est accepté - le validateur convertit chaque caractère par sa valeur ASCII moins 48, comme le standard officiel.
 
 ### Puis-je générer un CPF valide pour des tests ?
 Utilisez des données fictives clairement marquées comme tests ; générer des documents pour usurper l'identité peut être une fraude.

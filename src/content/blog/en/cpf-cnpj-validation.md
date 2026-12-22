@@ -53,7 +53,7 @@ No. Repeated sequences pass the math but are not real documents - the validator 
 No. It only checks format and check digits.
 
 ### Does it handle alphanumeric CNPJ?
-Traditional CNPJ is numeric; the Revenue announced an alphanumeric format in transition, which needs specific validation.
+Yes. The Revenue's new format (letters in the first 12 positions and 2 numeric check digits) is accepted - the validator maps each character to its ASCII value minus 48, as the official spec does.
 
 ### Can I generate a valid CPF for tests?
 Use clearly labeled fictional test data; generating documents to impersonate someone can be fraud.
