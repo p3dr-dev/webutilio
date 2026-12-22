@@ -1,0 +1,51 @@
+---
+import type { Language } from '../lib/slugs';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const labels: Record<Language, string> = {
+  pt: 'Instalar app',
+  en: 'Install app',
+  es: 'Instalar app',
+  fr: "Installer l'app",
+  de: 'App installieren',
+  ru: 'Установить приложение',
+};
+---
+
+<button
+  id="pwa-install"
+  type="button"
+  class="hidden inline-flex items-center gap-2 rounded-full bg-purple-600 px-4 py-2 text-sm font-bold text-white hover:bg-purple-700 transition-colors"
+>
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
+  </svg>
+  <span>{labels[lang]}</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const button = document.getElementById('pwa-install');
+    let deferred = null;
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferred = event;
+      button?.classList.remove('hidden');
+    });
+
+    button?.addEventListener('click', async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+      button.classList.add('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => button?.classList.add('hidden'));
+  })();
+</script>

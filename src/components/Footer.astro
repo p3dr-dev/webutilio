@@ -2,6 +2,7 @@
 import { useTranslations } from '../i18n/utils';
 import { pageSlugs, toolBasePath, type Language } from '../lib/slugs';
 import { version } from '../../package.json';
+import InstallAppButton from './InstallAppButton.astro';
 import { withBase } from '../lib/urls';
 
 interface Props {
@@ -99,7 +100,10 @@ const supportUrl = withBase(`/${lang}/${pageSlugs.support[lang]}`);
 
     {/* Rodapé inferior */}
     <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center">
-      <p class="text-sm text-gray-500 dark:text-gray-400">&copy; {year} SLIT.IO. {t('footer.rights')} <span class="font-mono text-xs">v{version}</span></p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <p class="text-sm text-gray-500 dark:text-gray-400">&copy; {year} SLIT.IO. {t('footer.rights')} <span class="font-mono text-xs">v{version}</span></p>
+        <InstallAppButton lang={lang} />
+      </div>
     </div>
   </div>
 </footer>
