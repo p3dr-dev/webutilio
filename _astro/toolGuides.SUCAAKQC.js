@@ -13,7 +13,7 @@ const $$AdSlot = createComponent(($$result, $$props, $$slots) => {
   const client = "ca-pub-7123756460622524";
   const slots = {
     tool: undefined                                        ,
-    blog: undefined                                        
+    blog: "7164683189"
   };
   const { placement = "tool", format = "auto", className = "" } = Astro2.props;
   const slot = slots[placement];

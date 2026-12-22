@@ -441,7 +441,7 @@ class ImmutableDataStore {
    */
   static async fromModule() {
     try {
-      const data = await import('./_astro_data-layer-content.DlRHpS3B.js');
+      const data = await import('./_astro_data-layer-content.C9-NU-5d.js');
       if (data.default instanceof Map) {
         return ImmutableDataStore.fromMap(data.default);
       }
@@ -473,7 +473,7 @@ function dataStoreSingleton() {
 }
 const globalDataStore = dataStoreSingleton();
 
-const __vite_import_meta_env__ = {"ASSETS_PREFIX": undefined, "BASE_URL": "/webutilio", "DEV": false, "MODE": "production", "PROD": true, "PUBLIC_ADSENSE_CLIENT": "ca-pub-7123756460622524", "SITE": "https://p3dr-dev.github.io", "SSR": true};
+const __vite_import_meta_env__ = {"ASSETS_PREFIX": undefined, "BASE_URL": "/webutilio", "DEV": false, "MODE": "production", "PROD": true, "PUBLIC_ADSENSE_CLIENT": "ca-pub-7123756460622524", "PUBLIC_ADSENSE_SLOT_BLOG": "7164683189", "SITE": "https://p3dr-dev.github.io", "SSR": true};
 function createCollectionToGlobResultMap({
   globResult,
   contentDir
@@ -599,7 +599,7 @@ const CONTENT_LAYER_IMAGE_REGEX = /__ASTRO_IMAGE_="([^"]+)"/g;
 async function updateImageReferencesInBody(html, fileName) {
   const { default: imageAssetMap } = await import('./content-assets.DleWbedO.js');
   const imageObjects = /* @__PURE__ */ new Map();
-  const { getImage } = await import('./_astro_assets.BnTBKGQe.js').then(n => n._);
+  const { getImage } = await import('./_astro_assets.B1yc8Y0_.js').then(n => n._);
   for (const [_full, imagePath] of html.matchAll(CONTENT_LAYER_IMAGE_REGEX)) {
     try {
       const decodedImagePath = JSON.parse(imagePath.replaceAll("&#x22;", '"'));
