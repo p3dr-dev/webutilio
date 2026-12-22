@@ -37,3 +37,4 @@ jobs:
           SITE_URL: https://p3dr-dev.github.io
           BASE_PATH: /webutilio
           PUBLIC_ADSENSE_CLIENT: ca-pub-7123756460622524
+          PUBLIC_ADSENSE_SLOT_BLOG: '7164683189'
