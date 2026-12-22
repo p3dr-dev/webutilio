@@ -1,1 +1,0 @@
-export{o as default}from"./BackgroundRemover.ihW1rNh5.js";

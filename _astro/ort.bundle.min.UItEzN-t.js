@@ -1,0 +1,1 @@
+export{o as default}from"./BackgroundRemover.Bu76B1NU.js";
