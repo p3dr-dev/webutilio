@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 30 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 32 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -26,25 +26,38 @@ O **SLIT.IO** é uma coleção de 30 utilitários web que rodam inteiramente no 
 
 | Ferramenta | Categoria | Descrição |
 |-----------|-----------|-----------|
-| Removedor de Fundo | Imagens | Remove o fundo de imagens com IA |
-| Compressor de Mídia | Mídia | Comprime imagens e vídeos |
-| Redimensionador de Imagem | Imagens | Redimensiona imagens mantendo qualidade |
-| Extrator de EXIF | Imagens | Mostra dados EXIF de fotos |
-| Compactador de Arquivos | Arquivos | Compacta arquivos em ZIP |
-| Descompactador de Arquivos | Arquivos | Extrai arquivos ZIP e TAR |
-| Criptografador de Arquivos | Arquivos | Criptografa arquivos com AES-256 |
-| Conversor de Arquivos | Conversores | Converte entre formatos de imagem |
-| Gerador de QR Code | Conversores | Gera QR codes a partir de texto/URL |
-| Contador de Palavras | Texto | Conta palavras, caracteres e tempo de leitura |
-| Formatador de JSON | Texto | Formata e valida JSON |
-| Gerador de Hash | Texto | Gera hashes SHA-256, MD5, SHA-1 |
-| Codificador de URL | Texto | Codifica e decodifica URLs (percent-encoding) |
-| Entidades HTML | Texto | Escapa e decodifica entidades HTML |
-| Ferramenta PDF | Arquivos | Junta PDFs, extrai páginas e converte imagens em PDF |
-| Recortador de Imagem | Imagens | Recorta fotos com proporções e coordenadas exatas |
-| Conversor de Unidades | Conversores | Converte comprimento, massa, temperatura, área, volume e mais |
-| Calculadora de Porcentagem | Conversores | Porcentagem de um valor, proporção, variação e desconto |
-| Gravador de Tela | Mídia | Grava tela, janela ou aba e baixa o vídeo, sem upload |
+| Removedor de Fundo de Imagem Online Grátis | Imagens | Remova o fundo de fotos instantaneamente com IA. Alta qualidade, grátis e sem necessidade de cadastro. O pr… |
+| Descompactador de Arquivos ZIP e TAR Online Grátis | Arquivos | Extraia arquivos ZIP e TAR diretamente no seu navegador de forma segura. Descompacte arquivos online sem pr… |
+| Compressor de Vídeo e Imagem Online sem Perda de Qualidade | Mídia | Reduza o tamanho de vídeos MP4 e imagens PNG/JPG/WEBP mantendo a máxima qualidade. Compressor de mídia onli… |
+| Criptografia de Arquivos AES-256 Online e Segura | Arquivos | Proteja seus arquivos com criptografia militar AES-256 bits diretamente no navegador. Criptografe e descrip… |
+| Gerador de Hash SHA-256 Online e Seguro | Texto | Gere hashes SHA-256 para qualquer texto ou arquivo. Verifique integridade de arquivos online gratuitamente… |
+| Compressor de Arquivos ZIP Online Grátis | Arquivos | Crie arquivos ZIP a partir de múltiplos arquivos de forma fácil e segura. Comprima arquivos online sem envi… |
+| Contador de Palavras e Caracteres Online Grátis | Texto | Conte palavras, caracteres, sentenças e parágrafos em tempo real. Analise o tempo de leitura e fala do seu… |
+| Conversor de Arquivos Online Grátis | Conversores | Converta imagens, PDFs, JSON e CSV diretamente no seu navegador. Conversor de arquivos seguro, rápido e sem… |
+| Redimensionador de Imagens Online Grátis | Imagens | Altere as dimensões de suas imagens sem perder qualidade. Redimensione fotos online de forma segura e rápid… |
+| Formatador e Validador JSON Online | Texto | Valide e formate seu código JSON instantaneamente. Ferramenta online gratuita para desenvolvedores com foco… |
+| Gerador de QR Code Online Grátis e Personalizado | Conversores | Crie códigos QR para links, textos ou Wi-Fi. Gere seu QR Code instantaneamente e com total privacidade, sem… |
+| Leitor de Metadados EXIF Online | Imagens | Extraia informações ocultas de suas fotos, como coordenadas GPS, modelo da câmera e data. Visualize metadad… |
+| Gerador de Senha Online Grátis | Geradores | Gere senhas fortes e aleatórias instantaneamente. Controle o comprimento, maiúsculas, minúsculas, números e… |
+| Codificador e Decodificador Base64 Online Grátis | Texto | Codifique texto em Base64 ou decodifique Base64 para texto instantaneamente. Suporte completo a Unicode inc… |
+| Gerador de UUID v4 Online Grátis | Geradores | Gere UUID v4 (aleatório) instantaneamente. Escolha maiúsculas ou minúsculas, gere múltiplos UUIDs de uma ve… |
+| Conversor de Timestamp Unix Online Grátis | Texto | Converta entre timestamps Unix e datas legíveis instantaneamente. Timestamp atual ao vivo. Tudo local. |
+| Gerador Lorem Ipsum Online Grátis | Texto | Gere texto placeholder instantaneamente. Escolha a quantidade de palavras. Perfeito para layouts e testes d… |
+| Conversor de Caixa de Texto Online Grátis | Texto | Converta texto para minúsculas, MAIÚSCULAS, camelCase, snake_case, kebab-case, PascalCase e muito mais. Con… |
+| Seletor de Cores Online Grátis | Geradores | Escolha qualquer cor e veja instantaneamente seus valores HEX, RGB e HSL. Pré-visualização visual. Tudo no… |
+| Editor e Preview Markdown Online Grátis | Texto | Escreva Markdown à esquerda, veja o resultado renderizado à direita. Suporta títulos, negrito, itálico, cód… |
+| Decodificador JWT | Texto | Decodifique e inspecione tokens JWT instantaneamente no seu navegador. Visualize cabeçalho, payload e assin… |
+| Testador de Regex | Texto | Teste expressões regulares instantaneamente com correspondência e destaque ao vivo. |
+| Comparador de Diferenças | Texto | Compare dois textos lado a lado com diferenças codificadas por cores. |
+| Codificador e Decodificador de URL Online | Texto | Codifique ou decodifique URLs e parâmetros instantaneamente. Suporta UTF-8, espaços, acentos e caracteres e… |
+| Conversor de Unidades Online | Conversores | Converta unidades de comprimento, massa, temperatura, área, volume, velocidade, tempo e dados digitais inst… |
+| Calculadora de Porcentagem Online Grátis | Conversores | Calcule porcentagem de um valor, descubra quantos por cento um número é de outro, a variação percentual e a… |
+| Gravador de Tela Online Grátis | Mídia | Grave a tela, uma janela ou uma aba direto no navegador, com áudio opcional, e baixe o vídeo - nada é envia… |
+| Codificador e Decodificador de Entidades HTML | Texto | Escape caracteres HTML (& < > " ') ou converta acentos em entidades numéricas - e decodifique qualquer enti… |
+| Ferramenta PDF: Juntar, Extrair Páginas e Imagem para PDF | Arquivos | Junte PDFs, extraia intervalos de páginas e transforme imagens em PDF - grátis, sem enviar seus arquivos pa… |
+| Recortar Imagem Online | Imagens | Recorte imagens com precisão: seleção arrastável, proporções fixas, coordenadas exatas em pixels e saída PN… |
+| Validador de CPF e CNPJ Online Grátis | Texto | Valide CPF e CNPJ na hora: confira os dígitos verificadores, veja o documento formatado e evite erros em ca… |
+| Calculadora de Juros Compostos Online Grátis | Conversores | Simule o rendimento de um investimento com juros compostos: valor inicial, aporte mensal, taxa e prazo. Vej… |
 
 ## Stack
 
