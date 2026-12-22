@@ -1,1 +1,0 @@
-function i(t){if(t===null||t===0||!isFinite(t)||t<0)return"0 Bytes";const o=1024,n=["Bytes","KB","MB","GB"],a=Math.min(Math.floor(Math.log(t)/Math.log(o)),n.length-1);return parseFloat((t/Math.pow(o,a)).toFixed(2))+" "+n[a]}export{i as f};

@@ -1,0 +1,1 @@
+var e=`/webutilio`.replace(/\/+$/,``);function t(t){return t?/^[a-z][a-z0-9+.-]*:/i.test(t)||t.startsWith(`//`)||t.startsWith(`#`)?t:`${e}${t.startsWith(`/`)?t:`/${t}`}`:e||`/`}export{t};

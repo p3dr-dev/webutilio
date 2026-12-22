@@ -1,0 +1,1 @@
+function e(e){if(e===null||e===0||!isFinite(e)||e<0)return`0 Bytes`;let t=1024,n=[`Bytes`,`KB`,`MB`,`GB`],r=Math.min(Math.floor(Math.log(e)/Math.log(t)),n.length-1);return parseFloat((e/t**r).toFixed(2))+` `+n[r]}export{e as t};

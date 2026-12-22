@@ -1,1 +1,1 @@
-if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/webutilio/sw.js', { scope: '/webutilio/' })})}
+`serviceWorker`in navigator&&navigator.serviceWorker.register(`/webutilio/sw.js`,{scope:`/webutilio/`,type:`classic`,updateViaCache:`imports`});
