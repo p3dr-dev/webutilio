@@ -13,7 +13,7 @@
 
 ## Sobre
 
-O **SLIT.IO** é uma coleção de 32 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
+O **SLIT.IO** é uma coleção de 33 utilitários web que rodam inteiramente no navegador do usuário. Nenhum arquivo ou dado é enviado para servidores — tudo acontece localmente via JavaScript e WebAssembly.
 
 **Por que usar o SLIT.IO?**
 
@@ -56,6 +56,7 @@ O **SLIT.IO** é uma coleção de 32 utilitários web que rodam inteiramente no 
 | Codificador e Decodificador de Entidades HTML | Texto | Escape caracteres HTML (& < > " ') ou converta acentos em entidades numéricas - e decodifique qualquer enti… |
 | Ferramenta PDF: Juntar, Extrair Páginas e Imagem para PDF | Arquivos | Junte PDFs, extraia intervalos de páginas e transforme imagens em PDF - grátis, sem enviar seus arquivos pa… |
 | Recortar Imagem Online | Imagens | Recorte imagens com precisão: seleção arrastável, proporções fixas, coordenadas exatas em pixels e saída PN… |
+| Calculadora de IMC Online Grátis | Conversores | Calcule seu índice de massa corporal (IMC) pela altura e peso, veja a classificação da OMS e a faixa de pes… |
 | Validador de CPF e CNPJ Online Grátis | Texto | Valide CPF e CNPJ na hora: confira os dígitos verificadores, veja o documento formatado e evite erros em ca… |
 | Calculadora de Juros Compostos Online Grátis | Conversores | Simule o rendimento de um investimento com juros compostos: valor inicial, aporte mensal, taxa e prazo. Vej… |
 
