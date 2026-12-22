@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](./LICENSE)
 ![CI](https://img.shields.io/github/actions/workflow/status/p3dr-dev/webutilio/ci.yml?branch=main&label=CI)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)
-![Astro](https://img.shields.io/badge/Astro-5.18-orange)
+![Astro](https://img.shields.io/badge/Astro-7.5-orange)
 
 <p align="center">
   <img src="public/og-image.png" alt="SLIT.IO" width="600" />
@@ -66,7 +66,7 @@ O **SLIT.IO** é uma coleção de 37 utilitários web que rodam inteiramente no 
 
 ## Stack
 
-- **Framework:** [Astro 5](https://astro.build/)
+- **Framework:** [Astro 7](https://astro.build/)
 - **UI:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - **Estilo:** [Tailwind CSS 3](https://tailwindcss.com/)
 - **Deploy:** [Vercel](https://vercel.com/)
