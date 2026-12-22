@@ -39,10 +39,15 @@ try {
   cpSync(join(root, 'dist'), worktree, { recursive: true });
   writeFileSync(join(worktree, '.nojekyll'), '');
   run('git', ['add', '-A'], { cwd: worktree });
-  const stamp = new Date().toISOString();
-  run('git', ['-c', 'user.name=SLIT.IO Deploy', '-c', 'user.email=deploy@slit.io', 'commit', '-m', `deploy: SLIT.IO ${stamp}`], { cwd: worktree });
-  run('git', ['push', 'origin', 'HEAD:gh-pages'], { cwd: worktree });
-  console.log('[deploy] publicado em', `${siteUrl}${basePath}/`);
+  const staged = execFileSync('git', ['status', '--porcelain'], { cwd: worktree }).toString().trim();
+  if (!staged) {
+    console.log('[deploy] sem mudanças no site - nada a publicar');
+  } else {
+    const stamp = new Date().toISOString();
+    run('git', ['-c', 'user.name=SLIT.IO Deploy', '-c', 'user.email=deploy@slit.io', 'commit', '-m', `deploy: SLIT.IO ${stamp}`], { cwd: worktree });
+    run('git', ['push', 'origin', 'HEAD:gh-pages'], { cwd: worktree });
+    console.log('[deploy] publicado em', `${siteUrl}${basePath}/`);
+  }
 } finally {
   run('git', ['worktree', 'remove', '--force', worktree]);
 }
