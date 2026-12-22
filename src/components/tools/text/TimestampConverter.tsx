@@ -81,6 +81,7 @@ const TimestampConverter: React.FC<{ lang: Language }> = ({ lang }) => {
         <div className="flex gap-2">
           <input
             type="datetime-local"
+            aria-label={t('components.timestamp.dateToTs') as string}
             value={inputDate}
             onChange={(e) => setInputDate(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
