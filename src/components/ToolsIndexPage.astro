@@ -65,7 +65,7 @@ const grouped = categoryOrder
   </nav>
 
   {grouped.map(group => (
-    <section id={group.category} class="mb-14 scroll-mt-24">
+    <section id={group.category} data-tool-section class="mb-14 scroll-mt-24">
       <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6 border-b border-gray-100 dark:border-gray-700 pb-3">
         {t(`categories.${group.category}`)}
       </h2>

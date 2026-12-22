@@ -73,6 +73,14 @@ export default function HomeSearch({ initialQuery = '', placeholder, noResultsTe
       }
     });
 
+    // Hide category sections that end up with no visible card.
+    document.querySelectorAll<HTMLElement>('[data-tool-section]').forEach((section) => {
+      const hasVisible = [...section.querySelectorAll<HTMLElement>('[data-tool-card]')].some(
+        (card) => card.style.display !== 'none'
+      );
+      section.style.display = hasVisible ? '' : 'none';
+    });
+
     setMatchCount(count);
   }, [toolIndex]);
 
