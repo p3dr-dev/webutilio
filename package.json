@@ -17,6 +17,7 @@
     "audit": "npm audit --audit-level=high",
     "deploy:pages": "node scripts/deploy-pages.mjs",
     "audit:seo": "node scripts/seo-audit.mjs",
+    "sync:readme": "node scripts/sync-readme-tools.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
