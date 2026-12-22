@@ -3,11 +3,13 @@ import Layout from '../../../layouts/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import ToolLoader from '../../../components/tools/ToolLoader';
 import ToolGuides from '../../../components/ToolGuides.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
 import { seoTitle } from '../../../lib/seo';
 import ToolBreadcrumbs from '../../../components/ToolBreadcrumbs.astro';
 import { tools as toolsData, type Tool } from '../../../data/tools';
 import { useTranslations } from '../../../i18n/utils';
 import { withBase, absoluteUrl } from '../../../lib/urls';
+import { toolBasePath } from '../../../lib/slugs';
 
 export async function getStaticPaths() {
   return toolsData.map(tool => ({
@@ -156,6 +158,8 @@ const alternates = {
     <div class="min-h-[600px] flex flex-col justify-center">
       <ToolLoader toolId={tool.id} lang="pt" client:only="react" />
     </div>
+
+  <ShareButtons lang="pt" title={title} url={absoluteUrl(`/pt/${toolBasePath[lang]}/${tool.slugs.pt}/`)} />
 
   <ToolGuides toolId={tool.id} lang={lang} />
 
