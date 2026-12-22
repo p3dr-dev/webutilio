@@ -4,6 +4,7 @@ import { getBlogPosts, getReadingTime, getPostSlug } from '../../../lib/blog';
 import { useTranslations } from '../../../i18n/utils';
 import { withBase } from '../../../lib/urls';
 import BlogIndexSchema from '../../../components/BlogIndexSchema.astro';
+import BlogSearch from '../../../components/BlogSearch';
 
 const lang = 'pt';
 const t = useTranslations(lang);
@@ -35,9 +36,17 @@ const alternates = {
       <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">{t('blog.description')}</p>
     </div>
 
+    <BlogSearch
+    client:idle
+    placeholder={t('components.blogSearch.placeholder')}
+    noResultsText={t('components.blogSearch.noResults')}
+    clearText={t('components.blogSearch.clear')}
+  />
+
+
     <div class="space-y-8">
       {postsWithReadingTime.map((post) => (
-        <a href={withBase(`/pt/blog/${getPostSlug(post)}`)} class="group block p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:border-purple-200 dark:hover:border-purple-800/50 transition-all duration-300">
+        <a href={withBase(`/pt/blog/${getPostSlug(post)}`)} data-blog-card data-search-terms={[post.data.title, post.data.description, ...post.data.tags].join(' ').toLowerCase()} class="group block p-6 sm:p-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:border-purple-200 dark:hover:border-purple-800/50 transition-all duration-300">
           <div class="flex flex-wrap items-center gap-2 mb-3 text-sm">
             <time class="text-gray-500 dark:text-gray-400" datetime={post.data.pubDate.toISOString()}>
               {post.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' })}

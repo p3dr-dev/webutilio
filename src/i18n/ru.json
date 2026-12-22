@@ -1705,6 +1705,8 @@
         "decimalLabel": "Десятичные часы",
         "payLabel": "Оплата"
       }
+,
+    "blogSearch": {"placeholder":"Поиск статей...","noResults":"Статьи не найдены.","clear":"Очистить"}
   },
   "privacyPage": {
     "title": "Политика конфиденциальности",

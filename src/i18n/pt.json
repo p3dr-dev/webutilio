@@ -1705,6 +1705,8 @@
         "decimalLabel": "Horas decimais",
         "payLabel": "Valor a receber"
       }
+,
+    "blogSearch": {"placeholder":"Pesquisar artigos...","noResults":"Nenhum artigo encontrado.","clear":"Limpar"}
   },
   "privacyPage": {
     "title": "Política de Privacidade",
