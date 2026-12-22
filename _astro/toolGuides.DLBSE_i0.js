@@ -18,7 +18,7 @@ const $$AdSlot = createComponent(($$result, $$props, $$slots) => {
   const { placement = "tool", format = "auto", className = "" } = Astro2.props;
   const slot = slots[placement];
   const enabled = Boolean(slot);
-  return renderTemplate`${enabled && renderTemplate(_a || (_a = __template(["", "<aside", ' aria-label="Advertisement"><ins class="adsbygoogle block" style="display:block; min-height:250px"', "", "", ' data-full-width-responsive="true"></ins><script>\n      (adsbygoogle = window.adsbygoogle || []).push({});\n    </script></aside>'])), maybeRenderHead(), addAttribute(["my-8", className], "class:list"), addAttribute(client, "data-ad-client"), addAttribute(slot, "data-ad-slot"), addAttribute(format, "data-ad-format"))}`;
+  return renderTemplate`${enabled && renderTemplate(_a || (_a = __template(["", "<aside", ' aria-label="Advertisement"><ins class="adsbygoogle block" style="display:block"', "", "", ' data-full-width-responsive="true"></ins><script>\n      (adsbygoogle = window.adsbygoogle || []).push({});\n    </script></aside>'])), maybeRenderHead(), addAttribute(["my-8", className], "class:list"), addAttribute(client, "data-ad-client"), addAttribute(slot, "data-ad-slot"), addAttribute(format, "data-ad-format"))}`;
 }, "/home/runner/work/webutilio/webutilio/src/components/AdSlot.astro", void 0);
 
 const TOOL_GUIDES = {
